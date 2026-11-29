@@ -18,6 +18,7 @@ const bg = (p: number) => (p >= 70 ? "#D9F3E8" : p >= 50 ? "#FFF1D6" : "#FBE0DC"
 /** Mock test results: section-wise right, wrong and skipped, on the web, as PDF and as Excel. */
 export default function MockResults() {
   const [label, setLabel] = useState("");
+  const [show, setShow] = useState(200);
   const [q, setQ] = useState(() => (typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("q") ?? "" : ""));
   const { data, error } = useApi<{ rows: Row[]; staff: boolean }>(`/api/results?label=${encodeURIComponent(label)}&q=${encodeURIComponent(q)}`, [label, q]);
   const [open, setOpen] = useState<string | null>(null);
@@ -26,16 +27,17 @@ export default function MockResults() {
     <Page title="Mock test results" sub={data?.staff ? "Every mock result of your students, section by section. Open one for the full detail, or download." : "Your mock tests, section by section. Open one for the full detail, or download it."}
       actions={data?.staff && <button className="btn sec" onClick={() => download(`/api/results?format=xlsx&label=${encodeURIComponent(label)}&q=${encodeURIComponent(q)}`, "mock-results.xlsx")}>Download all (Excel)</button>}>
       <div className="card" style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", marginBottom: 16, padding: 12 }}>
-        <Tabs value={label} onChange={setLabel} tabs={[["", "All mocks"], ["Mock 1", "Mock 1"], ["Mock 2", "Mock 2"], ["Mock 3", "Mock 3"]]} />
+        <Tabs value={label} onChange={setLabel} tabs={[["", "All tests"], ["Mock 1", "Mock 1"], ["Mock 2", "Mock 2"], ["Mock 3", "Mock 3"]]} />
         {data?.staff && <input placeholder="Search name or roll number" value={q} onChange={(e) => setQ(e.target.value)} style={{ marginLeft: "auto", minWidth: 240 }} />}
       </div>
       {!data ? <Loading error={error} /> : !data.rows.length ? <Card><div className="empty">No mock results yet. {data.staff ? "Results appear here as soon as students submit a mock test." : "Take Mock 1 from the Mock tests page."}</div></Card> : (
         <Card>
+          {data.staff && <p className="small" style={{ marginTop: 0 }}><b>{data.rows.length}</b> submitted tests from <b>{new Set(data.rows.map((r) => r.rollNumber || r.attemptId)).size}</b> students. A test appears here when the student submits it or when its time ends.</p>}
           <div className="tbl-wrap">
             <table>
               <thead><tr>{data.staff && <th>Student</th>}<th>Test</th><th>Date</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Left blank</th>{SUBJ.map(([k, l]) => <th key={k} style={{ textAlign: "center" }}>{l}</th>)}<th></th></tr></thead>
               <tbody>
-                {data.rows.map((r) => (
+                {data.rows.slice(0, show).map((r) => (
                   <tr key={r.attemptId}>
                     {data.staff && <td><b>{r.fullName}</b><div className="tiny muted">{r.rollNumber} · {r.program} {r.semester}{r.section ?? ""}{r.department ? ` · ${r.department}` : ""}</div></td>}
                     <td><b>{r.label}</b>{r.autoSubmitted && <div className="tiny" style={{ color: "#B3372D" }}>auto-submitted</div>}</td>
@@ -53,6 +55,7 @@ export default function MockResults() {
               </tbody>
             </table>
           </div>
+          {data.rows.length > show && <div style={{ textAlign: "center", margin: "12px 0" }}><button className="btn sec" onClick={() => setShow(show + 200)}>Show more ({data.rows.length - show} left)</button></div>}
           <p className="tiny muted">Each subject shows right answers out of questions asked. Hover for wrong and left blank.</p>
         </Card>
       )}

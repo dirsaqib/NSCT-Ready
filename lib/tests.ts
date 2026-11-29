@@ -15,6 +15,24 @@ import { sha256 } from "./crypto";
 import { labStartCheck } from "./labtests";
 
 const GRACE_SEC = 30;
+/** When the timer reaches zero the browser submits by itself. That request may be slow, so it gets a longer grace. */
+const TIME_UP_GRACE_SEC = 120;
+
+/** Seconds a student really spent on a test: from Start to the end, never more than the time allowed. */
+export function usedSeconds(a: { startedAt: Date; submittedAt: Date | null; endsAt?: Date | null; lastSavedAt?: Date | null }, untimedQuestions = 0) {
+  if (!a.submittedAt) return 0;
+  let end = a.submittedAt.getTime();
+  // Practice has no deadline. A session left open and finished much later is counted at a sensible maximum per question.
+  if (!a.endsAt && untimedQuestions > 0) end = Math.min(end, a.startedAt.getTime() + Math.max(600, untimedQuestions * 120) * 1000);
+  if (a.endsAt) {
+    const limit = a.endsAt.getTime();
+    // Closed by the system long after the time ended (the student never came back): count up to the last saved activity.
+    if (end > limit + 5 * 60000) end = a.lastSavedAt && a.lastSavedAt.getTime() > a.startedAt.getTime() && a.lastSavedAt.getTime() <= limit ? a.lastSavedAt.getTime() : limit;
+    end = Math.min(end, limit);
+  }
+  return Math.max(0, Math.round((end - a.startedAt.getTime()) / 1000));
+}
+const secondsLeft = (a: { endsAt: Date | null; submittedAt: Date | null }) => (a.endsAt && !a.submittedAt ? Math.round((a.endsAt.getTime() - Date.now()) / 1000) : null);
 const TIMED: AttemptType[] = ["DIAGNOSTIC", "MOCK", "MINI_MOCK", "NATIONAL_MOCK", "EMPLOYER_ASSESSMENT", "LAB_TEST"];
 
 export type StartOptions = { type: AttemptType; subject?: Subject; topic?: string; difficulty?: number; count?: number; assessmentCode?: string; labTestId?: string; accessCode?: string; seat?: string; mockNo?: number; universityOnly?: boolean };
@@ -155,6 +173,20 @@ export async function startAttempt(userId: string, o: StartOptions, ctx: { ip?: 
   const extra = user.profile.extraTimePct ?? 0;
   const secs = durationMin && TIMED.includes(o.type) ? Math.round(durationMin * 60 * (1 + extra / 100)) : null;
 
+  // One open test of a kind at a time. A test opened seconds ago is reused (double click, or two tabs).
+  // An older unfinished one is closed first: graded with the answers saved so far, or removed if nothing was answered.
+  if (["MOCK", "DIAGNOSTIC", "MINI_MOCK"].includes(o.type)) {
+    const open = await prisma.attempt.findMany({
+      where: { userId, type: o.type, submittedAt: null }, orderBy: { startedAt: "desc" }, take: 5,
+      select: { id: true, label: true, startedAt: true, beganAt: true, items: { where: { NOT: { chosen: { isEmpty: true } } }, select: { id: true }, take: 1 } },
+    });
+    for (const x of open) {
+      if (!x.beganAt && !x.items.length && (x.label ?? null) === (label ?? null) && Date.now() - x.startedAt.getTime() < 60000) return getAttemptForStudent(userId, x.id);
+      if (!x.items.length) await prisma.attempt.delete({ where: { id: x.id } }).catch(() => null);
+      else await gradeAndStore(userId, x.id, [], 0, 0, "CLOSED_TEST").catch(() => null);
+    }
+  }
+
   const qs = await prisma.question.findMany({ where: { id: { in: ids } }, select: { id: true, type: true, options: true } });
   const byId = new Map(qs.map((q) => [q.id, q]));
   const attempt = await prisma.attempt.create({
@@ -185,7 +217,9 @@ export async function getAttemptForStudent(userId: string, attemptId: string) {
   // Lab test results stay hidden until the department releases them.
   const done = !!a.submittedAt && (!a.labTest || a.labTest.resultsReleased);
   return {
-    id: a.id, type: a.type, label: a.label, endsAt: a.endsAt, startedAt: a.startedAt, submittedAt: a.submittedAt, submitted: !!a.submittedAt, resultsHidden: !!a.submittedAt && !done, score: done ? a.score : null, percentile: a.percentile,
+    id: a.id, type: a.type, label: a.label, endsAt: a.endsAt, startedAt: a.startedAt, submittedAt: a.submittedAt, submitted: !!a.submittedAt,
+    // The countdown uses seconds left as the server sees them, so a wrong clock on the student's device cannot change the time.
+    leftSec: secondsLeft(a), usedSec: usedSeconds(a), began: !!a.beganAt, resultsHidden: !!a.submittedAt && !done, score: done ? a.score : null, percentile: a.percentile,
     flags: done ? a.flags : [], certificate: a.certificate?.code ?? null,
     items: a.items.map((it) => {
       const q = it.question;
@@ -232,7 +266,7 @@ export async function saveProgress(userId: string, attemptId: string, answers: A
   });
   if (rows.length) await prisma.$executeRaw`UPDATE "AttemptItem" AS t SET "chosen" = v.chosen, "code" = v.code, "flagged" = v.flagged, "timeSec" = v.ts FROM (VALUES ${Prisma.join(rows)}) AS v(id, chosen, code, flagged, ts) WHERE t.id = v.id`;
   await prisma.attempt.update({ where: { id: a.id }, data: { lastSavedAt: new Date(), ...(tabSwitches != null ? { tabSwitches } : {}), ...(fullscreenExits != null ? { fullscreenExits } : {}) } });
-  return { savedAt: new Date() };
+  return { savedAt: new Date(), leftSec: secondsLeft(a) };
 }
 
 export function gradeChoice(type: string, answers: number[], chosen: number[], partial: boolean) {
@@ -281,10 +315,18 @@ type Graded = { itemId: string; position: number; questionId: string; subject: S
 
 /** Grade and save. Answers after the deadline (plus grace) are refused and the last auto-save is used. */
 export async function submitAttempt(userId: string, attemptId: string, answers: AnswerInput[], tabSwitches = 0, fullscreenExits = 0, reason?: string) {
+  const r = await gradeAndStore(userId, attemptId, answers, tabSwitches, fullscreenExits, reason);
+  return { late: r.late, ...(await getAttemptForStudent(userId, attemptId)) };
+}
+
+/** Grades one attempt and stores the result. Submitting twice is safe: the second call changes nothing. */
+async function gradeAndStore(userId: string, attemptId: string, answers: AnswerInput[], tabSwitches = 0, fullscreenExits = 0, reason?: string): Promise<{ late: boolean }> {
   const a = await prisma.attempt.findFirst({ where: { id: attemptId, userId }, include: { items: { include: { question: true } } } });
   if (!a) throw new HttpError(404, "Test not found.");
-  if (a.submittedAt) throw new HttpError(409, "This test was already submitted.");
-  const late = !!a.endsAt && Date.now() > a.endsAt.getTime() + GRACE_SEC * 1000;
+  if (a.submittedAt) return { late: false };
+  const late = !!a.endsAt && Date.now() > a.endsAt.getTime() + (reason === "TIME_UP" ? TIME_UP_GRACE_SEC : GRACE_SEC) * 1000;
+  // A test closed after its time ended is recorded as ending at the last saved activity, or at the deadline, not at the moment it was closed.
+  const endedAt = late && a.endsAt ? (a.lastSavedAt && a.lastSavedAt > a.startedAt && a.lastSavedAt < a.endsAt ? a.lastSavedAt : a.endsAt) : new Date();
   const practice = a.type === "PRACTICE" || a.type === "MISTAKES";
   const partial = await getSetting<boolean>("test.multiSelectPartialCredit");
   const lab = a.labTestId ? await prisma.labTest.findUnique({ where: { id: a.labTestId } }) : null;
@@ -343,7 +385,7 @@ export async function submitAttempt(userId: string, attemptId: string, answers: 
       await tx.$executeRaw`INSERT INTO "TopicMastery" ("userId", "subject", "topic", "correct", "total") VALUES ${Prisma.join(ts)} ON CONFLICT ("userId", "subject", "topic") DO UPDATE SET "correct" = "TopicMastery"."correct" + EXCLUDED."correct", "total" = "TopicMastery"."total" + EXCLUDED."total"`;
     }
 
-    await tx.attempt.update({ where: { id: a.id }, data: { submittedAt: new Date(), total, correct: raw, score, tabSwitches: Math.max(a.tabSwitches, tabSwitches), fullscreenExits: Math.max(a.fullscreenExits, fullscreenExits) } });
+    await tx.attempt.update({ where: { id: a.id }, data: { submittedAt: endedAt, total, correct: raw, score, tabSwitches: Math.max(a.tabSwitches, tabSwitches), fullscreenExits: Math.max(a.fullscreenExits, fullscreenExits) } });
 
     const mastery = await tx.mastery.findMany({ where: { userId } });
     const rd = readiness(Object.fromEntries(mastery.map((m) => [m.subject, m])));
@@ -363,14 +405,30 @@ export async function submitAttempt(userId: string, attemptId: string, answers: 
     const cur = await prisma.attempt.findUnique({ where: { id: a.id }, select: { flags: true } });
     await prisma.attempt.update({ where: { id: a.id }, data: { flags: [...new Set([...(cur?.flags ?? []), `AUTO_SUBMITTED_${reason}`])] } });
   }
-  return { late, ...(await getAttemptForStudent(userId, attemptId)) };
+  return { late };
 }
 
 /**
- * Timed tests that were abandoned (browser closed, battery died) are submitted with whatever answers
- * were saved, once their time plus grace has passed. Called when the student next opens the app.
+ * Timed tests that were left open (browser closed, battery died, connection lost) are closed once their time has passed.
+ * If answers were saved, the test is graded with them. If the student never answered anything in a self-serve test,
+ * the empty test is removed, so it does not count as a mock taken and does not pull averages down.
+ * Runs when the student next opens the app and whenever staff open students, results or analysis.
  */
-export async function finalizeExpired(userId: string) {
-  const open = await prisma.attempt.findMany({ where: { userId, submittedAt: null, endsAt: { lt: new Date(Date.now() - GRACE_SEC * 1000) } }, select: { id: true }, take: 5 });
-  for (const o of open) await submitAttempt(userId, o.id, [], 0, 0, "TIME_ENDED").catch(() => null);
+export async function sweepExpired(where: Prisma.AttemptWhereInput = {}, max = 20, budgetMs = 7000) {
+  const t0 = Date.now();
+  const open = await prisma.attempt.findMany({
+    where: { ...where, submittedAt: null, endsAt: { lt: new Date(Date.now() - (TIME_UP_GRACE_SEC + 30) * 1000) } },
+    select: { id: true, userId: true, type: true, items: { where: { NOT: { chosen: { isEmpty: true } } }, select: { id: true }, take: 1 } },
+    orderBy: { endsAt: "asc" }, take: max,
+  });
+  let closed = 0, removed = 0;
+  for (const o of open) {
+    if (Date.now() - t0 > budgetMs) break;
+    try {
+      if (!o.items.length && ["MOCK", "DIAGNOSTIC", "MINI_MOCK"].includes(o.type)) { await prisma.attempt.delete({ where: { id: o.id } }); removed++; }
+      else { await gradeAndStore(o.userId, o.id, [], 0, 0, "TIME_ENDED"); closed++; }
+    } catch { /* tried again on the next call */ }
+  }
+  return { closed, removed, more: open.length === max };
 }
+export const finalizeExpired = (userId: string) => sweepExpired({ userId }, 5);

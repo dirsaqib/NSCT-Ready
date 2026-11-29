@@ -11,7 +11,7 @@ type Item = {
   language: string | null; starterCode: string | null; sampleTests: { input: string; expected: string }[]; codeAnswer: string | null; flagged: boolean;
   correctSlots?: number[]; explanation?: string; reference?: string | null; correct?: boolean | null; credit?: number | null; codePassed?: number | null; codeTotal?: number | null; timeSec?: number;
 };
-type Attempt = { id: string; type: string; label: string | null; endsAt: string | null; startedAt?: string; submittedAt?: string | null; submitted: boolean; resultsHidden?: boolean; score: number; percentile: number | null; flags: string[]; certificate: string | null; items: Item[] };
+type Attempt = { id: string; type: string; label: string | null; endsAt: string | null; startedAt?: string; submittedAt?: string | null; leftSec?: number | null; usedSec?: number; submitted: boolean; resultsHidden?: boolean; score: number; percentile: number | null; flags: string[]; certificate: string | null; items: Item[] };
 type Local = { slots: number[]; code: string; flagged: boolean; time: number; checked?: { correct: boolean; correctSlots: number[]; explanation: string; reference?: string | null } };
 
 const L = "ABCDEF";
@@ -42,12 +42,21 @@ export default function TestPage({ params }: { params: { id: string } }) {
   const locked = !!a && ["MOCK", "NATIONAL_MOCK", "DIAGNOSTIC", "LAB_TEST"].includes(a.type);
   const [started, setStarted] = useState(false);
   const ended = useRef(false);
+  // The countdown runs on seconds left as reported by the server and a steady local clock, so a wrong date or time on the device does not matter.
+  const deadline = useRef<number | null>(null);
+  const syncLeft = (sec?: number | null) => { if (sec != null) deadline.current = performance.now() + sec * 1000; };
+  const [timeUp, setTimeUp] = useState(false);
+  // Leaving the test screen: the first time shows one warning, the second time submits the test.
+  const [leaveWarn, setLeaveWarn] = useState<string | null>(null);
+  const warned = useRef(false);
+  const lastStrike = useRef(-1e9);
   const [autoMsg, setAutoMsg] = useState("");
   const [confirming, setConfirming] = useState(false); // in-page confirm, because browser pop-ups break full screen
 
   useEffect(() => {
     api<Attempt>(`/api/tests/${params.id}`).then((x) => {
-      setA(x);
+      setA(x); syncLeft(x.leftSec);
+      try { warned.current = localStorage.getItem(`nr-warn-${x.id}`) === "1"; } catch { /* ignore */ }
       let saved: Local[] | null = null;
       try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch { /* ignore */ }
       setSt(saved && saved.length === x.items.length ? saved : x.items.map((i) => ({ slots: i.chosenSlots, code: i.codeAnswer ?? i.starterCode ?? "", flagged: i.flagged, time: 0 })));
@@ -60,9 +69,9 @@ export default function TestPage({ params }: { params: { id: string } }) {
   const payload = useCallback(() => st.map((s, i) => ({ position: i, slots: s.slots, code: s.code || undefined, flagged: s.flagged, timeSec: s.time + (i === idx ? (Date.now() - qStart.current) / 1000 : 0) })), [st, idx]);
 
   const save = useCallback(async () => {
-    if (!a || a.submitted || practice || !dirty.current || !navigator.onLine) return;
-    try { await api(`/api/tests/${a.id}/save`, { method: "PATCH", body: { answers: payload(), tabSwitches: switches.current, fullscreenExits: fsExits.current } }); dirty.current = false; setSavedAt(new Date()); } catch { /* retried next tick */ }
-  }, [a, practice, payload]);
+    if (!a || a.submitted || practice || !dirty.current || !navigator.onLine || (locked && !started) || timeUp) return;
+    try { const r = await api<{ leftSec?: number | null }>(`/api/tests/${a.id}/save`, { method: "PATCH", body: { answers: payload(), tabSwitches: switches.current, fullscreenExits: fsExits.current } }); syncLeft(r?.leftSec); dirty.current = false; setSavedAt(new Date()); } catch { /* retried next tick */ }
+  }, [a, practice, payload, locked, started, timeUp]);
 
   useEffect(() => { const id = setInterval(save, 15000); return () => clearInterval(id); }, [save]);
   useEffect(() => {
@@ -81,21 +90,36 @@ export default function TestPage({ params }: { params: { id: string } }) {
       ended.current = true;
       try { localStorage.removeItem(KEY); } catch { /* ignore */ }
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-      setA(res); window.scrollTo(0, 0);
+      setA(res); setTimeUp(false); window.scrollTo(0, 0);
     } catch (e) { setErr((e as Error).message); ended.current = false; } finally { setBusy(false); }
   }, [a, busy, payload]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Locked mode rules. Leaving the window or full screen ends the test at once and submits the answers given so far.
+  // Locked mode rules. The first time a student leaves the window or full screen they get one warning and can continue.
+  // The second time the test ends and the answers given so far are submitted.
   // Closing or reloading the tab sends the answers in the background so they are still submitted.
   const submitRef = useRef(submit); submitRef.current = submit;
   const payloadRef = useRef(payload); payloadRef.current = payload;
   useEffect(() => {
     if (!locked || !started || a?.submitted) return;
     let blurTimer: ReturnType<typeof setTimeout> | null = null;
-    const end = (reason: string, msg: string) => { if (ended.current) return; setAutoMsg(msg); submitRef.current(reason); };
-    const vis = () => { if (document.hidden) end("LEFT_TEST_WINDOW", "You left the test window, so your test was submitted automatically."); };
-    const fsc = () => { if (!document.fullscreenElement && document.fullscreenEnabled) end("EXITED_FULLSCREEN", "You left full screen, so your test was submitted automatically."); };
-    const blur = () => { blurTimer = setTimeout(() => { if (!document.hasFocus()) end("LEFT_TEST_WINDOW", "You switched to another window, so your test was submitted automatically."); }, 1500); };
+    const strike = (reason: string, what: string) => {
+      if (ended.current || !a) return;
+      // One action (for example switching tabs) fires several signals at once: tab hidden, focus lost, full screen closed. Count it once.
+      if (performance.now() - lastStrike.current < 3000) return;
+      lastStrike.current = performance.now();
+      if (!warned.current) {
+        warned.current = true;
+        try { localStorage.setItem(`nr-warn-${a.id}`, "1"); } catch { /* ignore */ }
+        setLeaveWarn(what);
+        return;
+      }
+      setLeaveWarn(null);
+      setAutoMsg(`${what} This was the second time, so your test was submitted automatically.`);
+      submitRef.current(reason);
+    };
+    const vis = () => { if (document.hidden) strike("LEFT_TEST_WINDOW", "You left the test window."); };
+    const fsc = () => { if (!document.fullscreenElement && document.fullscreenEnabled) strike("EXITED_FULLSCREEN", "You left full screen."); };
+    const blur = () => { blurTimer = setTimeout(() => { if (!document.hasFocus()) strike("LEFT_TEST_WINDOW", "You switched to another window or app."); }, 1500); };
     const focus = () => { if (blurTimer) clearTimeout(blurTimer); };
     const leave = () => {
       if (ended.current || !a) return;
@@ -118,13 +142,42 @@ export default function TestPage({ params }: { params: { id: string } }) {
     };
   }, [locked, started, a?.submitted, a?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Server deadline drives the timer (extra time already included). Auto-submit at zero.
+  // Countdown. It starts when the student presses Start (locked tests) and follows the server's time.
   useEffect(() => {
-    if (!a?.endsAt || a.submitted) return;
-    const end = new Date(a.endsAt).getTime();
-    const id = setInterval(() => { const s = Math.round((end - Date.now()) / 1000); setLeft(s); if (s <= 0) { clearInterval(id); ended.current = false; submit("TIME_UP" as never); } }, 500);
+    if (!a || a.submitted || a.leftSec == null || (locked && !started)) return;
+    const id = setInterval(() => {
+      if (deadline.current == null) return;
+      const sec = Math.round((deadline.current - performance.now()) / 1000);
+      setLeft(sec);
+      if (sec <= 0) setTimeUp(true);
+    }, 500);
     return () => clearInterval(id);
-  }, [a?.endsAt, a?.submitted, submit]);
+  }, [a?.id, a?.submitted, a?.leftSec, locked, started]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Keep in step with the server once a minute and whenever the device wakes up or reconnects.
+  useEffect(() => {
+    if (!a || a.submitted || a.leftSec == null || (locked && !started)) return;
+    const sync = async () => {
+      try {
+        const r = await api<{ leftSec: number | null; submitted: boolean }>(`/api/tests/${a.id}/begin?sync=1`, { method: "POST" });
+        if (r.submitted) { const x = await api<Attempt>(`/api/tests/${a.id}`); ended.current = true; try { localStorage.removeItem(KEY); } catch { /* ignore */ } setA(x); return; }
+        syncLeft(r.leftSec);
+      } catch { /* next time */ }
+    };
+    const id = setInterval(sync, 60000);
+    const vis = () => { if (!document.hidden) sync(); };
+    document.addEventListener("visibilitychange", vis); window.addEventListener("online", sync);
+    return () => { clearInterval(id); document.removeEventListener("visibilitychange", vis); window.removeEventListener("online", sync); };
+  }, [a?.id, a?.submitted, a?.leftSec == null, locked, started]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Time is up: submit, and keep trying every few seconds until the server confirms it.
+  useEffect(() => {
+    if (!timeUp || !a || a.submitted) return;
+    const go = () => { ended.current = false; submitRef.current("TIME_UP"); };
+    go();
+    const id = setInterval(go, 5000);
+    return () => clearInterval(id);
+  }, [timeUp, a?.id, a?.submitted]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Proctoring for timed tests: tab switches, full-screen exits, no copy, paste or right-click.
   useEffect(() => {
@@ -151,7 +204,7 @@ export default function TestPage({ params }: { params: { id: string } }) {
   if (locked && !started) return <TestInstructions a={a} onStart={async () => {
     try { if (document.fullscreenEnabled) await document.documentElement.requestFullscreen(); } catch { /* some phones do not support full screen */ }
     // The clock starts now, not when the instructions opened.
-    try { const r = await api<{ endsAt: string | null }>(`/api/tests/${a.id}/begin`, { method: "POST" }); if (r.endsAt) setA({ ...a, endsAt: r.endsAt }); } catch { /* keep the original time */ }
+    try { const r = await api<{ endsAt: string | null; leftSec: number | null }>(`/api/tests/${a.id}/begin`, { method: "POST" }); syncLeft(r.leftSec); if (r.endsAt) setA({ ...a, endsAt: r.endsAt, leftSec: r.leftSec }); } catch { /* keep the original time */ }
     setStarted(true); qStart.current = Date.now();
   }} />;
 
@@ -165,7 +218,7 @@ export default function TestPage({ params }: { params: { id: string } }) {
   };
   const patch = (v: Partial<Local>) => setSt((p) => p.map((x, k) => (k === idx ? { ...x, ...v } : x)));
   const choose = (slot: number) => {
-    if (s.checked) return;
+    if (s.checked || timeUp || leaveWarn) return;
     if (it.multi) patch({ slots: s.slots.includes(slot) ? s.slots.filter((x) => x !== slot) : [...s.slots, slot] });
     else patch({ slots: [slot] });
   };
@@ -199,6 +252,8 @@ export default function TestPage({ params }: { params: { id: string } }) {
         </div>
       )}
       {!online && <div className="notice" style={{ marginBottom: 12 }}>{t("test.offline")}</div>}
+      {leaveWarn && !timeUp && <LeaveWarning what={leaveWarn} onBack={() => { setLeaveWarn(null); lastStrike.current = -1e9; if (document.fullscreenEnabled && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); }} />}
+      {timeUp && <div className="notice bad" style={{ marginBottom: 12 }}><b>Time is up.</b> Your answers are being submitted. Please keep this page open until your result appears.</div>}
       {err && <div className="notice bad" style={{ marginBottom: 12 }}>{err}</div>}
       <div className="exam">
         <div className="card">
@@ -297,7 +352,7 @@ function Report({ a }: { a: Attempt }) {
   // Time used is the real clock time from pressing Start to submitting, capped at the time allowed.
   const st0 = a.startedAt ? new Date(a.startedAt).getTime() : 0, sub0 = a.submittedAt ? new Date(a.submittedAt).getTime() : 0;
   const cap = a.endsAt && st0 ? new Date(a.endsAt).getTime() - st0 : Infinity;
-  const usedSec = st0 && sub0 ? Math.round(Math.max(0, Math.min(sub0 - st0, cap)) / 1000) : items.reduce((s, i) => s + (i.timeSec ?? 0), 0);
+  const usedSec = a.usedSec != null ? a.usedSec : st0 && sub0 ? Math.round(Math.max(0, Math.min(sub0 - st0, cap)) / 1000) : items.reduce((s, i) => s + (i.timeSec ?? 0), 0);
   const isBlank = (i: Item) => !i.chosenSlots.length && !i.codeAnswer;
   const canCert = ["DIAGNOSTIC", "MOCK", "NATIONAL_MOCK", "EMPLOYER_ASSESSMENT"].includes(a.type) && (!a.label || /^Mock [123]$/.test(a.label));
   return (
@@ -358,9 +413,33 @@ function Report({ a }: { a: Attempt }) {
 
 
 /** Full instructions shown in a popup before a locked test starts. The student must tick the box to begin. */
+/** The one warning a student gets for leaving the test screen. It covers the question until they return. */
+function LeaveWarning({ what, onBack }: { what: string; onBack: () => void }) {
+  return (
+    <div style={{ position: "fixed", inset: 0, zIndex: 120, background: "#0E1A36", display: "grid", placeItems: "center", padding: 16 }}>
+      <div role="alertdialog" aria-modal="true" aria-labelledby="lw-title" style={{ width: "100%", maxWidth: 560, background: "#fff", borderRadius: 20, boxShadow: "0 30px 80px rgba(0,0,0,.5)", overflow: "hidden" }}>
+        <div style={{ padding: "20px 24px", color: "#fff", background: "linear-gradient(115deg,#8E2A22,#C2453A)" }}>
+          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".08em", color: "#FFD9D4" }}>WARNING 1 OF 1</div>
+          <h2 id="lw-title" style={{ margin: "6px 0 0", color: "#fff", fontSize: 22 }}>⚠️ You left the test screen</h2>
+        </div>
+        <div style={{ padding: "18px 24px 22px" }}>
+          <p style={{ marginTop: 0, lineHeight: 1.6 }}><b>{what}</b> Leaving full screen or switching to another tab, window or app is not allowed during this test.</p>
+          <div style={{ background: "#FDECEA", border: "1px solid #F5C2BC", borderLeft: "5px solid #C2453A", borderRadius: 12, padding: "12px 14px", lineHeight: 1.6, color: "#5A2620" }}>
+            <b>This is your only warning.</b> If it happens again, your test will be <b>submitted immediately</b> with the answers you have given so far, and you will not be able to continue.
+          </div>
+          <p className="small muted" style={{ margin: "12px 0 16px" }}>The timer is still running. Your answers so far are safe.</p>
+          <div style={{ display: "flex", justifyContent: "flex-end" }}>
+            <button className="btn" autoFocus onClick={onBack} style={{ padding: "12px 22px", fontSize: 15 }}>I understand. Return to the test</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function TestInstructions({ a, onStart }: { a: Attempt; onStart: () => void }) {
   const [agree, setAgree] = useState(false);
-  const mins = a.endsAt ? Math.max(1, Math.round((new Date(a.endsAt).getTime() - Date.now()) / 60000)) : null;
+  const mins = a.leftSec != null ? Math.max(1, Math.round(a.leftSec / 60)) : null;
   const sections = new Set(a.items.map((i) => (i as unknown as { subject?: string }).subject).filter(Boolean)).size;
   const Rule = ({ icon, title, children }: { icon: string; title: string; children: React.ReactNode }) => (
     <div style={{ display: "flex", gap: 12, padding: "10px 0", borderBottom: "1px solid #EEF1F6" }}>
@@ -386,11 +465,12 @@ function TestInstructions({ a, onStart }: { a: Attempt; onStart: () => void }) {
           </div>
 
           <div style={{ background: "#FDECEA", border: "1px solid #F5C2BC", borderLeft: "5px solid #C2453A", borderRadius: 12, padding: "12px 14px", marginBottom: 12 }}>
-            <b style={{ color: "#B3372D" }}>⚠️ Important: the test ends automatically if you leave it</b>
+            <b style={{ color: "#B3372D" }}>⚠️ Important: you get one warning only, then the test ends</b>
             <ul className="small" style={{ margin: "6px 0 0", paddingLeft: 18, lineHeight: 1.7, color: "#5A2620" }}>
-              <li>The test opens in <b>full screen</b>. Pressing <b>Esc</b> or leaving full screen <b>submits your test</b>.</li>
-              <li>Switching to <b>another tab, window or app</b> (including WhatsApp, calls or notifications you tap) <b>submits your test</b>.</li>
-              <li>Closing or reloading the page <b>submits your test</b> with the answers given so far.</li>
+              <li>The test opens in <b>full screen</b>. Stay on the test screen until you finish.</li>
+              <li>The <b>first time</b> you leave full screen (for example by pressing <b>Esc</b>) or switch to <b>another tab, window or app</b> (including WhatsApp, calls or notifications you tap), you get <b>one warning</b> and can continue.</li>
+              <li>The <b>second time</b>, your test is <b>submitted automatically</b> with the answers given so far.</li>
+              <li>Closing or reloading the page <b>submits your test at once</b>, without a warning.</li>
               <li>Only the questions you answered before that are marked. You <b>cannot resume</b> an auto-submitted test.</li>
             </ul>
           </div>
@@ -406,7 +486,7 @@ function TestInstructions({ a, onStart }: { a: Attempt; onStart: () => void }) {
 
           <label style={{ display: "flex", gap: 10, alignItems: "flex-start", margin: "16px 0 8px", padding: 12, background: "#F5F8FD", borderRadius: 12, cursor: "pointer" }}>
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ width: 20, height: 20, marginTop: 1 }} />
-            <span className="small"><b>I have read and understood these instructions.</b> I know the test will be submitted automatically if I leave full screen, switch tabs or apps, or close the page.</span>
+            <span className="small"><b>I have read and understood these instructions.</b> I know I get only one warning if I leave full screen or switch tabs or apps, that the second time my test is submitted automatically, and that closing the page submits it at once.</span>
           </label>
         </div>
         <div style={{ display: "flex", gap: 10, justifyContent: "flex-end", padding: "12px 26px 22px", flexWrap: "wrap" }}>

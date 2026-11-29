@@ -1,9 +1,15 @@
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { requireRole, profileScope } from "@/lib/auth";
 import { handle } from "@/lib/http";
 import { linkUnassigned } from "@/lib/register";
+import { sweepExpired } from "@/lib/tests";
+
+// One meaning everywhere: a student "took a mock" when a mock test (Mock 1, 2, 3 or the national mock) was submitted.
+const MOCK_DONE = { type: { in: ["MOCK" as const, "NATIONAL_MOCK" as const] }, submittedAt: { not: null } };
+const MOCK_OPEN = { type: { in: ["MOCK" as const, "NATIONAL_MOCK" as const] }, submittedAt: null };
 
 /** Students in the staff member's part of the hierarchy, with filters. */
 export const GET = handle(async (req: Request) => {
@@ -17,6 +23,8 @@ export const GET = handle(async (req: Request) => {
   }).parse(Object.fromEntries([...sp.entries()].filter(([, v]) => v !== "")));
   const scope = profileScope(u, f.universityId);
   if (scope.universityId) await linkUnassigned(scope.universityId).catch(() => 0);
+  // Tests whose time ended but were never submitted (browser closed, connection lost) are closed first, so the counts below are complete.
+  const swept = await sweepExpired({ user: { profile: { is: scope } } }, 25, 5000).catch(() => null);
   const where = {
     ...scope,
     ...(f.campusId && !scope.campusId ? { campusId: f.campusId } : {}),
@@ -24,14 +32,14 @@ export const GET = handle(async (req: Request) => {
     ...(f.program ? { program: f.program } : {}),
     ...(f.section ? { section: f.section } : {}),
     ...(f.status ? { user: { status: f.status } } : {}),
-    ...(f.mock === "taken" ? { user: { ...(f.status ? { status: f.status } : {}), attempts: { some: { type: "MOCK" as const, submittedAt: { not: null } } } } } : {}),
-    ...(f.mock === "none" ? { user: { ...(f.status ? { status: f.status } : {}), attempts: { none: { type: "MOCK" as const, submittedAt: { not: null } } } } } : {}),
+    ...(f.mock === "taken" ? { user: { ...(f.status ? { status: f.status } : {}), attempts: { some: MOCK_DONE } } } : {}),
+    ...(f.mock === "none" ? { user: { ...(f.status ? { status: f.status } : {}), attempts: { none: MOCK_DONE } } } : {}),
     ...(f.q ? { OR: [{ fullName: { contains: f.q, mode: "insensitive" as const } }, { rollNumber: { contains: f.q, mode: "insensitive" as const } }] } : {}),
   };
   const [total, rows] = await Promise.all([
     prisma.profile.count({ where }),
     prisma.profile.findMany({
-      where, orderBy: f.sort === "new" ? [{ createdAt: "desc" as const }] : f.sort === "name" ? [{ fullName: "asc" as const }] : [{ rollNumber: "asc" as const }], skip: f.page * 200, take: 200,
+      where, orderBy: f.sort === "new" ? [{ createdAt: "desc" as const }] : f.sort === "name" ? [{ fullName: "asc" as const }] : [{ rollNumber: "asc" as const }], skip: f.page * 500, take: 500,
       include: { user: { select: { id: true, email: true, phone: true, status: true, lastSeenAt: true, uploads: { where: { kind: "ENROLLMENT_PROOF" }, select: { id: true, filename: true } }, _count: { select: { attempts: true } } } }, campus: { select: { name: true } }, department: { select: { name: true } } },
     }),
   ]);
@@ -40,12 +48,13 @@ export const GET = handle(async (req: Request) => {
   const mocks = (id: string) => Object.fromEntries(best.filter((b) => b.userId === id).map((b) => [b.label!, { best: Math.round(b._max.score ?? 0), tries: b._count }]));
 
   // Totals for the whole scope (not just this page): all students, by department, and who took a mock.
-  const [all, byDept, took] = await Promise.all([
+  const [all, byDept, took, inProgress] = await Promise.all([
     prisma.profile.count({ where: scope }),
     prisma.profile.groupBy({ by: ["departmentId"], where: scope, _count: true }),
-    prisma.profile.groupBy({ by: ["departmentId"], where: { ...scope, user: { attempts: { some: { type: "MOCK", submittedAt: { not: null } } } } }, _count: true }),
+    prisma.profile.groupBy({ by: ["departmentId"], where: { ...scope, user: { attempts: { some: MOCK_DONE } } }, _count: true }),
+    prisma.profile.count({ where: { ...scope, user: { attempts: { some: MOCK_OPEN } } } }),
   ]);
   const names = await prisma.department.findMany({ where: { id: { in: byDept.map((d) => d.departmentId).filter(Boolean) as string[] } }, select: { id: true, name: true } });
   const departments = byDept.map((d) => ({ id: d.departmentId, name: names.find((n) => n.id === d.departmentId)?.name ?? "No department yet", students: d._count, tookMock: took.find((t) => t.departmentId === d.departmentId)?._count ?? 0 })).sort((a, b) => b.students - a.students);
-  return { total, all, tookMock: took.reduce((t, x) => t + x._count, 0), departments, students: rows.map((r) => ({ ...r, mocks: mocks(r.userId) })) };
+  return { total, all, tookMock: took.reduce((t, x) => t + x._count, 0), inProgress, closing: !!swept?.more, departments, students: rows.map((r) => ({ ...r, mocks: mocks(r.userId) })) };
 });

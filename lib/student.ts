@@ -1,6 +1,7 @@
 // Student journey: game-style preparation levels, the three fixed mocks, and guidance after each mock.
 import { prisma } from "./db";
 import { SUBJECTS } from "./syllabus";
+import { usedSeconds } from "./tests";
 import type { Subject } from "@prisma/client";
 
 export const RANKS: [number, string][] = [[0, "Beginner"], [500, "Explorer"], [2000, "Achiever"], [5000, "Pro"], [10000, "NSCT Master"]];
@@ -87,18 +88,18 @@ export async function guidance(attemptId: string) {
 /** What a student did to prepare, for their focal person and the super admin. */
 export async function activity(userId: string) {
   const [attempts, videos, profile] = await Promise.all([
-    prisma.attempt.findMany({ where: { userId, submittedAt: { not: null } }, orderBy: { submittedAt: "desc" }, take: 100, select: { id: true, type: true, label: true, score: true, correct: true, total: true, startedAt: true, submittedAt: true, tabSwitches: true } }),
+    prisma.attempt.findMany({ where: { userId, submittedAt: { not: null } }, orderBy: { submittedAt: "desc" }, take: 100, select: { id: true, type: true, label: true, score: true, correct: true, total: true, startedAt: true, submittedAt: true, endsAt: true, lastSavedAt: true, tabSwitches: true } }),
     prisma.auditLog.findMany({ where: { actorId: userId, action: "study.video" }, orderBy: { createdAt: "desc" }, take: 50, select: { target: true, createdAt: true } }),
     prisma.profile.findUnique({ where: { userId }, select: { streakDays: true, readiness: true, bestMock: true, lastActiveDay: true } }),
   ]);
   const vids = await prisma.studyVideo.findMany({ where: { id: { in: videos.map((v) => v.target ?? "") } }, select: { id: true, title: true, subject: true } });
-  const minutes = Math.round(attempts.reduce((n, a) => n + (a.submittedAt!.getTime() - a.startedAt.getTime()) / 60000, 0));
+  const minutes = Math.round(attempts.reduce((n, a) => n + usedSeconds(a, a.total) / 60, 0));
   return {
     summary: {
       tests: attempts.length, prepSessions: attempts.filter((a) => a.type === "PRACTICE" || a.type === "MINI_MOCK").length,
       mocks: attempts.filter((a) => a.type === "MOCK").length, minutes, videos: videos.length, ...profile,
     },
-    attempts: attempts.map((a) => ({ ...a, minutes: Math.round((a.submittedAt!.getTime() - a.startedAt.getTime()) / 60000) })),
+    attempts: attempts.map((a) => ({ ...a, minutes: Math.round(usedSeconds(a, a.total) / 60) })),
     videos: videos.map((v) => ({ at: v.createdAt, video: vids.find((x) => x.id === v.target) ?? null })),
   };
 }

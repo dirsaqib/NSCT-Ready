@@ -1,5 +1,6 @@
 // Detailed mock test results: per section right, wrong and skipped, used by the web view, PDF and Excel.
 import { prisma } from "./db";
+import { usedSeconds } from "./tests";
 import { HttpError } from "./errors";
 import { profileScope, type SessionUser } from "./auth";
 import { SUBJECTS } from "./syllabus";
@@ -28,7 +29,7 @@ async function assertCanSee(u: SessionUser, userId: string) {
 export async function mockDetail(u: SessionUser, attemptId: string): Promise<MockDetail> {
   const a = await prisma.attempt.findUnique({
     where: { id: attemptId },
-    select: { id: true, userId: true, type: true, label: true, score: true, startedAt: true, submittedAt: true, flags: true,
+    select: { id: true, userId: true, type: true, label: true, score: true, startedAt: true, submittedAt: true, endsAt: true, lastSavedAt: true, flags: true,
       items: { orderBy: { position: "asc" }, select: { position: true, chosen: true, correct: true, timeSec: true, question: { select: { subject: true, topic: true } } } } },
   });
   if (!a) throw new HttpError(404, "Result not found.");
@@ -56,7 +57,7 @@ export async function mockDetail(u: SessionUser, attemptId: string): Promise<Moc
   const auto = a.flags?.find((f) => f.startsWith("AUTO_SUBMITTED_"));
   return {
     attemptId: a.id, label: a.label ?? (a.type === "NATIONAL_MOCK" ? "National mock" : a.type === "DIAGNOSTIC" ? "Diagnostic test" : "Mock test"), type: a.type,
-    submittedAt: a.submittedAt.toISOString(), minutes: Math.max(1, Math.round((a.submittedAt.getTime() - a.startedAt.getTime()) / 60000)),
+    submittedAt: a.submittedAt.toISOString(), minutes: Math.max(1, Math.round(usedSeconds(a) / 60)),
     score: Math.round(a.score), total: a.items.length, correct, wrong, skipped,
     autoSubmitted: auto ? auto.replace("AUTO_SUBMITTED_", "").replace(/_/g, " ").toLowerCase() : null,
     student: { userId: a.userId, fullName: p?.fullName ?? "Student", rollNumber: p?.rollNumber ?? "", program: p?.program ?? "", semester: p?.semester ?? "", section: p?.section ?? null, university: p?.university?.name ?? "", department: p?.department?.name ?? null },
@@ -64,33 +65,48 @@ export async function mockDetail(u: SessionUser, attemptId: string): Promise<Moc
   };
 }
 
-/** Mock results list: the student's own, or every student in the staff member's scope. */
-export async function mockList(u: SessionUser, opts: { label?: string; q?: string; take?: number }) {
+/**
+ * Mock results list: the student's own, or every student in the staff member's scope.
+ * Section totals are counted in the database (one row per test and subject), so thousands of tests load quickly and none are left out.
+ */
+export async function mockList(u: SessionUser, opts: { label?: string; labels?: string[]; q?: string; take?: number }) {
   const scopeIds = u.role === "STUDENT" ? [u.id] : null;
   const profileWhere = u.role === "STUDENT" ? { userId: u.id } : u.role === "ADMIN" ? {} : profileScope(u);
   const q = (opts.q ?? "").trim();
   const attempts = await prisma.attempt.findMany({
     where: {
       type: { in: [...MOCK_TYPES] }, submittedAt: { not: null },
-      ...(opts.label ? { label: opts.label } : {}),
+      ...(opts.label ? { label: opts.label } : opts.labels ? { label: { in: opts.labels } } : {}),
       ...(scopeIds ? { userId: { in: scopeIds } } : { user: { profile: { is: { ...profileWhere, ...(q ? { OR: [{ fullName: { contains: q, mode: "insensitive" } }, { rollNumber: { contains: q, mode: "insensitive" } }] } : {}) } } } }),
     },
-    orderBy: { submittedAt: "desc" }, take: Math.min(opts.take ?? 500, 3000),
-    select: { id: true, userId: true, type: true, label: true, score: true, startedAt: true, submittedAt: true, flags: true,
-      user: { select: { profile: { select: { fullName: true, rollNumber: true, program: true, semester: true, section: true, department: { select: { name: true } } } } } },
-      items: { select: { correct: true, chosen: true, question: { select: { subject: true } } } } },
+    orderBy: { submittedAt: "desc" }, take: Math.min(opts.take ?? 5000, 20000),
+    select: { id: true, userId: true, type: true, label: true, score: true, startedAt: true, submittedAt: true, endsAt: true, lastSavedAt: true, flags: true,
+      user: { select: { profile: { select: { fullName: true, rollNumber: true, program: true, semester: true, section: true, department: { select: { name: true } } } } } } },
   });
-  return attempts.map((a) => {
-    const sec: Record<string, { c: number; w: number; s: number; t: number }> = {};
-    for (const it of a.items) {
-      const k = it.question.subject; sec[k] = sec[k] ?? { c: 0, w: 0, s: 0, t: 0 }; sec[k].t++;
-      if (it.correct) sec[k].c++; else if (!it.chosen?.length) sec[k].s++; else sec[k].w++;
+  const bySubject = new Map<string, Record<string, { c: number; w: number; s: number; t: number }>>();
+  const ids = attempts.map((a) => a.id);
+  for (let i = 0; i < ids.length; i += 2000) {
+    const part = ids.slice(i, i + 2000);
+    const rows = await prisma.$queryRaw<{ attemptId: string; subject: string; t: number; c: number; s: number }[]>`
+      SELECT ai."attemptId" AS "attemptId", q."subject"::text AS "subject", COUNT(*)::int AS "t",
+        (COUNT(*) FILTER (WHERE ai."correct" IS TRUE))::int AS "c",
+        (COUNT(*) FILTER (WHERE ai."correct" IS NOT TRUE AND cardinality(ai."chosen") = 0 AND COALESCE(ai."code", '') = ''))::int AS "s"
+      FROM "AttemptItem" ai JOIN "Question" q ON q."id" = ai."questionId"
+      WHERE ai."attemptId" = ANY(${part})
+      GROUP BY ai."attemptId", q."subject"`;
+    for (const r of rows) {
+      const sec = bySubject.get(r.attemptId) ?? {};
+      sec[r.subject] = { c: r.c, s: r.s, w: r.t - r.c - r.s, t: r.t };
+      bySubject.set(r.attemptId, sec);
     }
+  }
+  return attempts.map((a) => {
+    const sec = bySubject.get(a.id) ?? {};
     const tot = Object.values(sec).reduce((x, y) => ({ c: x.c + y.c, w: x.w + y.w, s: x.s + y.s, t: x.t + y.t }), { c: 0, w: 0, s: 0, t: 0 });
     const p = a.user.profile;
     return {
-      attemptId: a.id, userId: a.userId, label: a.label ?? "Mock test", score: Math.round(a.score), submittedAt: a.submittedAt,
-      minutes: a.submittedAt ? Math.max(1, Math.round((a.submittedAt.getTime() - a.startedAt.getTime()) / 60000)) : 0,
+      attemptId: a.id, userId: a.userId, label: a.label ?? (a.type === "NATIONAL_MOCK" ? "National mock" : a.type === "DIAGNOSTIC" ? "Diagnostic test" : "Mock test"), type: a.type, score: Math.round(a.score), submittedAt: a.submittedAt,
+      minutes: Math.max(1, Math.round(usedSeconds(a) / 60)),
       autoSubmitted: !!a.flags?.some((f) => f.startsWith("AUTO_SUBMITTED_")),
       fullName: p?.fullName ?? "", rollNumber: p?.rollNumber ?? "", program: p?.program ?? "", semester: p?.semester ?? "", section: p?.section ?? null, department: p?.department?.name ?? null,
       correct: tot.c, wrong: tot.w, skipped: tot.s, total: tot.t, sections: sec,

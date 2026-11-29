@@ -1,5 +1,5 @@
 "use client";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { api, SUBJECT_SHORT } from "@/components/api";
 import { Page, Card, Stat, useApi, Loading, Table, Pill, Tabs, fmtDate, download, upload } from "@/components/ui";
@@ -22,7 +22,12 @@ function Students() {
   const [dept, setDept] = useState("");
   const [sort, setSort] = useState("roll");
   const [mock, setMock] = useState("");
-  const { data, error, reload } = useApi<{ total: number; all: number; tookMock: number; departments: { id: string | null; name: string; students: number; tookMock: number }[]; students: S[] }>(`/api/students?status=${status === "ALL" ? "" : status}&q=${encodeURIComponent(q)}&departmentId=${dept}&sort=${sort}&mock=${mock}`, [status, q, dept, sort, mock]);
+  const [page, setPage] = useState(0);
+  const filterKey = `${status}|${q}|${dept}|${sort}|${mock}`;
+  useEffect(() => { setPage(0); }, [filterKey]);
+  const { data, error, reload } = useApi<{ total: number; all: number; tookMock: number; inProgress?: number; closing?: boolean; departments: { id: string | null; name: string; students: number; tookMock: number }[]; students: S[] }>(`/api/students?status=${status === "ALL" ? "" : status}&q=${encodeURIComponent(q)}&departmentId=${dept}&sort=${sort}&mock=${mock}&page=${page}`, [status, q, dept, sort, mock, page]);
+  // Old tests that were never submitted are closed a few at a time. Keep refreshing until all are counted.
+  useEffect(() => { if (!data?.closing) return; const t = setTimeout(() => reload(), 2500); return () => clearTimeout(t); }, [data]); // eslint-disable-line react-hooks/exhaustive-deps
   const [open, setOpen] = useState<Detail | null>(null);
   const [picked, setPicked] = useState<string[]>([]);
   const [askRemove, setAskRemove] = useState(false);
@@ -73,6 +78,8 @@ function Students() {
             <span className="pill" style={{ fontSize: 13, padding: "6px 12px" }}><b>{data.all}</b>&nbsp;students in total</span>
             <span className="pill" style={{ fontSize: 13, padding: "6px 12px", background: "#DDF7EE", color: "#0B7A5E" }}><b>{data.tookMock}</b>&nbsp;took a mock</span>
             <span className="pill warn" style={{ fontSize: 13, padding: "6px 12px" }}><b>{data.all - data.tookMock}</b>&nbsp;no mock yet</span>
+            {data.closing && <span className="pill warn" style={{ fontSize: 13, padding: "6px 12px" }}>Counting unfinished tests, updating...</span>}
+            {!!data.inProgress && <span className="pill" style={{ fontSize: 13, padding: "6px 12px" }} title="These students have a mock open right now. It is counted as taken when they submit it or when its time ends."><b>{data.inProgress}</b>&nbsp;mock in progress now</span>}
             {data.departments.length > 1 && data.departments.map((d) => (
               <button key={d.id ?? "none"} type="button" onClick={() => setDept(dept === (d.id ?? "") ? "" : d.id ?? "")} className="pill" style={{ fontSize: 12.5, padding: "6px 12px", cursor: d.id ? "pointer" : "default", border: dept === d.id ? "2px solid var(--brand)" : "1px solid var(--line)", background: "#fff" }}>
                 {d.name}: <b>&nbsp;{d.students}</b>&nbsp;<span className="muted">({d.tookMock} took a mock)</span>
@@ -85,7 +92,13 @@ function Students() {
           {data && data.departments.length > 1 && <select value={dept} onChange={(e) => setDept(e.target.value)}><option value="">All departments</option>{data.departments.filter((d) => d.id).map((d) => <option key={d.id!} value={d.id!}>{d.name} ({d.students})</option>)}</select>}
           <select value={mock} onChange={(e) => setMock(e.target.value)}><option value="">Mock: everyone</option><option value="taken">Took a mock</option><option value="none">Has not taken a mock</option></select>
           <select value={sort} onChange={(e) => setSort(e.target.value)}><option value="roll">Sort by roll number</option><option value="name">Sort by name</option><option value="new">Newest first</option></select>
-          {data && <span className="small muted" style={{ marginLeft: "auto" }}>Showing {data.students.length} of {data.total}</span>}
+          {data && <span className="small muted" style={{ marginLeft: "auto", display: "inline-flex", gap: 8, alignItems: "center" }}>
+            {data.total ? `Showing ${page * 500 + 1} to ${page * 500 + data.students.length} of ${data.total}` : "No students"}
+            {data.total > 500 && <>
+              <button className="btn sm sec" disabled={page === 0} onClick={() => setPage(page - 1)}>Previous</button>
+              <button className="btn sm sec" disabled={(page + 1) * 500 >= data.total} onClick={() => setPage(page + 1)}>Next</button>
+            </>}
+          </span>}
         </div>
         {picked.length > 0 && (
           <div className="notice info" style={{ marginBottom: 12, display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
@@ -101,7 +114,7 @@ function Students() {
         {!data ? <Loading error={error} /> : (
           <Table rows={data.students} empty="No students here." cols={[
             [<input key="all" type="checkbox" aria-label="Select all on this page" checked={data.students.length > 0 && data.students.every((s) => picked.includes(s.userId))} onChange={(e) => setPicked(e.target.checked ? [...new Set([...picked, ...data.students.map((s) => s.userId)])] : picked.filter((id) => !data.students.some((s) => s.userId === id)))} /> as unknown as string, (s) => <input type="checkbox" aria-label={`Select ${s.fullName}`} checked={picked.includes(s.userId)} onChange={(e) => setPicked(e.target.checked ? [...picked, s.userId] : picked.filter((id) => id !== s.userId))} />],
-            ["#", (s) => <span className="tiny muted">{data.students.indexOf(s) + 1}</span>],
+            ["#", (s) => <span className="tiny muted">{page * 500 + data.students.indexOf(s) + 1}</span>],
             ["Name", (s) => <button className="btn ghost sm" onClick={async () => setOpen(await api<Detail>(`/api/students/${s.userId}`))}><b>{s.fullName}</b></button>],
             ["Roll number", (s) => s.rollNumber],
             ["Program", (s) => <span className="small">{s.program} · {s.semester}{s.section ?? ""}</span>],

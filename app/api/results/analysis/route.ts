@@ -7,6 +7,7 @@ import { HttpError } from "@/lib/errors";
 import { logError } from "@/lib/http";
 import { linkUnassigned } from "@/lib/register";
 import { mockList } from "@/lib/mockReport";
+import { sweepExpired } from "@/lib/tests";
 import { SUBJECTS } from "@/lib/syllabus";
 
 type Band = "Ready" | "Almost ready" | "Needs work" | "Not started";
@@ -25,12 +26,14 @@ export async function GET(req: Request) {
     const sp = new URL(req.url).searchParams;
     const scope = u.role === "ADMIN" && !sp.get("universityId") ? {} : profileScope(u, sp.get("universityId"));
     if ((scope as { universityId?: string }).universityId) await linkUnassigned((scope as { universityId: string }).universityId).catch(() => 0);
+    // Close tests whose time ended without a submit, so every student who sat a mock is included.
+    await sweepExpired(u.role === "ADMIN" && !sp.get("universityId") ? {} : { user: { profile: { is: scope } } }, 25, 6000).catch(() => null);
     const deptFilter = sp.get("department") || "", campusFilter = sp.get("campus") || "", uniFilter = sp.get("university") || "";
     const where = { ...scope, ...(deptFilter ? { departmentId: deptFilter } : {}), ...(campusFilter ? { campusId: campusFilter } : {}), ...(uniFilter && u.role === "ADMIN" ? { universityId: uniFilter } : {}) };
 
     const [profiles, attempts] = await Promise.all([
       prisma.profile.findMany({ where, select: { userId: true, fullName: true, rollNumber: true, program: true, semester: true, section: true, departmentId: true, department: { select: { name: true } }, campusId: true, campusName: true, campus: { select: { name: true } }, universityId: true, university: { select: { name: true } }, user: { select: { lastSeenAt: true, status: true } } } }),
-      mockList(u, { take: 3000 }),
+      mockList(u, { take: 20000 }),
     ]);
     // National percentile: where each student's best mock stands among every student in Pakistan who took one.
     const national = (await prisma.attempt.groupBy({ by: ["userId"], where: { type: "MOCK", label: { in: ["Mock 1", "Mock 2", "Mock 3"] }, submittedAt: { not: null } }, _max: { score: true } }))
@@ -41,7 +44,8 @@ export async function GET(req: Request) {
       return Math.round((100 * (below + eq / 2)) / national.length);
     };
     const ids = new Set(profiles.map((p) => p.userId));
-    const mine = attempts.filter((a) => ids.has(a.userId)).filter((a) => /^Mock [123]$/.test(a.label));
+    // Mock tests only (Mock 1, 2, 3 and the national mock). The diagnostic test is not a mock. Same rule as the Students page.
+    const mine = attempts.filter((a) => ids.has(a.userId)).filter((a) => a.type === "MOCK" || a.type === "NATIONAL_MOCK");
 
     // Per student
     const byStudent = new Map<string, typeof mine>();

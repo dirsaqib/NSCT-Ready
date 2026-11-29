@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { requireRole, profileScope } from "@/lib/auth";
 import { handle } from "@/lib/http";
 import { linkUnassigned } from "@/lib/register";
+import { sweepExpired } from "@/lib/tests";
 import { SUBJECTS } from "@/lib/syllabus";
 
 const DAY = 86400000;
@@ -20,6 +21,7 @@ export const GET = handle(async (req: Request) => {
   const q = new URL(req.url).searchParams;
   const scope = profileScope(u, q.get("universityId"));
   if (scope.universityId) await linkUnassigned(scope.universityId).catch(() => 0);
+  await sweepExpired({ user: { profile: { is: scope } } }, 20, 4000).catch(() => null); // close tests whose time ended without a submit
   const where: Record<string, unknown> = { ...scope };
   if (q.get("department")) where.departmentId = scope.departmentId ?? q.get("department");
   if (q.get("program")) where.program = q.get("program");

@@ -6,7 +6,8 @@ import { handle } from "@/lib/http";
 
 export const PATCH = handle(async (req: Request) => {
   const u = await requireUser({ allowWithout2fa: true });
-  const { locale } = z.object({ locale: z.enum(["en", "ur"]) }).parse(await req.json());
-  await prisma.user.update({ where: { id: u.id }, data: { locale } });
-  return { locale };
+  // The interface is English only. Any saved choice is set back to English.
+  z.object({ locale: z.string().max(5).optional() }).parse(await req.json().catch(() => ({})));
+  await prisma.user.update({ where: { id: u.id }, data: { locale: "en" } });
+  return { locale: "en" };
 });

@@ -439,6 +439,7 @@ model Attempt {
   labTest         LabTest?         @relation(fields: [labTestId], references: [id])
   seat            String?
   startedAt       DateTime         @default(now())
+  beganAt         DateTime?        // when the student pressed Start (locked tests)
   endsAt          DateTime?
   lastSavedAt     DateTime?
   submittedAt     DateTime?

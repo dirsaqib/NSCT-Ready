@@ -12,13 +12,8 @@ const FAST = process.env.ANTHROPIC_MODEL_FAST || "claude-haiku-5-5";
 const SMART = process.env.ANTHROPIC_MODEL_SMART || "claude-sonnet-5-5";
 const DAILY_LIMIT = Number(process.env.AI_DAILY_LIMIT || 40);
 
-export type Lang = "English" | "Urdu" | "Roman Urdu";
-const langLine = (l: Lang) =>
-  l === "Urdu"
-    ? "Answer in Urdu script. Keep technical terms in English."
-    : l === "Roman Urdu"
-      ? "Answer in Roman Urdu. Keep technical terms in English."
-      : "Answer in simple English.";
+export type Lang = "English";
+const langLine = (_l: Lang) => "Answer in simple English.";
 
 export async function useQuota(userId: string, cost = 1, limit = DAILY_LIMIT) {
   const day = pkDay();

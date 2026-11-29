@@ -1,7 +1,8 @@
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 import ExcelJS from "exceljs";
-import { requireUser } from "@/lib/auth";
+import { requireUser, profileScope } from "@/lib/auth";
+import { sweepExpired } from "@/lib/tests";
 import { HttpError } from "@/lib/errors";
 import { logError } from "@/lib/http";
 import { mockList } from "@/lib/mockReport";
@@ -12,7 +13,9 @@ export async function GET(req: Request) {
   try {
     const u = await requireUser();
     const sp = new URL(req.url).searchParams;
-    const rows = await mockList(u, { label: sp.get("label") || undefined, q: sp.get("q") || undefined, take: sp.get("format") === "xlsx" ? 3000 : 500 });
+    // Tests whose time ended without a submit are closed first, so their results appear here.
+    await sweepExpired(u.role === "STUDENT" ? { userId: u.id } : u.role === "ADMIN" ? {} : { user: { profile: { is: profileScope(u) } } }, u.role === "STUDENT" ? 5 : 25, 6000).catch(() => null);
+    const rows = await mockList(u, { label: sp.get("label") || undefined, q: sp.get("q") || undefined, take: sp.get("format") === "xlsx" ? 20000 : 5000 });
     if (sp.get("format") !== "xlsx") return Response.json({ rows, staff: u.role !== "STUDENT" });
 
     const wb = new ExcelJS.Workbook();

@@ -16,7 +16,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const brand = await getSetting<string>("branding.name");
   return (
     <Providers>
-      <LocaleProvider initial={(u.locale as "en" | "ur") ?? "en"}>
+      <LocaleProvider initial="en">
         <div className="app">
           <aside className="side">
             <div className="logo">

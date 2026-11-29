@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { signOut } from "next-auth/react";
-import { useT, LanguageToggle } from "./Locale";
+import { useT } from "./Locale";
 import { api } from "./api";
 import SimFusionMark from "./SimFusionMark";
 
@@ -60,7 +60,7 @@ export default function Nav({ role }: { role: string }) {
       <div className="nav-label">Account</div>
       {COMMON.map(link)}
       <div style={{ padding: "8px" }}><SimFusionMark /></div>
-      <div className="row" style={{ padding: "10px 8px" }}><LanguageToggle /><button className="btn sm sec" onClick={() => signOut({ callbackUrl: "/" })}>{t("common.signout")}</button></div>
+      <div className="row" style={{ padding: "10px 8px" }}><button className="btn sm sec" onClick={() => signOut({ callbackUrl: "/" })}>{t("common.signout")}</button></div>
     </nav>
   );
 }

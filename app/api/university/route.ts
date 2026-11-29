@@ -1,8 +1,10 @@
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 import { prisma } from "@/lib/db";
 import { requireRole, profileScope } from "@/lib/auth";
 import { handle } from "@/lib/http";
 import { linkUnassigned } from "@/lib/register";
+import { sweepExpired } from "@/lib/tests";
 import { SUBJECTS } from "@/lib/syllabus";
 
 /**
@@ -14,6 +16,7 @@ export const GET = handle(async (req: Request) => {
   const u = await requireRole("HOD");
   const scope = profileScope(u, new URL(req.url).searchParams.get("universityId"));
   if (scope.universityId) await linkUnassigned(scope.universityId).catch(() => 0);
+  await sweepExpired({ user: { profile: { is: scope } } }, 20, 4000).catch(() => null); // close tests whose time ended without a submit
 
   const profiles = await prisma.profile.findMany({
     where: scope,

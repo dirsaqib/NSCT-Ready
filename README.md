@@ -30,7 +30,7 @@ Staff scoping is enforced on the server (`profileScope` in `lib/auth.ts`). Staff
 - Two-factor (authenticator app) for all staff, with reset by the super admin
 - Account lock after 5 wrong codes, rate limits on sign-in, OTP, AI and payments
 - Status: pending, verified, active, blocked. Focal persons verify or ask the student to fix details. Changing roll number or university sends the account back to pending
-- English and Urdu interface (right to left)
+- English interface
 
 **Students**
 - Diagnostic, full mock, subject mini mock, national mock in a scheduled window (one attempt), topic practice with a difficulty filter, mistakes notebook, bookmarks

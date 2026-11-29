@@ -12,6 +12,6 @@ export const GET = handle(async (req: Request) => {
     if (process.env.ANTHROPIC_API_KEY) await useQuota(u.id, 2);
     await prisma.coachAdvice.deleteMany({ where: { userId: u.id } });
   }
-  const lang = u.locale === "ur" ? "Roman Urdu" : "English";
+  const lang = "English";
   return { coach: await getCoach(u.id, lang) };
 });

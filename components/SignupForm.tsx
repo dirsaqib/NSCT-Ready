@@ -84,12 +84,9 @@ export default function SignupForm({ kind }: { kind: "student" | "focal" }) {
         </label>
         {kind === "student" ? (
           <>
-            <div className="grid g2">
-              <label className="f"><span>Department<Req /></span>
+            <label className="f"><span>Department<Req /></span>
                 <SearchSelect key={uni} textName="departmentName" options={deptOptions} value={deptOptions.some((d) => d.id === dept) ? dept : ""} onChange={(id) => id && setDept(id)} onText={setDept} allowFree placeholder="Search or type your department" required />
               </label>
-              <label className="f"><span>Campus (optional)</span><input name="campusName" placeholder="e.g. Islamabad, Main campus" /></label>
-            </div>
             <label className="f"><span>Program<Req /></span>
               <select required value={program} onChange={(e) => setProgram(e.target.value)} name={program === OTHER ? undefined : "program"}>
                 <option value="" disabled>Select your program</option>

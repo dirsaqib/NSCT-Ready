@@ -4,10 +4,11 @@ import { requireUser } from "@/lib/auth";
 import { handle } from "@/lib/http";
 import { startAttempt } from "@/lib/tests";
 import { clientIp } from "@/lib/audit";
+import { SUBJECT_KEYS } from "@/lib/syllabus";
 
 const Body = z.object({
   type: z.enum(["DIAGNOSTIC", "MOCK", "MINI_MOCK", "NATIONAL_MOCK", "PRACTICE", "MISTAKES", "EMPLOYER_ASSESSMENT", "LAB_TEST"]),
-  subject: z.enum(["PS", "PROG", "DSA", "DB", "SE", "WEB", "AI", "NET", "OS", "SEC"]).optional(),
+  subject: z.enum(SUBJECT_KEYS).optional(),
   topic: z.string().max(60).optional(),
   difficulty: z.number().int().min(1).max(3).optional(),
   count: z.number().int().min(1).max(30).optional(),

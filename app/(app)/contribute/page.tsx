@@ -30,7 +30,7 @@ function Contribute() {
   const [up, setUp] = useState<{ added: number; failed: { row: number; error: string }[]; bank: string } | null>(null);
   const [upErr, setUpErr] = useState("");
   const [drafts, setDrafts] = useState<QDraft[]>([]);
-  const [aiSub, setAiSub] = useState("PS");
+  const [aiSub, setAiSub] = useState("PF");
   const [similar, setSimilar] = useState<{ id: string; text: string }[]>([]);
   const send = async (q: QDraft, source = "FACULTY") => {
     const r = await api<{ similar: { id: string; text: string }[] }>("/api/questions", { body: { ...q, source, bank, departmentId: deptId || undefined, universityId: uniId || undefined } });

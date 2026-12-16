@@ -3,9 +3,10 @@ import { z } from "zod";
 import { requireRole } from "@/lib/auth";
 import { handle } from "@/lib/http";
 import { generateQuestions, useQuota } from "@/lib/ai";
+import { SUBJECT_KEYS } from "@/lib/syllabus";
 
 const Body = z.object({
-  subject: z.enum(["PS", "PROG", "DSA", "DB", "SE", "WEB", "AI", "NET", "OS", "SEC"]),
+  subject: z.enum(SUBJECT_KEYS),
   topic: z.string().max(60).optional(),
   count: z.number().int().min(1).max(10).default(5),
 });

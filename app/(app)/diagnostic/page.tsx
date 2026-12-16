@@ -9,7 +9,7 @@ export default function Diagnostic() {
         <div className="card">
           <h2>How it works</h2>
           <ul style={{ paddingLeft: 18, lineHeight: 1.9 }}>
-            <li>20 questions, weighted like the syllabus</li><li>25 minutes, timed by the server</li>
+            <li>20 questions, two from each of the ten Computing Core courses</li><li>40 minutes, timed by the server</li>
             <li>Flag questions and come back to them</li><li>Answers and explanations at the end</li>
           </ul>
           <StartButton type="DIAGNOSTIC" label="Start diagnostic" />

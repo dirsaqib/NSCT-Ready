@@ -20,6 +20,19 @@ Built with Next.js 14, TypeScript, PostgreSQL (Prisma), NextAuth and the Anthrop
 
 Staff scoping is enforced on the server (`profileScope` in `lib/auth.ts`). Staff roles must use two-factor sign-in.
 
+## NSCT 2027 framework
+
+The platform follows the HEC and ETC framework for NSCT 2027 (computer based test on 23 and 24 January 2027).
+
+- Part A: single best answer MCQs with four options and no negative marking. Section I covers ten Computing Core courses with equal weight (75%). Section II covers the three Domain Core courses of the student's programme (25%)
+- Section I courses: PF, OOP, DB, DS, SEC, AI, NET, SE, OS, AA. Courses, programmes and papers are defined in `lib/syllabus.ts`
+- Every question carries a cognitive level (Understand, Apply, Analyse, Evaluate), a graduate attribute (GA2 to GA5) and a competency. No recall questions
+- The 2027 question bank is in `seed/questions27-<COURSE>.json` and is loaded by `prisma/seed.ts` on every deploy. Older questions stay in the database but are retired from papers
+- Mock papers are built by `nsctPaper` in `lib/tests.ts`. Section II is added to a mock only when all three courses of the programme have enough live questions
+- Section II bank so far: Computer Science (TOA, CA, PDC), Software Engineering (SCD, SQE, SRE), Artificial Intelligence (ML, DL, NLP) and Data Mining from the Data Science paper. A student sees the Domain Core courses of their own programme in Preparation (`preparation` in `lib/student.ts`) as soon as those courses have live questions
+- Part B practice (`/partb`): one scenario, 30 minutes, one prompt of 300 to 600 words, marked on five criteria out of 100. AI marking needs `ANTHROPIC_API_KEY` and can be switched off with `PARTB_AI_MARKING=off`. `PARTB_AI_DAILY` sets the marked attempts per student per day (default 3)
+- Reports: students see a skills profile by level, attribute and competency. Staff see a Graduate attributes tab in Result reports and Part B results
+
 ## Features
 
 **Sign-in and accounts**
@@ -133,7 +146,7 @@ Before each national mock: load test with k6 at 20,000 concurrent students, scal
 - Test JazzCash and Easypaisa in sandbox with the merchant team. Field names follow the public guides
 - Register the WhatsApp template and an SMS sender ID with PTA
 - Legal review of the terms and privacy pages against PECA and Pakistan's data protection rules
-- Load the question bank to at least 3,000 reviewed questions, with a separate secure pool for national mocks
+- Keep at least 300 reviewed questions per course, with a separate secure pool for national mocks
 
 ## Branding
 

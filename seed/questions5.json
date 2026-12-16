@@ -13,7 +13,8 @@
 ],
 "a": 1,
 "e": "\"Lahore\" has 6 characters.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (introduction to programming)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (introduction to programming).",
+"x": 1
 },
 {
 "id": "q5-002",
@@ -29,7 +30,8 @@
 ],
 "a": 1,
 "e": "Integer division truncates toward zero, giving 3.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (introduction to programming)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (introduction to programming).",
+"x": 1
 },
 {
 "id": "q5-003",
@@ -45,7 +47,8 @@
 ],
 "a": 1,
 "e": "// is floor division, so 7 // 2 is 3.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (introduction to programming)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (introduction to programming).",
+"x": 1
 },
 {
 "id": "q5-004",
@@ -61,7 +64,8 @@
 ],
 "a": 0,
 "e": "17 = 5 x 3 + 2, so the remainder is 2.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Operators and expressions. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (operators)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Operators and expressions. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (operators).",
+"x": 1
 },
 {
 "id": "q5-005",
@@ -77,7 +81,8 @@
 ],
 "a": 2,
 "e": "Modifying x twice without a sequence point is undefined behaviour in C.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Operators and expressions. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (operators)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Operators and expressions. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (operators).",
+"x": 1
 },
 {
 "id": "q5-006",
@@ -93,7 +98,8 @@
 ],
 "a": 2,
 "e": "A boolean holds exactly two values, true and false.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Data types and variables. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (data types)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Data types and variables. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (data types).",
+"x": 1
 },
 {
 "id": "q5-007",
@@ -109,7 +115,8 @@
 ],
 "a": 1,
 "e": "One byte is 8 bits.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Data types and variables. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (data types)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Data types and variables. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (data types).",
+"x": 1
 },
 {
 "id": "q5-008",
@@ -125,7 +132,8 @@
 ],
 "a": 1,
 "e": "Two's complement 8-bit range is -128 to 127.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Data types and variables. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (data types)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Data types and variables. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (data types).",
+"x": 1
 },
 {
 "id": "q5-009",
@@ -141,7 +149,8 @@
 ],
 "a": 1,
 "e": "i takes 0, 3, 6, 9, so it prints 4 times.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Control structures. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (control statements)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Control structures. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (control statements).",
+"x": 1
 },
 {
 "id": "q5-010",
@@ -157,7 +166,8 @@
 ],
 "a": 1,
 "e": "break leaves the nearest enclosing loop.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Control structures. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (control statements)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Control structures. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (control statements).",
+"x": 1
 },
 {
 "id": "q5-011",
@@ -173,7 +183,8 @@
 ],
 "a": 1,
 "e": "Recursion means a function calls itself.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Functions and methods. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (functions and methods)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Functions and methods. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (functions and methods).",
+"x": 1
 },
 {
 "id": "q5-012",
@@ -189,7 +200,8 @@
 ],
 "a": 1,
 "e": "Changes inside the function affect the original variable.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Functions and methods. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (functions and methods)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Functions and methods. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (functions and methods).",
+"x": 1
 },
 {
 "id": "q5-013",
@@ -222,7 +234,8 @@
 ],
 "a": 1,
 "e": "Encapsulation bundles data with methods and restricts direct access.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes, inheritance and polymorphism)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes, inheritance and polymorphism).",
+"x": 1
 },
 {
 "id": "q5-015",
@@ -238,7 +251,8 @@
 ],
 "a": 1,
 "e": "Overriding replaces an inherited method in the subclass.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes, inheritance and polymorphism)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes, inheritance and polymorphism).",
+"x": 1
 },
 {
 "id": "q5-016",
@@ -254,7 +268,8 @@
 ],
 "a": 0,
 "e": "Overloading is compile-time polymorphism by parameter list.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes, inheritance and polymorphism)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes, inheritance and polymorphism).",
+"x": 1
 },
 {
 "id": "q5-017",
@@ -270,7 +285,8 @@
 ],
 "a": 0,
 "e": "Java supports single class inheritance. Multiple interfaces can be implemented.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes, inheritance and polymorphism)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes, inheritance and polymorphism).",
+"x": 1
 },
 {
 "id": "q5-018",
@@ -286,7 +302,8 @@
 ],
 "a": 1,
 "e": "Dynamic dispatch selects the method from the actual object type.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes, inheritance and polymorphism)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes, inheritance and polymorphism).",
+"x": 1
 },
 {
 "id": "q5-019",
@@ -319,7 +336,8 @@
 ],
 "a": 0,
 "e": "Multiplying a string repeats it.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Strings and text processing. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (strings)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Strings and text processing. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (strings).",
+"x": 1
 },
 {
 "id": "q5-021",
@@ -335,7 +353,8 @@
 ],
 "a": 1,
 "e": "Slicing takes indexes 1, 2 and 3: a, k, i.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Strings and text processing. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (strings)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Strings and text processing. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (strings).",
+"x": 1
 },
 {
 "id": "q5-022",
@@ -385,7 +404,8 @@
 ],
 "a": 1,
 "e": "Java checks array bounds at run time.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Exception handling. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (exception handling)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Exception handling. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (exception handling).",
+"x": 1
 },
 {
 "id": "q5-025",
@@ -435,7 +455,8 @@
 ],
 "a": 1,
 "e": "Leaked memory stays reserved and cannot be reused.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Memory management. Further reading: Kernighan and Ritchie, The C Programming Language (pointers and dynamic memory)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Memory management. Further reading: Kernighan and Ritchie, The C Programming Language (pointers and dynamic memory).",
+"x": 1
 },
 {
 "id": "q5-028",
@@ -451,7 +472,8 @@
 ],
 "a": 1,
 "e": "&x is the address of x.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Kernighan and Ritchie, The C Programming Language (types, operators, pointers and arrays)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Kernighan and Ritchie, The C Programming Language (types, operators, pointers and arrays).",
+"x": 1
 },
 {
 "id": "q5-029",
@@ -467,7 +489,8 @@
 ],
 "a": 1,
 "e": "* dereferences the pointer to get the value.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Kernighan and Ritchie, The C Programming Language (types, operators, pointers and arrays)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Kernighan and Ritchie, The C Programming Language (types, operators, pointers and arrays).",
+"x": 1
 },
 {
 "id": "q5-030",
@@ -483,7 +506,8 @@
 ],
 "a": 1,
 "e": "y and x name the same list, so x now has 4 items.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Python documentation (docs.python.org) (the Python tutorial)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Python documentation (docs.python.org) (the Python tutorial).",
+"x": 1
 },
 {
 "id": "q5-031",
@@ -499,7 +523,8 @@
 ],
 "a": 1,
 "e": "Use equals() to compare string contents.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes and objects in Java)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes and objects in Java).",
+"x": 1
 },
 {
 "id": "q5-032",
@@ -515,7 +540,8 @@
 ],
 "a": 2,
 "e": "n iterations inside n iterations is n x n.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-033",
@@ -531,7 +557,8 @@
 ],
 "a": 1,
 "e": "Doubling reaches n after log2 n steps.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-034",
@@ -547,7 +574,8 @@
 ],
 "a": 1,
 "e": "Binary search halves a sorted range.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Searching algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Searching algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees).",
+"x": 1
 },
 {
 "id": "q5-035",
@@ -563,7 +591,8 @@
 ],
 "a": 1,
 "e": "log2(1024) = 10, plus one final check gives about 11.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Searching algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Searching algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees).",
+"x": 1
 },
 {
 "id": "q5-036",
@@ -579,7 +608,8 @@
 ],
 "a": 2,
 "e": "It may check every element.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Searching algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Searching algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees).",
+"x": 1
 },
 {
 "id": "q5-037",
@@ -595,7 +625,8 @@
 ],
 "a": 1,
 "e": "Merge sort is always O(n log n). Quick sort can degrade to O(n^2).",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Sorting algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (sorting and order statistics)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Sorting algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (sorting and order statistics).",
+"x": 1
 },
 {
 "id": "q5-038",
@@ -611,7 +642,8 @@
 ],
 "a": 1,
 "e": "Insertion sort runs in near O(n) on nearly sorted input.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Sorting algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (sorting and order statistics)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Sorting algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (sorting and order statistics).",
+"x": 1
 },
 {
 "id": "q5-039",
@@ -644,7 +676,8 @@
 ],
 "a": 1,
 "e": "Each pass bubbles the largest remaining element to the end.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Sorting algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (sorting and order statistics)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Sorting algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (sorting and order statistics).",
+"x": 1
 },
 {
 "id": "q5-041",
@@ -660,7 +693,8 @@
 ],
 "a": 0,
 "e": "Pops remove 3 then 2, leaving 1.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Linear data structures. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary data structures)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Linear data structures. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary data structures).",
+"x": 1
 },
 {
 "id": "q5-042",
@@ -676,7 +710,8 @@
 ],
 "a": 1,
 "e": "The call stack stores return addresses and local variables.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Linear data structures. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary data structures)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Linear data structures. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary data structures).",
+"x": 1
 },
 {
 "id": "q5-043",
@@ -692,7 +727,8 @@
 ],
 "a": 1,
 "e": "Evaluate A + B first, then multiply by C.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Linear data structures. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary data structures)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Linear data structures. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary data structures).",
+"x": 1
 },
 {
 "id": "q5-044",
@@ -708,7 +744,8 @@
 ],
 "a": 0,
 "e": "Only the head pointer changes.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Linear data structures. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary data structures)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Linear data structures. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary data structures).",
+"x": 1
 },
 {
 "id": "q5-045",
@@ -724,7 +761,8 @@
 ],
 "a": 1,
 "e": "You must walk k nodes from the head.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Linear data structures. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary data structures)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Linear data structures. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary data structures).",
+"x": 1
 },
 {
 "id": "q5-046",
@@ -740,7 +778,8 @@
 ],
 "a": 1,
 "e": "Binary means at most two children.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees).",
+"x": 1
 },
 {
 "id": "q5-047",
@@ -756,7 +795,8 @@
 ],
 "a": 1,
 "e": "Left, root, right visits keys in ascending order.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees).",
+"x": 1
 },
 {
 "id": "q5-048",
@@ -772,7 +812,8 @@
 ],
 "a": 2,
 "e": "2^(h+1) - 1 = 2^4 - 1 = 15.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees).",
+"x": 1
 },
 {
 "id": "q5-049",
@@ -788,7 +829,8 @@
 ],
 "a": 2,
 "e": "Sorted inserts create a chain like a linked list.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees).",
+"x": 1
 },
 {
 "id": "q5-050",
@@ -804,7 +846,8 @@
 ],
 "a": 1,
 "e": "Pre-order is root, left, right.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees).",
+"x": 1
 },
 {
 "id": "q5-051",
@@ -820,7 +863,8 @@
 ],
 "a": 1,
 "e": "The heap property keeps the maximum at the root.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Non-linear data structures. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (heapsort and priority queues)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Non-linear data structures. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (heapsort and priority queues).",
+"x": 1
 },
 {
 "id": "q5-052",
@@ -836,7 +880,8 @@
 ],
 "a": 0,
 "e": "A good hash spreads keys so lookups are constant time on average.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Hashing. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (hash tables)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Hashing. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (hash tables).",
+"x": 1
 },
 {
 "id": "q5-053",
@@ -852,7 +897,8 @@
 ],
 "a": 1,
 "e": "Collisions are handled by chaining or open addressing.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Hashing. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (hash tables)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Hashing. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (hash tables).",
+"x": 1
 },
 {
 "id": "q5-054",
@@ -868,7 +914,8 @@
 ],
 "a": 1,
 "e": "Breadth-first search explores level by level with a queue.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Graph algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary graph algorithms and shortest paths)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Graph algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary graph algorithms and shortest paths).",
+"x": 1
 },
 {
 "id": "q5-055",
@@ -884,7 +931,8 @@
 ],
 "a": 1,
 "e": "Depth-first search goes deep using a stack.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Graph algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary graph algorithms and shortest paths)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Graph algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary graph algorithms and shortest paths).",
+"x": 1
 },
 {
 "id": "q5-056",
@@ -934,7 +982,8 @@
 ],
 "a": 1,
 "e": "It splits the problem, solves halves and merges.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Algorithm design techniques. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (divide-and-conquer, greedy algorithms and dynamic programming)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Algorithm design techniques. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (divide-and-conquer, greedy algorithms and dynamic programming).",
+"x": 1
 },
 {
 "id": "q5-059",
@@ -950,7 +999,8 @@
 ],
 "a": 1,
 "e": "DP stores sub-problem answers to avoid recomputation.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Algorithm design techniques. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (divide-and-conquer, greedy algorithms and dynamic programming)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Algorithm design techniques. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (divide-and-conquer, greedy algorithms and dynamic programming).",
+"x": 1
 },
 {
 "id": "q5-060",
@@ -966,7 +1016,8 @@
 ],
 "a": 1,
 "e": "Without a base case, recursion never ends.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Foundations of data structures and algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (divide-and-conquer and recurrences)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Foundations of data structures and algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (divide-and-conquer and recurrences).",
+"x": 1
 },
 {
 "id": "q5-061",
@@ -982,7 +1033,8 @@
 ],
 "a": 2,
 "e": "Each call branches into two more calls.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Foundations of data structures and algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (divide-and-conquer and recurrences)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Foundations of data structures and algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (divide-and-conquer and recurrences).",
+"x": 1
 },
 {
 "id": "q5-062",
@@ -998,7 +1050,8 @@
 ],
 "a": 1,
 "e": "COUNT(*) counts every row, including those with nulls.",
-"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL)."
+"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL).",
+"x": 1
 },
 {
 "id": "q5-063",
@@ -1014,7 +1067,8 @@
 ],
 "a": 1,
 "e": "DESC sorts in descending order.",
-"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL)."
+"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL).",
+"x": 1
 },
 {
 "id": "q5-064",
@@ -1030,7 +1084,8 @@
 ],
 "a": 1,
 "e": "TRUNCATE empties the table quickly and keeps its definition.",
-"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL)."
+"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL).",
+"x": 1
 },
 {
 "id": "q5-065",
@@ -1046,7 +1101,8 @@
 ],
 "a": 1,
 "e": "BETWEEN is inclusive at both ends.",
-"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL)."
+"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL).",
+"x": 1
 },
 {
 "id": "q5-066",
@@ -1062,7 +1118,8 @@
 ],
 "a": 1,
 "e": "% matches zero or more characters. _ matches exactly one.",
-"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL)."
+"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL).",
+"x": 1
 },
 {
 "id": "q5-067",
@@ -1095,7 +1152,8 @@
 ],
 "a": 1,
 "e": "One candidate key is chosen as the primary key.",
-"r": "NSCT area: Databases, sub-area: Relational database concepts. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to the relational model)."
+"r": "NSCT area: Databases, sub-area: Relational database concepts. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to the relational model).",
+"x": 1
 },
 {
 "id": "q5-069",
@@ -1213,7 +1271,8 @@
 ],
 "a": 2,
 "e": "Both sides have many, so a junction table is needed.",
-"r": "NSCT area: Databases, sub-area: Data models. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (database design using the E-R model)."
+"r": "NSCT area: Databases, sub-area: Data models. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (database design using the E-R model).",
+"x": 1
 },
 {
 "id": "q5-076",
@@ -1297,7 +1356,8 @@
 ],
 "a": 1,
 "e": "Sprints usually last 1 to 4 weeks.",
-"r": "NSCT area: Software Engineering, sub-area: Agile software development. Further reading: The Scrum Guide (scrumguides.org) (roles, events and artifacts)."
+"r": "NSCT area: Software Engineering, sub-area: Agile software development. Further reading: The Scrum Guide (scrumguides.org) (roles, events and artifacts).",
+"x": 1
 },
 {
 "id": "q5-081",
@@ -1330,7 +1390,8 @@
 ],
 "a": 1,
 "e": "It is a short daily team sync.",
-"r": "NSCT area: Software Engineering, sub-area: Agile software development. Further reading: The Scrum Guide (scrumguides.org) (roles, events and artifacts)."
+"r": "NSCT area: Software Engineering, sub-area: Agile software development. Further reading: The Scrum Guide (scrumguides.org) (roles, events and artifacts).",
+"x": 1
 },
 {
 "id": "q5-083",
@@ -1346,7 +1407,8 @@
 ],
 "a": 0,
 "e": "User stories describe value from the user's view.",
-"r": "NSCT area: Software Engineering, sub-area: Agile software development. Further reading: The Scrum Guide (scrumguides.org) (roles, events and artifacts)."
+"r": "NSCT area: Software Engineering, sub-area: Agile software development. Further reading: The Scrum Guide (scrumguides.org) (roles, events and artifacts).",
+"x": 1
 },
 {
 "id": "q5-084",
@@ -1396,7 +1458,8 @@
 ],
 "a": 1,
 "e": "Unit tests check the smallest testable parts.",
-"r": "NSCT area: Software Engineering, sub-area: Software testing. Further reading: Sommerville, Software Engineering (software testing)."
+"r": "NSCT area: Software Engineering, sub-area: Software testing. Further reading: Sommerville, Software Engineering (software testing).",
+"x": 1
 },
 {
 "id": "q5-087",
@@ -1480,7 +1543,8 @@
 ],
 "a": 1,
 "e": "This makes systems easier to change and test.",
-"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Sommerville, Software Engineering (design and implementation)."
+"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Sommerville, Software Engineering (design and implementation).",
+"x": 1
 },
 {
 "id": "q5-092",
@@ -1496,7 +1560,8 @@
 ],
 "a": 1,
 "e": "Used for shared resources like a configuration object.",
-"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Sommerville, Software Engineering (design and implementation)."
+"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Sommerville, Software Engineering (design and implementation).",
+"x": 1
 },
 {
 "id": "q5-093",
@@ -1512,7 +1577,8 @@
 ],
 "a": 0,
 "e": "Subscribers are notified automatically on change.",
-"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Sommerville, Software Engineering (design and implementation)."
+"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Sommerville, Software Engineering (design and implementation).",
+"x": 1
 },
 {
 "id": "q5-094",
@@ -1528,7 +1594,8 @@
 ],
 "a": 1,
 "e": "Class diagrams show attributes, methods and associations.",
-"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Fowler, UML Distilled (class, sequence and state diagrams)."
+"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Fowler, UML Distilled (class, sequence and state diagrams).",
+"x": 1
 },
 {
 "id": "q5-095",
@@ -1544,7 +1611,8 @@
 ],
 "a": 1,
 "e": "Sequence diagrams have lifelines and ordered messages.",
-"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Fowler, UML Distilled (class, sequence and state diagrams)."
+"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Fowler, UML Distilled (class, sequence and state diagrams).",
+"x": 1
 },
 {
 "id": "q5-096",
@@ -1577,7 +1645,8 @@
 ],
 "a": 0,
 "e": "git push sends commits to the remote.",
-"r": "NSCT area: Software Engineering, sub-area: Software configuration management. Further reading: Chacon and Straub, Pro Git (git-scm.com/book) (Git basics and branching)."
+"r": "NSCT area: Software Engineering, sub-area: Software configuration management. Further reading: Chacon and Straub, Pro Git (git-scm.com/book) (Git basics and branching).",
+"x": 1
 },
 {
 "id": "q5-098",
@@ -1593,7 +1662,8 @@
 ],
 "a": 0,
 "e": "Git cannot decide which change to keep.",
-"r": "NSCT area: Software Engineering, sub-area: Software configuration management. Further reading: Chacon and Straub, Pro Git (git-scm.com/book) (Git basics and branching)."
+"r": "NSCT area: Software Engineering, sub-area: Software configuration management. Further reading: Chacon and Straub, Pro Git (git-scm.com/book) (Git basics and branching).",
+"x": 1
 },
 {
 "id": "q5-099",
@@ -1609,7 +1679,8 @@
 ],
 "a": 1,
 "e": "<a href=\"...\"> creates a clickable link.",
-"r": "NSCT area: Web Development, sub-area: HTML. Further reading: MDN Web Docs (developer.mozilla.org) (HTML)."
+"r": "NSCT area: Web Development, sub-area: HTML. Further reading: MDN Web Docs (developer.mozilla.org) (HTML).",
+"x": 1
 },
 {
 "id": "q5-100",
@@ -1625,7 +1696,8 @@
 ],
 "a": 1,
 "e": "h1 is the top-level heading.",
-"r": "NSCT area: Web Development, sub-area: HTML. Further reading: MDN Web Docs (developer.mozilla.org) (HTML)."
+"r": "NSCT area: Web Development, sub-area: HTML. Further reading: MDN Web Docs (developer.mozilla.org) (HTML).",
+"x": 1
 },
 {
 "id": "q5-101",
@@ -1641,7 +1713,8 @@
 ],
 "a": 1,
 "e": "alt text helps screen readers and shows if the image fails.",
-"r": "NSCT area: Web Development, sub-area: HTML. Further reading: MDN Web Docs (developer.mozilla.org) (HTML)."
+"r": "NSCT area: Web Development, sub-area: HTML. Further reading: MDN Web Docs (developer.mozilla.org) (HTML).",
+"x": 1
 },
 {
 "id": "q5-102",
@@ -1657,7 +1730,8 @@
 ],
 "a": 2,
 "e": "type=\"password\" masks the input.",
-"r": "NSCT area: Web Development, sub-area: HTML. Further reading: MDN Web Docs (developer.mozilla.org) (HTML)."
+"r": "NSCT area: Web Development, sub-area: HTML. Further reading: MDN Web Docs (developer.mozilla.org) (HTML).",
+"x": 1
 },
 {
 "id": "q5-103",
@@ -1673,7 +1747,8 @@
 ],
 "a": 1,
 "e": "fieldset with legend groups form controls.",
-"r": "NSCT area: Web Development, sub-area: HTML. Further reading: MDN Web Docs (developer.mozilla.org) (HTML)."
+"r": "NSCT area: Web Development, sub-area: HTML. Further reading: MDN Web Docs (developer.mozilla.org) (HTML).",
+"x": 1
 },
 {
 "id": "q5-104",
@@ -1706,7 +1781,8 @@
 ],
 "a": 2,
 "e": "Content, padding, border, then margin.",
-"r": "NSCT area: Web Development, sub-area: CSS. Further reading: MDN Web Docs (developer.mozilla.org) (CSS)."
+"r": "NSCT area: Web Development, sub-area: CSS. Further reading: MDN Web Docs (developer.mozilla.org) (CSS).",
+"x": 1
 },
 {
 "id": "q5-106",
@@ -1722,7 +1798,8 @@
 ],
 "a": 1,
 "e": "Flexbox arranges items along one axis.",
-"r": "NSCT area: Web Development, sub-area: CSS. Further reading: MDN Web Docs (developer.mozilla.org) (CSS)."
+"r": "NSCT area: Web Development, sub-area: CSS. Further reading: MDN Web Docs (developer.mozilla.org) (CSS).",
+"x": 1
 },
 {
 "id": "q5-107",
@@ -1755,7 +1832,8 @@
 ],
 "a": 1,
 "e": "A long-standing quirk: typeof null is \"object\".",
-"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide)."
+"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide).",
+"x": 1
 },
 {
 "id": "q5-109",
@@ -1771,7 +1849,8 @@
 ],
 "a": 1,
 "e": "The number is converted to a string and joined.",
-"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide)."
+"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide).",
+"x": 1
 },
 {
 "id": "q5-110",
@@ -1804,7 +1883,8 @@
 ],
 "a": 1,
 "e": "map doubles each element.",
-"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide)."
+"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide).",
+"x": 1
 },
 {
 "id": "q5-112",
@@ -1820,7 +1900,8 @@
 ],
 "a": 1,
 "e": "push appends. pop removes from the end.",
-"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide)."
+"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide).",
+"x": 1
 },
 {
 "id": "q5-113",
@@ -1836,7 +1917,8 @@
 ],
 "a": 1,
 "e": "Promises handle asynchronous results.",
-"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide)."
+"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide).",
+"x": 1
 },
 {
 "id": "q5-114",
@@ -1852,7 +1934,8 @@
 ],
 "a": 1,
 "e": "POST sends data in the request body.",
-"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (HTTP)."
+"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (HTTP).",
+"x": 1
 },
 {
 "id": "q5-115",
@@ -1868,7 +1951,8 @@
 ],
 "a": 1,
 "e": "The requested resource does not exist.",
-"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (HTTP)."
+"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (HTTP).",
+"x": 1
 },
 {
 "id": "q5-116",
@@ -1884,7 +1968,8 @@
 ],
 "a": 1,
 "e": "5xx codes mean the server failed.",
-"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (HTTP)."
+"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (HTTP).",
+"x": 1
 },
 {
 "id": "q5-117",
@@ -1900,7 +1985,8 @@
 ],
 "a": 1,
 "e": "The client must authenticate.",
-"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (HTTP)."
+"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (HTTP).",
+"x": 1
 },
 {
 "id": "q5-118",
@@ -1933,7 +2019,8 @@
 ],
 "a": 2,
 "e": "DELETE removes the resource at the URL.",
-"r": "NSCT area: Web Development, sub-area: Web APIs. Further reading: MDN Web Docs (developer.mozilla.org) (HTTP and Web APIs)."
+"r": "NSCT area: Web Development, sub-area: Web APIs. Further reading: MDN Web Docs (developer.mozilla.org) (HTTP and Web APIs).",
+"x": 1
 },
 {
 "id": "q5-120",
@@ -1949,7 +2036,8 @@
 ],
 "a": 1,
 "e": "Escape output and use a Content Security Policy.",
-"r": "NSCT area: Web Development, sub-area: Web security. Further reading: OWASP Top 10 (owasp.org) (web application risks)."
+"r": "NSCT area: Web Development, sub-area: Web security. Further reading: OWASP Top 10 (owasp.org) (web application risks).",
+"x": 1
 },
 {
 "id": "q5-121",
@@ -1965,7 +2053,8 @@
 ],
 "a": 1,
 "e": "Screen readers rely on labels and alt text.",
-"r": "NSCT area: Web Development, sub-area: Modern web development practices. Further reading: MDN Web Docs (developer.mozilla.org) (accessibility)."
+"r": "NSCT area: Web Development, sub-area: Modern web development practices. Further reading: MDN Web Docs (developer.mozilla.org) (accessibility).",
+"x": 1
 },
 {
 "id": "q5-122",
@@ -1981,7 +2070,8 @@
 ],
 "a": 2,
 "e": "Routers forward packets using IP addresses at the network layer.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Computer networks. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (protocol layers and service models)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Computer networks. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (protocol layers and service models).",
+"x": 1
 },
 {
 "id": "q5-123",
@@ -1997,7 +2087,8 @@
 ],
 "a": 1,
 "e": "Switches forward frames using MAC addresses.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Computer networks. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (protocol layers and service models)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Computer networks. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (protocol layers and service models).",
+"x": 1
 },
 {
 "id": "q5-124",
@@ -2013,7 +2104,8 @@
 ],
 "a": 1,
 "e": "UDP has low overhead and no retransmission delays.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Transport layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (transport layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Transport layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (transport layer).",
+"x": 1
 },
 {
 "id": "q5-125",
@@ -2046,7 +2138,8 @@
 ],
 "a": 1,
 "e": "HTTPS runs on 443.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Application layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (application layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Application layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (application layer).",
+"x": 1
 },
 {
 "id": "q5-127",
@@ -2062,7 +2155,8 @@
 ],
 "a": 1,
 "e": "SSH listens on port 22.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Application layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (application layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Application layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (application layer).",
+"x": 1
 },
 {
 "id": "q5-128",
@@ -2112,7 +2206,8 @@
 ],
 "a": 1,
 "e": "10/8, 172.16/12 and 192.168/16 are private ranges.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-131",
@@ -2128,7 +2223,8 @@
 ],
 "a": 1,
 "e": "2^8 - 2 = 254, minus network and broadcast addresses.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-132",
@@ -2161,7 +2257,8 @@
 ],
 "a": 2,
 "e": "Ping sends ICMP echo requests.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-134",
@@ -2194,7 +2291,8 @@
 ],
 "a": 2,
 "e": "Routers connect networks and route packets.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Computer networks. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the link layer and LANs)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Computer networks. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the link layer and LANs).",
+"x": 1
 },
 {
 "id": "q5-136",
@@ -2210,7 +2308,8 @@
 ],
 "a": 1,
 "e": "Failure of one cable affects only one device.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Computer networks. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (computer networks and the Internet)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Computer networks. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (computer networks and the Internet).",
+"x": 1
 },
 {
 "id": "q5-137",
@@ -2226,7 +2325,8 @@
 ],
 "a": 3,
 "e": "WPA3 replaces WPA2 with stronger protection.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Wireless networks. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (wireless and mobile networks)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Wireless networks. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (wireless and mobile networks).",
+"x": 1
 },
 {
 "id": "q5-138",
@@ -2242,7 +2342,8 @@
 ],
 "a": 2,
 "e": "Infrastructure as a Service gives raw compute, storage and network.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Cloud computing. Further reading: NIST SP 800-145, The NIST Definition of Cloud Computing (service and deployment models)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Cloud computing. Further reading: NIST SP 800-145, The NIST Definition of Cloud Computing (service and deployment models).",
+"x": 1
 },
 {
 "id": "q5-139",
@@ -2258,7 +2359,8 @@
 ],
 "a": 2,
 "e": "Software as a Service delivers a full application.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Cloud computing. Further reading: NIST SP 800-145, The NIST Definition of Cloud Computing (service and deployment models)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Cloud computing. Further reading: NIST SP 800-145, The NIST Definition of Cloud Computing (service and deployment models).",
+"x": 1
 },
 {
 "id": "q5-140",
@@ -2291,7 +2393,8 @@
 ],
 "a": 1,
 "e": "Linux manages hardware and runs programs.",
-"r": "NSCT area: Operating Systems, sub-area: Introduction to operating systems. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (introduction and operating-system structures)."
+"r": "NSCT area: Operating Systems, sub-area: Introduction to operating systems. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (introduction and operating-system structures).",
+"x": 1
 },
 {
 "id": "q5-142",
@@ -2307,7 +2410,8 @@
 ],
 "a": 1,
 "e": "The kernel runs in privileged mode.",
-"r": "NSCT area: Operating Systems, sub-area: Introduction to operating systems. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (introduction and operating-system structures)."
+"r": "NSCT area: Operating Systems, sub-area: Introduction to operating systems. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (introduction and operating-system structures).",
+"x": 1
 },
 {
 "id": "q5-143",
@@ -2323,7 +2427,8 @@
 ],
 "a": 1,
 "e": "A process has code, data, stack and a state.",
-"r": "NSCT area: Operating Systems, sub-area: Process management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (processes)."
+"r": "NSCT area: Operating Systems, sub-area: Process management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (processes).",
+"x": 1
 },
 {
 "id": "q5-144",
@@ -2339,7 +2444,8 @@
 ],
 "a": 2,
 "e": "The process cannot run until the I/O completes.",
-"r": "NSCT area: Operating Systems, sub-area: Process management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (processes)."
+"r": "NSCT area: Operating Systems, sub-area: Process management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (processes).",
+"x": 1
 },
 {
 "id": "q5-145",
@@ -2372,7 +2478,8 @@
 ],
 "a": 2,
 "e": "Round Robin uses a time quantum.",
-"r": "NSCT area: Operating Systems, sub-area: CPU scheduling. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (CPU scheduling)."
+"r": "NSCT area: Operating Systems, sub-area: CPU scheduling. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (CPU scheduling).",
+"x": 1
 },
 {
 "id": "q5-147",
@@ -2405,7 +2512,8 @@
 ],
 "a": 0,
 "e": "Order 3, 3, 24 gives waits 0, 3, 6. Average = 3.",
-"r": "NSCT area: Operating Systems, sub-area: CPU scheduling. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (CPU scheduling)."
+"r": "NSCT area: Operating Systems, sub-area: CPU scheduling. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (CPU scheduling).",
+"x": 1
 },
 {
 "id": "q5-149",
@@ -2421,7 +2529,8 @@
 ],
 "a": 0,
 "e": "Aging raises the priority of waiting processes over time.",
-"r": "NSCT area: Operating Systems, sub-area: CPU scheduling. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (CPU scheduling)."
+"r": "NSCT area: Operating Systems, sub-area: CPU scheduling. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (CPU scheduling).",
+"x": 1
 },
 {
 "id": "q5-150",
@@ -2437,7 +2546,8 @@
 ],
 "a": 0,
 "e": "Mutual exclusion protects shared data.",
-"r": "NSCT area: Operating Systems, sub-area: Concurrency and synchronization. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (synchronization tools)."
+"r": "NSCT area: Operating Systems, sub-area: Concurrency and synchronization. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (synchronization tools).",
+"x": 1
 },
 {
 "id": "q5-151",
@@ -2470,7 +2580,8 @@
 ],
 "a": 2,
 "e": "The condition is NO preemption. Allowing preemption breaks deadlock.",
-"r": "NSCT area: Operating Systems, sub-area: Deadlocks. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (deadlocks)."
+"r": "NSCT area: Operating Systems, sub-area: Deadlocks. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (deadlocks).",
+"x": 1
 },
 {
 "id": "q5-153",
@@ -2486,7 +2597,8 @@
 ],
 "a": 1,
 "e": "Least Recently Used approximates optimal replacement.",
-"r": "NSCT area: Operating Systems, sub-area: Memory management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (main memory and virtual memory)."
+"r": "NSCT area: Operating Systems, sub-area: Memory management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (main memory and virtual memory).",
+"x": 1
 },
 {
 "id": "q5-154",
@@ -2502,7 +2614,8 @@
 ],
 "a": 2,
 "e": "1, 2, 3 fault. 4 replaces 1, then 1 replaces 2, then 2 replaces 3: 6 faults.",
-"r": "NSCT area: Operating Systems, sub-area: Memory management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (main memory and virtual memory)."
+"r": "NSCT area: Operating Systems, sub-area: Memory management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (main memory and virtual memory).",
+"x": 1
 },
 {
 "id": "q5-155",
@@ -2518,7 +2631,8 @@
 ],
 "a": 1,
 "e": "pwd prints the working directory.",
-"r": "NSCT area: Operating Systems, sub-area: Operating system structures. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (operating-system structures and the Linux system)."
+"r": "NSCT area: Operating Systems, sub-area: Operating system structures. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (operating-system structures and the Linux system).",
+"x": 1
 },
 {
 "id": "q5-156",
@@ -2534,7 +2648,8 @@
 ],
 "a": 1,
 "e": "7 = read + write + execute.",
-"r": "NSCT area: Operating Systems, sub-area: Operating system structures. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (operating-system structures and the Linux system)."
+"r": "NSCT area: Operating Systems, sub-area: Operating system structures. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (operating-system structures and the Linux system).",
+"x": 1
 },
 {
 "id": "q5-157",
@@ -2550,7 +2665,8 @@
 ],
 "a": 1,
 "e": "Shortest Seek Time First keeps serving nearby requests.",
-"r": "NSCT area: Operating Systems, sub-area: Secondary storage management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (mass-storage structure)."
+"r": "NSCT area: Operating Systems, sub-area: Secondary storage management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (mass-storage structure).",
+"x": 1
 },
 {
 "id": "q5-158",
@@ -2583,7 +2699,8 @@
 ],
 "a": 1,
 "e": "Integrity protects against tampering.",
-"r": "NSCT area: Cyber Security, sub-area: Introduction to cyber security. Further reading: Stallings and Brown, Computer Security: Principles and Practice (overview)."
+"r": "NSCT area: Cyber Security, sub-area: Introduction to cyber security. Further reading: Stallings and Brown, Computer Security: Principles and Practice (overview).",
+"x": 1
 },
 {
 "id": "q5-160",
@@ -2599,7 +2716,8 @@
 ],
 "a": 2,
 "e": "RSA uses a public and private key pair.",
-"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions)."
+"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions).",
+"x": 1
 },
 {
 "id": "q5-161",
@@ -2615,7 +2733,8 @@
 ],
 "a": 1,
 "e": "Only Ali's private key can decrypt it.",
-"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions)."
+"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions).",
+"x": 1
 },
 {
 "id": "q5-162",
@@ -2631,7 +2750,8 @@
 ],
 "a": 1,
 "e": "Anyone can verify it with the sender's public key.",
-"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions)."
+"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions).",
+"x": 1
 },
 {
 "id": "q5-163",
@@ -2647,7 +2767,8 @@
 ],
 "a": 1,
 "e": "You cannot get the input back from the hash.",
-"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions)."
+"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions).",
+"x": 1
 },
 {
 "id": "q5-164",
@@ -2680,7 +2801,8 @@
 ],
 "a": 2,
 "e": "Biometrics are something you are.",
-"r": "NSCT area: Cyber Security, sub-area: Authentication and access control. Further reading: Stallings and Brown, Computer Security: Principles and Practice (user authentication)."
+"r": "NSCT area: Cyber Security, sub-area: Authentication and access control. Further reading: Stallings and Brown, Computer Security: Principles and Practice (user authentication).",
+"x": 1
 },
 {
 "id": "q5-166",
@@ -2696,7 +2818,8 @@
 ],
 "a": 1,
 "e": "Users inherit permissions from their roles.",
-"r": "NSCT area: Cyber Security, sub-area: Authentication and access control. Further reading: Stallings and Brown, Computer Security: Principles and Practice (access control)."
+"r": "NSCT area: Cyber Security, sub-area: Authentication and access control. Further reading: Stallings and Brown, Computer Security: Principles and Practice (access control).",
+"x": 1
 },
 {
 "id": "q5-167",
@@ -2712,7 +2835,8 @@
 ],
 "a": 1,
 "e": "Offline backups are the best defence.",
-"r": "NSCT area: Cyber Security, sub-area: Malware and attack techniques. Further reading: Stallings and Brown, Computer Security: Principles and Practice (malicious software)."
+"r": "NSCT area: Cyber Security, sub-area: Malware and attack techniques. Further reading: Stallings and Brown, Computer Security: Principles and Practice (malicious software).",
+"x": 1
 },
 {
 "id": "q5-168",
@@ -2728,7 +2852,8 @@
 ],
 "a": 1,
 "e": "Worms self-replicate without user action.",
-"r": "NSCT area: Cyber Security, sub-area: Malware and attack techniques. Further reading: Stallings and Brown, Computer Security: Principles and Practice (malicious software)."
+"r": "NSCT area: Cyber Security, sub-area: Malware and attack techniques. Further reading: Stallings and Brown, Computer Security: Principles and Practice (malicious software).",
+"x": 1
 },
 {
 "id": "q5-169",
@@ -2744,7 +2869,8 @@
 ],
 "a": 1,
 "e": "Users install it believing it is harmless.",
-"r": "NSCT area: Cyber Security, sub-area: Malware and attack techniques. Further reading: Stallings and Brown, Computer Security: Principles and Practice (malicious software)."
+"r": "NSCT area: Cyber Security, sub-area: Malware and attack techniques. Further reading: Stallings and Brown, Computer Security: Principles and Practice (malicious software).",
+"x": 1
 },
 {
 "id": "q5-170",
@@ -2760,7 +2886,8 @@
 ],
 "a": 1,
 "e": "Phishing tricks people into revealing secrets.",
-"r": "NSCT area: Cyber Security, sub-area: Malware and attack techniques. Further reading: Stallings and Brown, Computer Security: Principles and Practice (human resources security)."
+"r": "NSCT area: Cyber Security, sub-area: Malware and attack techniques. Further reading: Stallings and Brown, Computer Security: Principles and Practice (human resources security).",
+"x": 1
 },
 {
 "id": "q5-171",
@@ -2776,7 +2903,8 @@
 ],
 "a": 1,
 "e": "Tailgating bypasses physical access control.",
-"r": "NSCT area: Cyber Security, sub-area: Malware and attack techniques. Further reading: Stallings and Brown, Computer Security: Principles and Practice (human resources security)."
+"r": "NSCT area: Cyber Security, sub-area: Malware and attack techniques. Further reading: Stallings and Brown, Computer Security: Principles and Practice (human resources security).",
+"x": 1
 },
 {
 "id": "q5-172",
@@ -2826,7 +2954,8 @@
 ],
 "a": 1,
 "e": "TLS authenticates the server and encrypts traffic.",
-"r": "NSCT area: Cyber Security, sub-area: Network security. Further reading: Stallings, Cryptography and Network Security (network and Internet security)."
+"r": "NSCT area: Cyber Security, sub-area: Network security. Further reading: Stallings, Cryptography and Network Security (network and Internet security).",
+"x": 1
 },
 {
 "id": "q5-175",
@@ -2842,7 +2971,8 @@
 ],
 "a": 1,
 "e": "Parameters keep data separate from SQL code.",
-"r": "NSCT area: Cyber Security, sub-area: Web application security. Further reading: OWASP Top 10 (owasp.org) (web application risks)."
+"r": "NSCT area: Cyber Security, sub-area: Web application security. Further reading: OWASP Top 10 (owasp.org) (web application risks).",
+"x": 1
 },
 {
 "id": "q5-176",
@@ -2858,7 +2988,8 @@
 ],
 "a": 0,
 "e": "The Prevention of Electronic Crimes Act 2016.",
-"r": "NSCT area: Cyber Security, sub-area: Cyber laws and ethics. Further reading: Stallings and Brown, Computer Security: Principles and Practice (legal and ethical aspects)."
+"r": "NSCT area: Cyber Security, sub-area: Cyber laws and ethics. Further reading: Stallings and Brown, Computer Security: Principles and Practice (legal and ethical aspects).",
+"x": 1
 },
 {
 "id": "q5-177",
@@ -2908,7 +3039,8 @@
 ],
 "a": 1,
 "e": "The output is a category.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Supervised learning. Further reading: Mitchell, Machine Learning (introduction)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Supervised learning. Further reading: Mitchell, Machine Learning (introduction).",
+"x": 1
 },
 {
 "id": "q5-180",
@@ -2924,7 +3056,8 @@
 ],
 "a": 2,
 "e": "Clustering finds groups in unlabeled data.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Unsupervised learning. Further reading: Russell and Norvig, Artificial Intelligence: A Modern Approach (learning probabilistic models)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Unsupervised learning. Further reading: Russell and Norvig, Artificial Intelligence: A Modern Approach (learning probabilistic models).",
+"x": 1
 },
 {
 "id": "q5-181",
@@ -2957,7 +3090,8 @@
 ],
 "a": 1,
 "e": "It maximises cumulative reward.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Supervised and unsupervised learning. Further reading: Russell and Norvig, Artificial Intelligence: A Modern Approach (reinforcement learning)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Supervised and unsupervised learning. Further reading: Russell and Norvig, Artificial Intelligence: A Modern Approach (reinforcement learning).",
+"x": 1
 },
 {
 "id": "q5-183",
@@ -2973,7 +3107,8 @@
 ],
 "a": 0,
 "e": "It memorises noise instead of learning patterns.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Mitchell, Machine Learning (evaluating hypotheses)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Mitchell, Machine Learning (evaluating hypotheses).",
+"x": 1
 },
 {
 "id": "q5-184",
@@ -2989,7 +3124,8 @@
 ],
 "a": 1,
 "e": "Both training and test errors are high.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Mitchell, Machine Learning (evaluating hypotheses)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Mitchell, Machine Learning (evaluating hypotheses).",
+"x": 1
 },
 {
 "id": "q5-185",
@@ -3039,7 +3175,8 @@
 ],
 "a": 1,
 "e": "High recall means few false negatives.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Mitchell, Machine Learning (evaluating hypotheses)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Mitchell, Machine Learning (evaluating hypotheses).",
+"x": 1
 },
 {
 "id": "q5-188",
@@ -3089,7 +3226,8 @@
 ],
 "a": 0,
 "e": "ReLU passes positives and zeroes negatives.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Deep learning. Further reading: Goodfellow, Bengio and Courville, Deep Learning (deep feedforward networks)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Deep learning. Further reading: Goodfellow, Bengio and Courville, Deep Learning (deep feedforward networks).",
+"x": 1
 },
 {
 "id": "q5-191",
@@ -3122,7 +3260,8 @@
 ],
 "a": 1,
 "e": "Big steps jump over the minimum.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Deep learning. Further reading: Goodfellow, Bengio and Courville, Deep Learning (deep feedforward networks)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Deep learning. Further reading: Goodfellow, Bengio and Courville, Deep Learning (deep feedforward networks).",
+"x": 1
 },
 {
 "id": "q5-193",
@@ -3138,7 +3277,8 @@
 ],
 "a": 1,
 "e": "Convolutional layers detect spatial features.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Deep learning. Further reading: Goodfellow, Bengio and Courville, Deep Learning (deep feedforward networks)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Deep learning. Further reading: Goodfellow, Bengio and Courville, Deep Learning (deep feedforward networks).",
+"x": 1
 },
 {
 "id": "q5-194",
@@ -3154,7 +3294,8 @@
 ],
 "a": 1,
 "e": "Self-attention relates every token to every other token.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Deep learning. Further reading: Goodfellow, Bengio and Courville, Deep Learning (deep feedforward networks)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Deep learning. Further reading: Goodfellow, Bengio and Courville, Deep Learning (deep feedforward networks).",
+"x": 1
 },
 {
 "id": "q5-195",
@@ -3170,7 +3311,8 @@
 ],
 "a": 2,
 "e": "A* uses f(n) = g(n) + h(n).",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Introduction to AI. Further reading: Russell and Norvig, Artificial Intelligence: A Modern Approach (search, logic and knowledge representation)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Introduction to AI. Further reading: Russell and Norvig, Artificial Intelligence: A Modern Approach (search, logic and knowledge representation).",
+"x": 1
 },
 {
 "id": "q5-196",
@@ -3186,7 +3328,8 @@
 ],
 "a": 1,
 "e": "Gini or entropy measure split quality.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Supervised learning. Further reading: Mitchell, Machine Learning (decision trees, Bayesian learning and instance-based learning)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Supervised learning. Further reading: Mitchell, Machine Learning (decision trees, Bayesian learning and instance-based learning).",
+"x": 1
 },
 {
 "id": "q5-197",
@@ -3202,7 +3345,8 @@
 ],
 "a": 1,
 "e": "KNN is a lazy, instance-based method.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Supervised learning. Further reading: Mitchell, Machine Learning (decision trees, Bayesian learning and instance-based learning)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Supervised learning. Further reading: Mitchell, Machine Learning (decision trees, Bayesian learning and instance-based learning).",
+"x": 1
 },
 {
 "id": "q5-198",
@@ -3252,7 +3396,8 @@
 ],
 "a": 1,
 "e": "47 = 101111 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-201",
@@ -3268,7 +3413,8 @@
 ],
 "a": 0,
 "e": "138 = 10001010 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-202",
@@ -3284,7 +3430,8 @@
 ],
 "a": 1,
 "e": "40 = 101000 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-203",
@@ -3300,7 +3447,8 @@
 ],
 "a": 0,
 "e": "23 = 10111 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-204",
@@ -3316,7 +3464,8 @@
 ],
 "a": 2,
 "e": "187 = 10111011 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-205",
@@ -3332,7 +3481,8 @@
 ],
 "a": 1,
 "e": "102 = 1100110 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-206",
@@ -3348,7 +3498,8 @@
 ],
 "a": 0,
 "e": "222 = 11011110 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-207",
@@ -3364,7 +3515,8 @@
 ],
 "a": 3,
 "e": "123 = 1111011 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-208",
@@ -3380,7 +3532,8 @@
 ],
 "a": 0,
 "e": "180 = 10110100 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-209",
@@ -3396,7 +3549,8 @@
 ],
 "a": 3,
 "e": "226 = 11100010 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-210",
@@ -3412,7 +3566,8 @@
 ],
 "a": 1,
 "e": "66 = 1000010 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-211",
@@ -3428,7 +3583,8 @@
 ],
 "a": 1,
 "e": "122 = 1111010 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-212",
@@ -3444,7 +3600,8 @@
 ],
 "a": 3,
 "e": "109 = 1101101 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-213",
@@ -3460,7 +3617,8 @@
 ],
 "a": 3,
 "e": "172 = 10101100 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-214",
@@ -3476,7 +3634,8 @@
 ],
 "a": 2,
 "e": "65 = 1000001 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-215",
@@ -3492,7 +3651,8 @@
 ],
 "a": 1,
 "e": "90 = 1011010 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-216",
@@ -3508,7 +3668,8 @@
 ],
 "a": 3,
 "e": "93 = 1011101 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-217",
@@ -3524,7 +3685,8 @@
 ],
 "a": 0,
 "e": "195 = 11000011 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-218",
@@ -3540,7 +3702,8 @@
 ],
 "a": 3,
 "e": "176 = 10110000 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-219",
@@ -3556,7 +3719,8 @@
 ],
 "a": 3,
 "e": "39 = 100111 in base 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-220",
@@ -3572,7 +3736,8 @@
 ],
 "a": 2,
 "e": "178 = 11 x 16 + 2, which is B2 in hex.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-221",
@@ -3588,7 +3753,8 @@
 ],
 "a": 0,
 "e": "111 = 6 x 16 + 15, which is 6F in hex.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-222",
@@ -3604,7 +3770,8 @@
 ],
 "a": 2,
 "e": "147 = 9 x 16 + 3, which is 93 in hex.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-223",
@@ -3620,7 +3787,8 @@
 ],
 "a": 2,
 "e": "89 = 5 x 16 + 9, which is 59 in hex.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-224",
@@ -3636,7 +3804,8 @@
 ],
 "a": 0,
 "e": "144 = 9 x 16 + 0, which is 90 in hex.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-225",
@@ -3652,7 +3821,8 @@
 ],
 "a": 0,
 "e": "114 = 7 x 16 + 2, which is 72 in hex.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-226",
@@ -3668,7 +3838,8 @@
 ],
 "a": 1,
 "e": "226 = 14 x 16 + 2, which is E2 in hex.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-227",
@@ -3684,7 +3855,8 @@
 ],
 "a": 0,
 "e": "139 = 8 x 16 + 11, which is 8B in hex.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-228",
@@ -3700,7 +3872,8 @@
 ],
 "a": 1,
 "e": "134 = 8 x 16 + 6, which is 86 in hex.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-229",
@@ -3716,7 +3889,8 @@
 ],
 "a": 1,
 "e": "68 = 4 x 16 + 4, which is 44 in hex.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-230",
@@ -3732,7 +3906,8 @@
 ],
 "a": 1,
 "e": "224 = 14 x 16 + 0, which is E0 in hex.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-231",
@@ -3748,7 +3923,8 @@
 ],
 "a": 2,
 "e": "113 = 7 x 16 + 1, which is 71 in hex.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-232",
@@ -3764,7 +3940,8 @@
 ],
 "a": 0,
 "e": "63 = 3 x 16 + 15, which is 3F in hex.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-233",
@@ -3780,7 +3957,8 @@
 ],
 "a": 0,
 "e": "246 = 15 x 16 + 6, which is F6 in hex.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-234",
@@ -3796,7 +3974,8 @@
 ],
 "a": 0,
 "e": "138 = 8 x 16 + 10, which is 8A in hex.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-235",
@@ -3812,7 +3991,8 @@
 ],
 "a": 0,
 "e": "Adding the place values of 1001010 gives 74.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-236",
@@ -3828,7 +4008,8 @@
 ],
 "a": 2,
 "e": "Adding the place values of 10111000 gives 184.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-237",
@@ -3844,7 +4025,8 @@
 ],
 "a": 1,
 "e": "Adding the place values of 1010011 gives 83.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-238",
@@ -3860,7 +4042,8 @@
 ],
 "a": 0,
 "e": "Adding the place values of 1001110 gives 78.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-239",
@@ -3876,7 +4059,8 @@
 ],
 "a": 2,
 "e": "Adding the place values of 111010 gives 58.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-240",
@@ -3892,7 +4076,8 @@
 ],
 "a": 0,
 "e": "Adding the place values of 100011 gives 35.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-241",
@@ -3908,7 +4093,8 @@
 ],
 "a": 1,
 "e": "Adding the place values of 1000010 gives 66.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-242",
@@ -3924,7 +4110,8 @@
 ],
 "a": 3,
 "e": "Adding the place values of 1001001 gives 73.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-243",
@@ -3940,7 +4127,8 @@
 ],
 "a": 0,
 "e": "Adding the place values of 1110010 gives 114.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-244",
@@ -3956,7 +4144,8 @@
 ],
 "a": 2,
 "e": "Adding the place values of 11111 gives 31.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-245",
@@ -3972,7 +4161,8 @@
 ],
 "a": 3,
 "e": "Adding the place values of 1100 gives 12.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-246",
@@ -3988,7 +4178,8 @@
 ],
 "a": 1,
 "e": "Adding the place values of 10000000 gives 128.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-247",
@@ -4004,7 +4195,8 @@
 ],
 "a": 3,
 "e": "Adding the place values of 10011 gives 19.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-248",
@@ -4020,7 +4212,8 @@
 ],
 "a": 3,
 "e": "Adding the place values of 101100 gives 44.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-249",
@@ -4036,7 +4229,8 @@
 ],
 "a": 1,
 "e": "Adding the place values of 1110000 gives 112.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data representation and abstraction. Further reading: Rosen, Discrete Mathematics and Its Applications (number theory and integer representations).",
+"x": 1
 },
 {
 "id": "q5-250",
@@ -4052,7 +4246,8 @@
 ],
 "a": 2,
 "e": "Each term adds 3, so the next is 32.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-251",
@@ -4068,7 +4263,8 @@
 ],
 "a": 2,
 "e": "Each term adds 9, so the next is 74.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-252",
@@ -4084,7 +4280,8 @@
 ],
 "a": 3,
 "e": "Each term adds 5, so the next is 42.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-253",
@@ -4100,7 +4297,8 @@
 ],
 "a": 3,
 "e": "Each term adds 10, so the next is 80.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-254",
@@ -4116,7 +4314,8 @@
 ],
 "a": 2,
 "e": "Each term adds 12, so the next is 80.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-255",
@@ -4132,7 +4331,8 @@
 ],
 "a": 1,
 "e": "Each term adds 11, so the next is 69.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-256",
@@ -4148,7 +4348,8 @@
 ],
 "a": 1,
 "e": "Each term adds 5, so the next is 49.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-257",
@@ -4164,7 +4365,8 @@
 ],
 "a": 1,
 "e": "Each term adds 11, so the next is 75.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-258",
@@ -4180,7 +4382,8 @@
 ],
 "a": 2,
 "e": "Each term adds 2, so the next is 20.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-259",
@@ -4196,7 +4399,8 @@
 ],
 "a": 1,
 "e": "Each term adds 8, so the next is 50.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-260",
@@ -4212,7 +4416,8 @@
 ],
 "a": 3,
 "e": "Each term adds 4, so the next is 27.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-261",
@@ -4228,7 +4433,8 @@
 ],
 "a": 3,
 "e": "Each term adds 4, so the next is 50.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-262",
@@ -4244,7 +4450,8 @@
 ],
 "a": 0,
 "e": "Each term adds 9, so the next is 55.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-263",
@@ -4260,7 +4467,8 @@
 ],
 "a": 1,
 "e": "Each term adds 11, so the next is 68.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-264",
@@ -4276,7 +4484,8 @@
 ],
 "a": 1,
 "e": "Each term adds 6, so the next is 59.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-265",
@@ -4292,7 +4501,8 @@
 ],
 "a": 0,
 "e": "Each term adds 7, so the next is 39.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-266",
@@ -4308,7 +4518,8 @@
 ],
 "a": 1,
 "e": "Each term adds 2, so the next is 26.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-267",
@@ -4324,7 +4535,8 @@
 ],
 "a": 0,
 "e": "Each term adds 10, so the next is 65.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-268",
@@ -4340,7 +4552,8 @@
 ],
 "a": 0,
 "e": "Each term adds 8, so the next is 62.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-269",
@@ -4356,7 +4569,8 @@
 ],
 "a": 1,
 "e": "Each term adds 12, so the next is 70.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-270",
@@ -4372,7 +4586,8 @@
 ],
 "a": 3,
 "e": "Each term is multiplied by 2, so the next is 64.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-271",
@@ -4388,7 +4603,8 @@
 ],
 "a": 0,
 "e": "Each term is multiplied by 2, so the next is 160.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-272",
@@ -4404,7 +4620,8 @@
 ],
 "a": 0,
 "e": "Each term is multiplied by 2, so the next is 192.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-273",
@@ -4420,7 +4637,8 @@
 ],
 "a": 1,
 "e": "Each term is multiplied by 3, so the next is 1215.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-274",
@@ -4436,7 +4654,8 @@
 ],
 "a": 0,
 "e": "Each term is multiplied by 3, so the next is 972.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-275",
@@ -4452,7 +4671,8 @@
 ],
 "a": 0,
 "e": "Each term is multiplied by 2, so the next is 128.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-276",
@@ -4468,7 +4688,8 @@
 ],
 "a": 2,
 "e": "Each term is multiplied by 3, so the next is 1458.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-277",
@@ -4484,7 +4705,8 @@
 ],
 "a": 1,
 "e": "Each term is multiplied by 2, so the next is 96.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-278",
@@ -4500,7 +4722,8 @@
 ],
 "a": 3,
 "e": "The differences increase by 1 each time (3, 4, 5 ...), so the next difference is 8 and the answer is 41.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-279",
@@ -4516,7 +4739,8 @@
 ],
 "a": 3,
 "e": "The differences increase by 1 each time (3, 4, 5 ...), so the next difference is 8 and the answer is 40.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-280",
@@ -4532,7 +4756,8 @@
 ],
 "a": 1,
 "e": "The differences increase by 1 each time (2, 3, 4 ...), so the next difference is 7 and the answer is 30.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-281",
@@ -4548,7 +4773,8 @@
 ],
 "a": 2,
 "e": "The differences increase by 1 each time (1, 2, 3 ...), so the next difference is 6 and the answer is 30.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-282",
@@ -4564,7 +4790,8 @@
 ],
 "a": 0,
 "e": "The differences increase by 1 each time (1, 2, 3 ...), so the next difference is 6 and the answer is 23.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-283",
@@ -4580,7 +4807,8 @@
 ],
 "a": 0,
 "e": "The differences increase by 1 each time (3, 4, 5 ...), so the next difference is 8 and the answer is 42.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-284",
@@ -4596,7 +4824,8 @@
 ],
 "a": 0,
 "e": "The differences increase by 1 each time (2, 3, 4 ...), so the next difference is 7 and the answer is 34.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-285",
@@ -4612,7 +4841,8 @@
 ],
 "a": 3,
 "e": "The differences increase by 1 each time (1, 2, 3 ...), so the next difference is 6 and the answer is 27.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-286",
@@ -4628,7 +4858,8 @@
 ],
 "a": 2,
 "e": "The differences increase by 1 each time (2, 3, 4 ...), so the next difference is 7 and the answer is 36.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q5-287",
@@ -4644,7 +4875,8 @@
 ],
 "a": 0,
 "e": "35/100 x 2400 = 840.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-288",
@@ -4660,7 +4892,8 @@
 ],
 "a": 3,
 "e": "35/100 x 400 = 140.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-289",
@@ -4676,7 +4909,8 @@
 ],
 "a": 1,
 "e": "10/100 x 200 = 20.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-290",
@@ -4692,7 +4926,8 @@
 ],
 "a": 1,
 "e": "12/100 x 1200 = 144.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-291",
@@ -4708,7 +4943,8 @@
 ],
 "a": 0,
 "e": "25/100 x 500 = 125.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-292",
@@ -4724,7 +4960,8 @@
 ],
 "a": 2,
 "e": "12/100 x 800 = 96.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-293",
@@ -4740,7 +4977,8 @@
 ],
 "a": 3,
 "e": "30/100 x 1200 = 360.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-294",
@@ -4756,7 +4994,8 @@
 ],
 "a": 0,
 "e": "30/100 x 1500 = 450.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-295",
@@ -4772,7 +5011,8 @@
 ],
 "a": 0,
 "e": "30/100 x 2000 = 600.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-296",
@@ -4788,7 +5028,8 @@
 ],
 "a": 0,
 "e": "25/100 x 200 = 50.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-297",
@@ -4804,7 +5045,8 @@
 ],
 "a": 2,
 "e": "15/100 x 2000 = 300.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-298",
@@ -4820,7 +5062,8 @@
 ],
 "a": 1,
 "e": "15/100 x 1500 = 225.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-299",
@@ -4836,7 +5079,8 @@
 ],
 "a": 3,
 "e": "25/100 x 800 = 200.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-300",
@@ -4852,7 +5096,8 @@
 ],
 "a": 1,
 "e": "Discount = 480, so the price is 3200 - 480 = 2720.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-301",
@@ -4868,7 +5113,8 @@
 ],
 "a": 3,
 "e": "Discount = 200, so the price is 800 - 200 = 600.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-302",
@@ -4884,7 +5130,8 @@
 ],
 "a": 1,
 "e": "Discount = 1000, so the price is 4000 - 1000 = 3000.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-303",
@@ -4900,7 +5147,8 @@
 ],
 "a": 1,
 "e": "Discount = 300, so the price is 1500 - 300 = 1200.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-304",
@@ -4916,7 +5164,8 @@
 ],
 "a": 0,
 "e": "Discount = 150, so the price is 1500 - 150 = 1350.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-305",
@@ -4932,7 +5181,8 @@
 ],
 "a": 0,
 "e": "Discount = 300, so the price is 1200 - 300 = 900.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-306",
@@ -4948,7 +5198,8 @@
 ],
 "a": 3,
 "e": "Discount = 375, so the price is 1500 - 375 = 1125.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-307",
@@ -4964,7 +5215,8 @@
 ],
 "a": 2,
 "e": "Discount = 625, so the price is 2500 - 625 = 1875.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-308",
@@ -4980,7 +5232,8 @@
 ],
 "a": 3,
 "e": "Distance = speed x time = 30 x 2 = 60 km.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-309",
@@ -4996,7 +5249,8 @@
 ],
 "a": 1,
 "e": "Distance = speed x time = 40 x 5 = 200 km.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-310",
@@ -5012,7 +5266,8 @@
 ],
 "a": 2,
 "e": "Distance = speed x time = 30 x 5 = 150 km.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-311",
@@ -5028,7 +5283,8 @@
 ],
 "a": 3,
 "e": "Distance = speed x time = 45 x 2 = 90 km.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-312",
@@ -5044,7 +5300,8 @@
 ],
 "a": 0,
 "e": "Distance = speed x time = 50 x 4 = 200 km.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-313",
@@ -5060,7 +5317,8 @@
 ],
 "a": 0,
 "e": "Distance = speed x time = 80 x 4 = 320 km.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-314",
@@ -5076,7 +5334,8 @@
 ],
 "a": 2,
 "e": "Distance = speed x time = 50 x 2 = 100 km.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-315",
@@ -5092,7 +5351,8 @@
 ],
 "a": 0,
 "e": "Distance = speed x time = 40 x 3 = 120 km.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-316",
@@ -5108,7 +5368,8 @@
 ],
 "a": 2,
 "e": "Distance = speed x time = 72 x 3 = 216 km.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-317",
@@ -5124,7 +5385,8 @@
 ],
 "a": 2,
 "e": "Distance = speed x time = 45 x 3 = 135 km.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-318",
@@ -5140,7 +5402,8 @@
 ],
 "a": 0,
 "e": "Distance = speed x time = 72 x 2 = 144 km.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-319",
@@ -5156,7 +5419,8 @@
 ],
 "a": 2,
 "e": "Distance = speed x time = 60 x 3 = 180 km.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-320",
@@ -5172,7 +5436,8 @@
 ],
 "a": 0,
 "e": "Combined rate = 1/3 + 1/12, so time = 3x12/(3+12) = 2.4 days.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-321",
@@ -5188,7 +5453,8 @@
 ],
 "a": 0,
 "e": "Combined rate = 1/8 + 1/14, so time = 8x14/(8+14) = 5.1 days.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-322",
@@ -5204,7 +5470,8 @@
 ],
 "a": 1,
 "e": "Combined rate = 1/6 + 1/12, so time = 6x12/(6+12) = 4.0 days.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-323",
@@ -5220,7 +5487,8 @@
 ],
 "a": 3,
 "e": "Combined rate = 1/4 + 1/10, so time = 4x10/(4+10) = 2.9 days.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-324",
@@ -5236,7 +5504,8 @@
 ],
 "a": 1,
 "e": "Combined rate = 1/3 + 1/7, so time = 3x7/(3+7) = 2.1 days.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-325",
@@ -5252,7 +5521,8 @@
 ],
 "a": 0,
 "e": "Combined rate = 1/6 + 1/13, so time = 6x13/(6+13) = 4.1 days.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-326",
@@ -5268,7 +5538,8 @@
 ],
 "a": 1,
 "e": "Combined rate = 1/8 + 1/10, so time = 8x10/(8+10) = 4.4 days.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-327",
@@ -5284,7 +5555,8 @@
 ],
 "a": 2,
 "e": "Combined rate = 1/7 + 1/13, so time = 7x13/(7+13) = 4.5 days.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-328",
@@ -5300,7 +5572,8 @@
 ],
 "a": 0,
 "e": "Sum = 270, divided by 5 = 54.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-329",
@@ -5316,7 +5589,8 @@
 ],
 "a": 0,
 "e": "Sum = 265, divided by 5 = 53.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-330",
@@ -5332,7 +5606,8 @@
 ],
 "a": 2,
 "e": "Sum = 205, divided by 5 = 41.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-331",
@@ -5348,7 +5623,8 @@
 ],
 "a": 0,
 "e": "Sum = 250, divided by 5 = 50.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-332",
@@ -5364,7 +5640,8 @@
 ],
 "a": 3,
 "e": "Sum = 235, divided by 5 = 47.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-333",
@@ -5380,7 +5657,8 @@
 ],
 "a": 3,
 "e": "Sum = 290, divided by 5 = 58.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-334",
@@ -5396,7 +5674,8 @@
 ],
 "a": 3,
 "e": "Sum = 250, divided by 5 = 50.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-335",
@@ -5412,7 +5691,8 @@
 ],
 "a": 0,
 "e": "Sum = 335, divided by 5 = 67.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-336",
@@ -5428,7 +5708,8 @@
 ],
 "a": 0,
 "e": "Sum = 310, divided by 5 = 62.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-337",
@@ -5444,7 +5725,8 @@
 ],
 "a": 3,
 "e": "Sum = 305, divided by 5 = 61.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-338",
@@ -5460,7 +5742,8 @@
 ],
 "a": 0,
 "e": "Sum = 220, divided by 5 = 44.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-339",
@@ -5476,7 +5759,8 @@
 ],
 "a": 1,
 "e": "Sum = 330, divided by 5 = 66.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-340",
@@ -5492,7 +5776,8 @@
 ],
 "a": 2,
 "e": "C(9,2) = 36. Order does not matter in a committee.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting).",
+"x": 1
 },
 {
 "id": "q5-341",
@@ -5508,7 +5793,8 @@
 ],
 "a": 2,
 "e": "C(7,2) = 21. Order does not matter in a committee.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting).",
+"x": 1
 },
 {
 "id": "q5-342",
@@ -5524,7 +5810,8 @@
 ],
 "a": 2,
 "e": "C(7,3) = 35. Order does not matter in a committee.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting).",
+"x": 1
 },
 {
 "id": "q5-343",
@@ -5540,7 +5827,8 @@
 ],
 "a": 3,
 "e": "C(5,2) = 10. Order does not matter in a committee.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting).",
+"x": 1
 },
 {
 "id": "q5-344",
@@ -5556,7 +5844,8 @@
 ],
 "a": 2,
 "e": "C(6,3) = 20. Order does not matter in a committee.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting).",
+"x": 1
 },
 {
 "id": "q5-345",
@@ -5572,7 +5861,8 @@
 ],
 "a": 0,
 "e": "C(8,2) = 28. Order does not matter in a committee.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting).",
+"x": 1
 },
 {
 "id": "q5-346",
@@ -5588,7 +5878,8 @@
 ],
 "a": 1,
 "e": "Each ratio part is 36/9 = 4 students, so girls = 9 x 4 = 36.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-347",
@@ -5604,7 +5895,8 @@
 ],
 "a": 0,
 "e": "Each ratio part is 40/10 = 4 students, so girls = 7 x 4 = 28.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-348",
@@ -5620,7 +5912,8 @@
 ],
 "a": 0,
 "e": "Each ratio part is 28/7 = 4 students, so girls = 8 x 4 = 32.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-349",
@@ -5636,7 +5929,8 @@
 ],
 "a": 0,
 "e": "Each ratio part is 24/6 = 4 students, so girls = 8 x 4 = 32.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-350",
@@ -5652,7 +5946,8 @@
 ],
 "a": 0,
 "e": "Each ratio part is 20/5 = 4 students, so girls = 5 x 4 = 20.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-351",
@@ -5668,7 +5963,8 @@
 ],
 "a": 0,
 "e": "Each ratio part is 20/5 = 4 students, so girls = 3 x 4 = 12.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-352",
@@ -5684,7 +5980,8 @@
 ],
 "a": 1,
 "e": "Each ratio part is 36/9 = 4 students, so girls = 5 x 4 = 20.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q5-353",
@@ -5701,7 +5998,8 @@
 "a": 1,
 "e": "The three lines swap x and y without a temp variable, giving 6 4.",
 "code": "x = 4\ny = 6\nx = x + y\ny = x - y\nx = x - y\nprint(x, y)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-354",
@@ -5718,7 +6016,8 @@
 "a": 2,
 "e": "The three lines swap x and y without a temp variable, giving 2 4.",
 "code": "x = 4\ny = 2\nx = x + y\ny = x - y\nx = x - y\nprint(x, y)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-355",
@@ -5735,7 +6034,8 @@
 "a": 3,
 "e": "The three lines swap x and y without a temp variable, giving 3 9.",
 "code": "x = 9\ny = 3\nx = x + y\ny = x - y\nx = x - y\nprint(x, y)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-356",
@@ -5752,7 +6052,8 @@
 "a": 2,
 "e": "The three lines swap x and y without a temp variable, giving 5 2.",
 "code": "x = 2\ny = 5\nx = x + y\ny = x - y\nx = x - y\nprint(x, y)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-357",
@@ -5769,7 +6070,8 @@
 "a": 0,
 "e": "The three lines swap x and y without a temp variable, giving 5 9.",
 "code": "x = 9\ny = 5\nx = x + y\ny = x - y\nx = x - y\nprint(x, y)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-358",
@@ -5786,7 +6088,8 @@
 "a": 0,
 "e": "The three lines swap x and y without a temp variable, giving 8 9.",
 "code": "x = 9\ny = 8\nx = x + y\ny = x - y\nx = x - y\nprint(x, y)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-359",
@@ -5803,7 +6106,8 @@
 "a": 3,
 "e": "The three lines swap x and y without a temp variable, giving 6 7.",
 "code": "x = 7\ny = 6\nx = x + y\ny = x - y\nx = x - y\nprint(x, y)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-360",
@@ -5820,7 +6124,8 @@
 "a": 2,
 "e": "The three lines swap x and y without a temp variable, giving 5 7.",
 "code": "x = 7\ny = 5\nx = x + y\ny = x - y\nx = x - y\nprint(x, y)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-361",
@@ -5837,7 +6142,8 @@
 "a": 0,
 "e": "The three lines swap x and y without a temp variable, giving 3 6.",
 "code": "x = 6\ny = 3\nx = x + y\ny = x - y\nx = x - y\nprint(x, y)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-362",
@@ -5854,7 +6160,8 @@
 "a": 0,
 "e": "The three lines swap x and y without a temp variable, giving 3 8.",
 "code": "x = 8\ny = 3\nx = x + y\ny = x - y\nx = x - y\nprint(x, y)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-363",
@@ -5871,7 +6178,8 @@
 "a": 3,
 "e": "The three lines swap x and y without a temp variable, giving 2 3.",
 "code": "x = 3\ny = 2\nx = x + y\ny = x - y\nx = x - y\nprint(x, y)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-364",
@@ -5888,7 +6196,8 @@
 "a": 1,
 "e": "The three lines swap x and y without a temp variable, giving 4 2.",
 "code": "x = 2\ny = 4\nx = x + y\ny = x - y\nx = x - y\nprint(x, y)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-365",
@@ -5905,7 +6214,8 @@
 "a": 0,
 "e": "The three lines swap x and y without a temp variable, giving 8 4.",
 "code": "x = 4\ny = 8\nx = x + y\ny = x - y\nx = x - y\nprint(x, y)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-366",
@@ -5922,7 +6232,8 @@
 "a": 2,
 "e": "The three lines swap x and y without a temp variable, giving 3 7.",
 "code": "x = 7\ny = 3\nx = x + y\ny = x - y\nx = x - y\nprint(x, y)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-367",
@@ -5939,7 +6250,8 @@
 "a": 1,
 "e": "The three lines swap x and y without a temp variable, giving 5 4.",
 "code": "x = 4\ny = 5\nx = x + y\ny = x - y\nx = x - y\nprint(x, y)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-368",
@@ -5956,7 +6268,8 @@
 "a": 2,
 "e": "It adds 1 to 5: 5 x 6 / 2 = 15.",
 "code": "total = 0\nfor i in range(1, 6):\n    total += i\nprint(total)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-369",
@@ -5973,7 +6286,8 @@
 "a": 0,
 "e": "It adds 1 to 4: 4 x 5 / 2 = 10.",
 "code": "total = 0\nfor i in range(1, 5):\n    total += i\nprint(total)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-370",
@@ -5990,7 +6304,8 @@
 "a": 2,
 "e": "It adds 1 to 7: 7 x 8 / 2 = 28.",
 "code": "total = 0\nfor i in range(1, 8):\n    total += i\nprint(total)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-371",
@@ -6007,7 +6322,8 @@
 "a": 1,
 "e": "It adds 1 to 9: 9 x 10 / 2 = 45.",
 "code": "total = 0\nfor i in range(1, 10):\n    total += i\nprint(total)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-372",
@@ -6024,7 +6340,8 @@
 "a": 2,
 "e": "It adds 1 to 6: 6 x 7 / 2 = 21.",
 "code": "total = 0\nfor i in range(1, 7):\n    total += i\nprint(total)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-373",
@@ -6041,7 +6358,8 @@
 "a": 0,
 "e": "It adds 1 to 8: 8 x 9 / 2 = 36.",
 "code": "total = 0\nfor i in range(1, 9):\n    total += i\nprint(total)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-374",
@@ -6058,7 +6376,8 @@
 "a": 0,
 "e": "f computes the factorial, 6! = 720.",
 "code": "def f(n):\n    if n <= 1:\n        return 1\n    return n * f(n - 1)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-375",
@@ -6075,7 +6394,8 @@
 "a": 3,
 "e": "f computes the factorial, 5! = 120.",
 "code": "def f(n):\n    if n <= 1:\n        return 1\n    return n * f(n - 1)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-376",
@@ -6092,7 +6412,8 @@
 "a": 1,
 "e": "f computes the factorial, 7! = 5040.",
 "code": "def f(n):\n    if n <= 1:\n        return 1\n    return n * f(n - 1)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-377",
@@ -6109,7 +6430,8 @@
 "a": 1,
 "e": "f computes the factorial, 3! = 6.",
 "code": "def f(n):\n    if n <= 1:\n        return 1\n    return n * f(n - 1)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-378",
@@ -6126,7 +6448,8 @@
 "a": 2,
 "e": "f computes the factorial, 4! = 24.",
 "code": "def f(n):\n    if n <= 1:\n        return 1\n    return n * f(n - 1)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-379",
@@ -6143,7 +6466,8 @@
 "a": 3,
 "e": "Halving 12 reaches 1 after 3 steps (about log2 n).",
 "code": "n = 12\ncount = 0\nwhile n > 1:\n    n = n // 2\n    count += 1",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-380",
@@ -6160,7 +6484,8 @@
 "a": 2,
 "e": "Halving 26 reaches 1 after 4 steps (about log2 n).",
 "code": "n = 26\ncount = 0\nwhile n > 1:\n    n = n // 2\n    count += 1",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-381",
@@ -6177,7 +6502,8 @@
 "a": 1,
 "e": "Halving 44 reaches 1 after 5 steps (about log2 n).",
 "code": "n = 44\ncount = 0\nwhile n > 1:\n    n = n // 2\n    count += 1",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-382",
@@ -6194,7 +6520,8 @@
 "a": 3,
 "e": "Halving 14 reaches 1 after 3 steps (about log2 n).",
 "code": "n = 14\ncount = 0\nwhile n > 1:\n    n = n // 2\n    count += 1",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-383",
@@ -6211,7 +6538,8 @@
 "a": 3,
 "e": "Halving 42 reaches 1 after 5 steps (about log2 n).",
 "code": "n = 42\ncount = 0\nwhile n > 1:\n    n = n // 2\n    count += 1",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-384",
@@ -6228,7 +6556,8 @@
 "a": 0,
 "e": "Halving 48 reaches 1 after 5 steps (about log2 n).",
 "code": "n = 48\ncount = 0\nwhile n > 1:\n    n = n // 2\n    count += 1",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-385",
@@ -6245,7 +6574,8 @@
 "a": 0,
 "e": "Halving 60 reaches 1 after 5 steps (about log2 n).",
 "code": "n = 60\ncount = 0\nwhile n > 1:\n    n = n // 2\n    count += 1",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-386",
@@ -6262,7 +6592,8 @@
 "a": 1,
 "e": "Halving 24 reaches 1 after 4 steps (about log2 n).",
 "code": "n = 24\ncount = 0\nwhile n > 1:\n    n = n // 2\n    count += 1",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-387",
@@ -6279,7 +6610,8 @@
 "a": 1,
 "e": "Halving 36 reaches 1 after 5 steps (about log2 n).",
 "code": "n = 36\ncount = 0\nwhile n > 1:\n    n = n // 2\n    count += 1",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-388",
@@ -6296,7 +6628,8 @@
 "a": 1,
 "e": "Halving 21 reaches 1 after 4 steps (about log2 n).",
 "code": "n = 21\ncount = 0\nwhile n > 1:\n    n = n // 2\n    count += 1",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-389",
@@ -6313,7 +6646,8 @@
 "a": 0,
 "e": "Halving 45 reaches 1 after 5 steps (about log2 n).",
 "code": "n = 45\ncount = 0\nwhile n > 1:\n    n = n // 2\n    count += 1",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-390",
@@ -6330,7 +6664,8 @@
 "a": 3,
 "e": "Halving 59 reaches 1 after 5 steps (about log2 n).",
 "code": "n = 59\ncount = 0\nwhile n > 1:\n    n = n // 2\n    count += 1",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-391",
@@ -6347,7 +6682,8 @@
 "a": 2,
 "e": "The loop keeps the largest value, 37.",
 "code": "nums = [11, 27, 6, 14, 37, 3]\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\nprint(best)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-392",
@@ -6364,7 +6700,8 @@
 "a": 0,
 "e": "The loop keeps the largest value, 42.",
 "code": "nums = [26, 37, 42, 28, 15, 41]\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\nprint(best)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-393",
@@ -6381,7 +6718,8 @@
 "a": 0,
 "e": "The loop keeps the largest value, 46.",
 "code": "nums = [8, 37, 21, 36, 46, 20]\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\nprint(best)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-394",
@@ -6398,7 +6736,8 @@
 "a": 3,
 "e": "The loop keeps the largest value, 41.",
 "code": "nums = [28, 4, 19, 41, 27, 15]\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\nprint(best)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-395",
@@ -6415,7 +6754,8 @@
 "a": 2,
 "e": "The loop keeps the largest value, 47.",
 "code": "nums = [15, 33, 28, 47, 3, 20]\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\nprint(best)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-396",
@@ -6432,7 +6772,8 @@
 "a": 3,
 "e": "The loop keeps the largest value, 42.",
 "code": "nums = [14, 21, 26, 33, 42, 1]\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\nprint(best)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-397",
@@ -6449,7 +6790,8 @@
 "a": 1,
 "e": "The loop keeps the largest value, 48.",
 "code": "nums = [13, 20, 15, 48, 34, 9]\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\nprint(best)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-398",
@@ -6466,7 +6808,8 @@
 "a": 1,
 "e": "The loop keeps the largest value, 22.",
 "code": "nums = [7, 11, 2, 22, 10, 1]\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\nprint(best)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-399",
@@ -6483,7 +6826,8 @@
 "a": 1,
 "e": "The loop keeps the largest value, 48.",
 "code": "nums = [45, 19, 11, 48, 32, 35]\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\nprint(best)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-400",
@@ -6500,7 +6844,8 @@
 "a": 2,
 "e": "The loop keeps the largest value, 48.",
 "code": "nums = [10, 41, 48, 40, 3, 5]\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\nprint(best)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q5-401",
@@ -6516,7 +6861,8 @@
 ],
 "a": 3,
 "e": "2^(32-25) - 2 = 126 (minus network and broadcast).",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-402",
@@ -6532,7 +6878,8 @@
 ],
 "a": 2,
 "e": "2^(32-26) - 2 = 62 (minus network and broadcast).",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-403",
@@ -6548,7 +6895,8 @@
 ],
 "a": 0,
 "e": "2^(32-27) - 2 = 30 (minus network and broadcast).",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-404",
@@ -6564,7 +6912,8 @@
 ],
 "a": 1,
 "e": "2^(32-28) - 2 = 14 (minus network and broadcast).",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-405",
@@ -6580,7 +6929,8 @@
 ],
 "a": 2,
 "e": "2^(32-29) - 2 = 6 (minus network and broadcast).",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-406",
@@ -6596,7 +6946,8 @@
 ],
 "a": 0,
 "e": "2^(32-30) - 2 = 2 (minus network and broadcast).",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-407",
@@ -6612,7 +6963,8 @@
 ],
 "a": 0,
 "e": "2^(32-23) - 2 = 510 (minus network and broadcast).",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-408",
@@ -6628,7 +6980,8 @@
 ],
 "a": 3,
 "e": "2^(32-22) - 2 = 1022 (minus network and broadcast).",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-409",
@@ -6644,7 +6997,8 @@
 ],
 "a": 1,
 "e": "2^(32-21) - 2 = 2046 (minus network and broadcast).",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-410",
@@ -6660,7 +7014,8 @@
 ],
 "a": 3,
 "e": "2^(32-20) - 2 = 4094 (minus network and broadcast).",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-411",
@@ -6676,7 +7031,8 @@
 ],
 "a": 2,
 "e": "/24 means 24 leading 1 bits, which is 255.255.255.0.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-412",
@@ -6692,7 +7048,8 @@
 ],
 "a": 0,
 "e": "/25 means 25 leading 1 bits, which is 255.255.255.128.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-413",
@@ -6708,7 +7065,8 @@
 ],
 "a": 0,
 "e": "/26 means 26 leading 1 bits, which is 255.255.255.192.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-414",
@@ -6724,7 +7082,8 @@
 ],
 "a": 3,
 "e": "/27 means 27 leading 1 bits, which is 255.255.255.224.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-415",
@@ -6740,7 +7099,8 @@
 ],
 "a": 0,
 "e": "/28 means 28 leading 1 bits, which is 255.255.255.240.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-416",
@@ -6756,7 +7116,8 @@
 ],
 "a": 3,
 "e": "/29 means 29 leading 1 bits, which is 255.255.255.248.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-417",
@@ -6772,7 +7133,8 @@
 ],
 "a": 1,
 "e": "/30 means 30 leading 1 bits, which is 255.255.255.252.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-418",
@@ -6788,7 +7150,8 @@
 ],
 "a": 0,
 "e": "/16 means 16 leading 1 bits, which is 255.255.0.0.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-419",
@@ -6804,7 +7167,8 @@
 ],
 "a": 2,
 "e": "/20 means 20 leading 1 bits, which is 255.255.240.0.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer).",
+"x": 1
 },
 {
 "id": "q5-420",
@@ -6838,7 +7202,8 @@
 "a": 2,
 "e": "Two nested loops over n.",
 "code": "for i in range(n):\n    for j in range(n):\n        work()",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-422",
@@ -6855,7 +7220,8 @@
 "a": 1,
 "e": "Two loops one after another add up to 2n, which is O(n).",
 "code": "for i in range(n):\n    work()\nfor j in range(n):\n    work()",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-423",
@@ -6872,7 +7238,8 @@
 "a": 2,
 "e": "i doubles each step.",
 "code": "i = 1\nwhile i < n:\n    i = i * 2",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-424",
@@ -6889,7 +7256,8 @@
 "a": 2,
 "e": "An O(log n) loop inside an O(n) loop.",
 "code": "for i in range(n):\n    j = 1\n    while j < n:\n        j = j * 2",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-425",
@@ -6906,7 +7274,8 @@
 "a": 0,
 "e": "About n^2/2 steps, which is O(n^2).",
 "code": "for i in range(n):\n    for j in range(i):\n        work()",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-426",
@@ -6923,7 +7292,8 @@
 "a": 1,
 "e": "A fixed number of steps.",
 "code": "x = arr[0] + arr[n - 1]",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-427",
@@ -6940,7 +7310,8 @@
 "a": 3,
 "e": "Three nested loops over n.",
 "code": "for i in range(n):\n    for j in range(n):\n        for k in range(n):\n            work()",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q5-428",
@@ -6957,6 +7328,7 @@
 "a": 2,
 "e": "The loop runs a fixed 100 times, independent of n.",
 "code": "for i in range(100):\n    work()",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 }
 ]

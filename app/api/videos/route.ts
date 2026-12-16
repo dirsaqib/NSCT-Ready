@@ -4,15 +4,18 @@ import { prisma } from "@/lib/db";
 import { requireUser, requireRole, HttpError } from "@/lib/auth";
 import { handle } from "@/lib/http";
 import { audit } from "@/lib/audit";
+import { SUBJECT_KEYS } from "@/lib/syllabus";
 
 /** Study material videos, optionally for one subject. */
 export const GET = handle(async (req: Request) => {
   await requireUser();
   const subject = new URL(req.url).searchParams.get("subject");
-  return { videos: await prisma.studyVideo.findMany({ where: subject ? { subject: subject as never } : {}, orderBy: [{ subject: "asc" }, { order: "asc" }, { createdAt: "asc" }] }) };
+  // Videos saved under the 2026 areas stay visible under the matching 2027 courses.
+  const alias: Record<string, string[]> = { PF: ["PF", "PROG"], OOP: ["OOP", "PROG"], DS: ["DS", "DSA"], AA: ["AA", "DSA"] };
+  return { videos: await prisma.studyVideo.findMany({ where: subject ? { subject: { in: (alias[subject] ?? [subject]) as never[] } } : {}, orderBy: [{ subject: "asc" }, { order: "asc" }, { createdAt: "asc" }] }) };
 });
 
-const SUBJECT = z.enum(["PS", "PROG", "DSA", "DB", "SE", "WEB", "AI", "NET", "OS", "SEC"]);
+const SUBJECT = z.enum(SUBJECT_KEYS);
 
 /** Read a YouTube link: a video id, a playlist id and a start time. */
 function parseYouTube(url: string) {

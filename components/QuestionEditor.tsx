@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { SUBJECTS } from "@/lib/syllabus";
+import { CORE, DOMAIN } from "@/lib/syllabus";
 
 export type QDraft = {
   type: "SINGLE" | "MULTI" | "SCENARIO" | "CODE"; subject: string; topic: string; difficulty: number; skillLevel?: string;
@@ -9,9 +9,10 @@ export type QDraft = {
   replacesId?: string; secure?: boolean;
 };
 
-export const blankDraft = (subject = "PS"): QDraft => ({ type: "SINGLE", subject, topic: "", difficulty: 2, text: "", code: "", options: ["", "", "", ""], answers: [0], explanation: "" });
+export const blankDraft = (subject = "PF"): QDraft => ({ type: "SINGLE", subject, topic: "", difficulty: 2, text: "", code: "", options: ["", "", "", ""], answers: [0], explanation: "" });
 const L = "ABCDEF";
-const SKILLS = ["Remember", "Understand", "Apply", "Analyse", "Evaluate", "Create"];
+// NSCT 2027 has four cognitive levels and no pure recall questions.
+const SKILLS = ["Understand", "Apply", "Analyse", "Evaluate"];
 
 /** One editor for all four question types. */
 export default function QuestionEditor({ initial, onSubmit, submitLabel, showSecure }: { initial?: QDraft; onSubmit: (q: QDraft) => Promise<void>; submitLabel: string; showSecure?: boolean }) {
@@ -28,9 +29,12 @@ export default function QuestionEditor({ initial, onSubmit, submitLabel, showSec
       <div className="grid g4">
         <label className="f">Type<select value={d.type} onChange={(e) => set({ type: e.target.value as QDraft["type"], answers: e.target.value === "MULTI" ? [] : [0], ...(e.target.value === "CODE" ? { language: "python", tests: [{ input: "", expected: "", hidden: false }] } : {}) })}>
           <option value="SINGLE">Single answer</option><option value="MULTI">Multi-select</option><option value="SCENARIO">Scenario-based</option><option value="CODE">Coding</option></select></label>
-        <label className="f">Subject<select value={d.subject} onChange={(e) => set({ subject: e.target.value })}>{SUBJECTS.map((s) => <option key={s.key} value={s.key}>{s.short}</option>)}</select></label>
+        <label className="f">Course<select value={d.subject} onChange={(e) => set({ subject: e.target.value })}>
+          <optgroup label="Section I: Computing Core">{CORE.map((s) => <option key={s.key} value={s.key}>{s.name}</option>)}</optgroup>
+          <optgroup label="Section II: Domain Core">{DOMAIN.map((s) => <option key={s.key} value={s.key}>{s.name}</option>)}</optgroup>
+        </select></label>
         <label className="f">Difficulty<select value={d.difficulty} onChange={(e) => set({ difficulty: Number(e.target.value) })}><option value={1}>1 Easy</option><option value={2}>2 Medium</option><option value={3}>3 Hard</option></select></label>
-        <label className="f">Skill level<select value={d.skillLevel ?? ""} onChange={(e) => set({ skillLevel: e.target.value || undefined })}><option value="">Not set</option>{SKILLS.map((s) => <option key={s}>{s}</option>)}</select></label>
+        <label className="f">Cognitive level<select value={d.skillLevel ?? ""} onChange={(e) => set({ skillLevel: e.target.value || undefined })}><option value="">Not set</option>{SKILLS.map((s) => <option key={s} value={s}>{s === "Analyse" ? "Analyze" : s}</option>)}{d.skillLevel && !SKILLS.includes(d.skillLevel) && <option value={d.skillLevel}>{d.skillLevel}</option>}</select></label>
       </div>
       <label className="f">Topic<input type="text" required value={d.topic} onChange={(e) => set({ topic: e.target.value })} /></label>
       {d.type === "SCENARIO" && (

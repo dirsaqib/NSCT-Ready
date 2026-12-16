@@ -5,7 +5,7 @@ import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "./db";
 import { HttpError } from "./errors";
-import { BLUEPRINTS, DURATION_SEC } from "./syllabus";
+import { BLUEPRINTS, CORE, DOMAIN_PER_COURSE, DURATION_SEC, LEVELS, paperFor } from "./syllabus";
 import { nextStreak, readiness, shuffle } from "./scoring";
 import { getSetting } from "./settings";
 import { runTests, type CodeTest } from "./coderunner";
@@ -39,19 +39,32 @@ export type StartOptions = { type: AttemptType; subject?: Subject; topic?: strin
 
 async function blueprint(key: string) {
   const b = await prisma.blueprint.findUnique({ where: { key } });
-  if (b) return { counts: b.counts as Record<string, number>, difficulty: (b.difficulty ?? null) as Record<string, number> | null, durationMin: b.durationMin };
+  // A saved blueprint that still lists the 2026 areas is ignored: the paper follows the NSCT 2027 design.
+  const legacy = b && ["PS", "PROG", "DSA", "WEB"].some((k) => (b.counts as Record<string, number>)[k] > 0);
+  if (b && !legacy) return { counts: b.counts as Record<string, number>, difficulty: (b.difficulty ?? null) as Record<string, number> | null, durationMin: b.durationMin };
   const fb = BLUEPRINTS[key as keyof typeof BLUEPRINTS];
   return { counts: fb as Record<string, number>, difficulty: null, durationMin: Math.round((DURATION_SEC[key as AttemptType] ?? 3600) / 60) };
 }
 
 const textKey = (t: string, c?: string | null) => (t + (c ?? "")).toLowerCase().replace(/[^a-z0-9]/g, "");
 
-async function pick(subject: Subject, n: number, opts: { topic?: string; difficulty?: number; secure?: boolean; mix?: Record<string, number> | null; universityId?: string | null; exclude?: Set<string> }) {
+const LEVEL_KEYS = LEVELS.map((l) => l.key);
+
+/** How many questions of each cognitive level a paper of n questions needs (HEC blueprint: 25 / 30 / 25 / 20). */
+export function levelNeed(n: number) {
+  const exact = LEVELS.map((l) => ({ key: l.key, v: (n * l.share) / 100 }));
+  const need: Record<string, number> = Object.fromEntries(exact.map((x) => [x.key, Math.floor(x.v)]));
+  let left = n - Object.values(need).reduce((a, b) => a + b, 0);
+  for (const x of [...exact].sort((a, b) => (b.v - Math.floor(b.v)) - (a.v - Math.floor(a.v)))) { if (left <= 0) break; need[x.key]++; left--; }
+  return need;
+}
+
+async function pick(subject: Subject, n: number, opts: { topic?: string; difficulty?: number; secure?: boolean; mix?: Record<string, number> | null; universityId?: string | null; exclude?: Set<string>; need?: Record<string, number> }) {
   // The national bank, plus questions the student's own university added for its students only.
   const scope = opts.universityId ? { OR: [{ scope: "NATIONAL" as const }, { scope: "UNIVERSITY" as const, authorUniversityId: opts.universityId }] } : { scope: "NATIONAL" as const };
   const raw = await prisma.question.findMany({
-    where: { subject, status: "LIVE", ...scope, ...(opts.secure === false ? { secure: false } : {}), ...(opts.topic ? { topic: opts.topic } : {}), ...(opts.difficulty ? { difficulty: opts.difficulty } : {}) },
-    select: { id: true, difficulty: true, text: true, code: true },
+    where: { subject, status: "LIVE", ...scope, ...(opts.need ? { type: "SINGLE" as const } : {}), ...(opts.secure === false ? { secure: false } : {}), ...(opts.topic ? { topic: opts.topic } : {}), ...(opts.difficulty ? { difficulty: opts.difficulty } : {}) },
+    select: { id: true, difficulty: true, text: true, code: true, skillLevel: true },
   });
   // The same question can exist twice in the bank (uploaded or generated again). Keep one copy only,
   // so a paper never shows the same question twice, and treat a copy of a seen question as seen.
@@ -64,9 +77,49 @@ async function pick(subject: Subject, n: number, opts: { topic?: string; difficu
   const fresh = uniq.filter(([k]) => !seenKeys.has(k)).map(([, r]) => r);
   const old = uniq.filter(([k]) => seenKeys.has(k)).map(([, r]) => r);
   const out: string[] = [];
+  if (opts.need) {
+    // NSCT 2027 paper: single-best-answer questions tagged with a cognitive level. Each course gives a spread of
+    // levels, and the extra questions go to the level the whole paper still needs most, so the paper as a whole
+    // lands on the HEC mix. Fresh questions come first. Untagged questions are used only if the bank runs out.
+    const need = opts.need;
+    const tagged = (r: (typeof raw)[number]) => !!r.skillLevel && LEVEL_KEYS.includes(r.skillLevel);
+    const pool = [...fresh.filter(tagged), ...old.filter(tagged), ...fresh.filter((r) => !tagged(r)), ...old.filter((r) => !tagged(r))];
+    let usedHere = new Set<string>();
+    while (out.length < n) {
+      const avail = pool.filter((r) => !out.includes(r.id));
+      if (!avail.length) break;
+      if (usedHere.size >= LEVEL_KEYS.length) usedHere = new Set();
+      const order = [...LEVEL_KEYS].sort((a, b) => (need[b] ?? 0) - (need[a] ?? 0));
+      let got = order.filter((lv) => !usedHere.has(lv) && (need[lv] ?? 0) > 0).map((lv) => avail.find((r) => r.skillLevel === lv)).find(Boolean);
+      got ??= order.map((lv) => avail.find((r) => r.skillLevel === lv)).find(Boolean);
+      got ??= avail[0];
+      out.push(got.id);
+      if (got.skillLevel && need[got.skillLevel] != null) { need[got.skillLevel]--; usedHere.add(got.skillLevel); }
+    }
+    return shuffle(out);
+  }
   if (opts.mix) for (const [d, pct] of Object.entries(opts.mix)) out.push(...fresh.filter((r) => String(r.difficulty) === d).slice(0, Math.round((n * pct) / 100)).map((r) => r.id));
   for (const r of [...fresh, ...old]) { if (out.length >= n) break; if (!out.includes(r.id)) out.push(r.id); }
   return shuffle(out.slice(0, n));
+}
+
+/** The questions of one NSCT 2027 paper: a block per Computing Core course in HEC order, then a block per Domain
+ *  Core course of the student's programme once that programme's bank is ready. */
+async function nsctPaper(counts: Record<string, number>, o: { program?: string | null; withDomain: boolean; secure?: boolean; universityId?: string | null; exclude: Set<string> }) {
+  const core = CORE.map((s) => [s.key, counts[s.key] ?? 0] as const).filter(([, n]) => n > 0);
+  const other = Object.entries(counts).filter(([k, n]) => n > 0 && !CORE.some((s) => s.key === k)) as [Subject, number][];
+  let domain: Subject[] = [];
+  const paper = o.withDomain ? paperFor(o.program) : null;
+  if (paper) {
+    const ready = await prisma.question.groupBy({ by: ["subject"], where: { subject: { in: paper.courses }, status: "LIVE", scope: "NATIONAL", type: "SINGLE" }, _count: { _all: true } });
+    if (paper.courses.every((c) => (ready.find((r) => r.subject === c)?._count._all ?? 0) >= DOMAIN_PER_COURSE * 3)) domain = paper.courses;
+  }
+  const total = core.reduce((t, [, n]) => t + n, 0) + other.reduce((t, [, n]) => t + n, 0) + domain.length * DOMAIN_PER_COURSE;
+  const need = levelNeed(total);
+  const ids: string[] = [];
+  for (const [s, n] of [...core, ...other]) ids.push(...(await pick(s, n, { secure: o.secure, universityId: o.universityId, exclude: o.exclude, need })));
+  for (const s of domain) ids.push(...(await pick(s, DOMAIN_PER_COURSE, { secure: o.secure, universityId: o.universityId, exclude: o.exclude, need })));
+  return { ids, sectionTwo: domain.length > 0, total };
 }
 
 /** Questions this student has already been given, so new papers prefer fresh ones. */
@@ -122,11 +175,12 @@ export async function startAttempt(userId: string, o: StartOptions, ctx: { ip?: 
   if (o.type === "MOCK" && o.mockNo) {
     // Every student gets their own random paper with the same subject weights and difficulty level,
     // so neighbours see different questions. Questions from the student's earlier mocks are avoided.
+    // The paper follows the NSCT 2027 design: Section I (Computing Core) and, when ready, Section II for the programme.
     const bp = await blueprint("MOCK");
     const seen = await seenBy(userId, ["MOCK"]);
-    for (const [s, n] of Object.entries(bp.counts)) ids.push(...(await pick(s as Subject, n, { secure: false, mix: MOCK_MIX[o.mockNo] ?? MOCK_MIX[2], exclude: seen, universityId: user.universityId })));
-    ids = shuffle(ids); // a different order for every student too
-    durationMin = bp.durationMin;
+    const paper = await nsctPaper(bp.counts, { program: user.profile.program, withDomain: true, secure: false, universityId: user.universityId, exclude: seen });
+    ids = paper.ids; // kept in course blocks, like the real paper. Every student still gets different questions.
+    durationMin = paper.sectionTwo ? Math.round((paper.total * 120) / 65) : bp.durationMin;
     label = `Mock ${o.mockNo}`;
   } else if (o.type === "DIAGNOSTIC" || o.type === "MOCK" || o.type === "NATIONAL_MOCK") {
     if (o.type === "NATIONAL_MOCK") {
@@ -138,8 +192,9 @@ export async function startAttempt(userId: string, o: StartOptions, ctx: { ip?: 
     }
     const bp = await blueprint(o.type);
     const seenMocks = await seenBy(userId, ["MOCK", "DIAGNOSTIC", "NATIONAL_MOCK"]);
-    durationMin = bp.durationMin;
-    for (const [s, n] of Object.entries(bp.counts)) ids.push(...(await pick(s as Subject, n, { secure: o.type === "NATIONAL_MOCK" ? undefined : false, mix: bp.difficulty ?? (o.type === "NATIONAL_MOCK" ? { "2": 40, "3": 60 } : null), universityId: o.type === "MOCK" ? user.universityId : null, exclude: seenMocks })));
+    const paper = await nsctPaper(bp.counts, { program: user.profile.program, withDomain: o.type !== "DIAGNOSTIC", secure: o.type === "NATIONAL_MOCK" ? undefined : false, universityId: o.type === "MOCK" ? user.universityId : null, exclude: seenMocks });
+    ids = paper.ids;
+    durationMin = paper.sectionTwo ? Math.round((paper.total * 120) / 65) : bp.durationMin;
   } else if (o.type === "EMPLOYER_ASSESSMENT") {
     const a = await prisma.employerAssessment.findUnique({ where: { inviteCode: o.assessmentCode ?? "" } });
     if (!a) throw new HttpError(404, "Assessment not found.");

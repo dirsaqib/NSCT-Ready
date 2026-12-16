@@ -16,7 +16,7 @@ const src = (v: Video) =>
 
 /** Study materials: top video lectures, played right here, plus short notes per topic. */
 export default function Learn() {
-  const [sub, setSub] = useState("PS");
+  const [sub, setSub] = useState("PF");
   useEffect(() => { const s = new URLSearchParams(location.search).get("subject"); if (s && SUBJECTS.some((x) => x.key === s)) setSub(s); }, []);
   const videos = useApi<{ videos: Video[] }>(`/api/videos?subject=${sub}`, [sub]);
   const lessons = useApi<{ lessons: Lesson[] }>(`/api/lessons?subject=${sub}`, [sub]);
@@ -32,7 +32,7 @@ export default function Learn() {
       <div className="tabs">{SUBJECTS.map((x) => <button key={x.key} className={sub === x.key ? "on" : ""} onClick={() => { setSub(x.key); setPlaying(null); }}>{x.short} <span className="tiny muted">{x.weight}%</span></button>)}</div>
 
       <div className="card" style={{ marginBottom: 16 }}>
-        <div className="row between"><div><h2 style={{ margin: 0 }}>{s.name}</h2><p className="small muted" style={{ margin: "4px 0 0" }}>{s.weight}% of the NSCT</p></div>
+        <div className="row between"><div><h2 style={{ margin: 0 }}>{s.name}</h2><p className="small muted" style={{ margin: "4px 0 0" }}>{s.weight}% of Section I (Computing Core)</p></div>
           <div className="row"><StartButton type="PRACTICE" subject={sub} count={10} label="Quick practice" className="btn sm sec" /></div></div>
       </div>
 

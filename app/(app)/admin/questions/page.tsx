@@ -81,7 +81,7 @@ function Questions() {
         {tab === "add" && <QuestionEditor showSecure submitLabel="Add (goes to review queue)" onSubmit={async (q: QDraft) => { const r = await api<{ question: { id: string }; similar: { text: string }[] }>("/api/questions", { body: { ...q, source: "ADMIN" } }); setMsg(r.similar?.length ? `Saved. Similar questions exist: ${r.similar.map((s) => s.text.slice(0, 60)).join(" | ")}` : "Saved to the review queue."); }} />}
         {tab === "import" && (
           <Card>
-            <p className="small">Columns: subject (PS, PROG, DSA, DB, SE, WEB, AI, NET, OS, SEC), topic, difficulty (1 to 3), type (SINGLE or MULTI), text, option_a to option_f, answer (letters, e.g. B or A,C), explanation, skill_level. Rows go to the review queue. Duplicates are skipped.</p>
+            <p className="small">Columns: subject (PF, OOP, DB, DS, SEC, AI, NET, SE, OS, AA for Section I, or a Section II course code from the template), topic, difficulty (1 to 3), type (SINGLE or MULTI), text, option_a to option_f, answer (letters, e.g. B or A,C), explanation, skill_level (Understand, Apply, Analyse or Evaluate). Rows go to the review queue. Duplicates are skipped.</p>
             <form className="row" onSubmit={async (e) => { e.preventDefault(); try { const r = await upload<{ added: number; failed: { row: number; error: string }[] }>("/api/questions/import", new FormData(e.currentTarget)); setMsg(`Added ${r.added}. ${r.failed.length ? `Skipped: ${r.failed.map((f) => `row ${f.row} (${f.error})`).join("; ")}` : ""}`); } catch (er) { setMsg((er as Error).message); } }}>
               <input type="file" name="file" accept=".xlsx" required /><button className="btn" type="submit">Import</button>
             </form>

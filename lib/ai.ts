@@ -30,6 +30,15 @@ async function text(model: string, system: string, messages: Anthropic.MessagePa
   return r.content.map((c) => (c.type === "text" ? c.text : "")).join("");
 }
 
+/** Part B marking is on when an API key is set, unless PARTB_AI_MARKING=off. */
+export const aiMarkingOn = () => !!process.env.ANTHROPIC_API_KEY && process.env.PARTB_AI_MARKING !== "off";
+
+/** One strict, repeatable examiner call (temperature 0). Used to mark Part B prompts against the rubric. */
+export async function judge(system: string, user: string, maxTokens = 3000) {
+  const r = await client.messages.create({ model: SMART, max_tokens: maxTokens, temperature: 0, system, messages: [{ role: "user", content: user }] });
+  return r.content.map((c) => (c.type === "text" ? c.text : "")).join("");
+}
+
 const subjectName = (s: Subject) => SUBJECTS.find((x) => x.key === s)?.name ?? s;
 
 export async function explainMistake(q: { subject: Subject; topic: string; text: string; code: string | null; options: string[]; answers: number[]; type: string }, chosen: number[], lang: Lang) {
@@ -51,7 +60,7 @@ Student chose: ${chosen.length ? chosen.map((i) => L[i]).join(", ") : "no answer
 export async function tutorChat(history: { role: "user" | "assistant"; content: string }[], weak: string[], lang: Lang) {
   return text(
     FAST,
-    `You are a patient tutor for Pakistani computing students preparing for the NSCT on 23 and 24 January 2027. Syllabus: Problem Solving 20%, Programming, DSA, Databases, Software Engineering, Web Development, AI/ML, Networks and Cloud 10% each, OS and Cyber Security 5% each. ${langLine(lang)} Keep answers short with small examples. Student's weakest subjects: ${weak.join(", ") || "not measured yet"}. Stay on NSCT and computing topics.`,
+    `You are a patient tutor for Pakistani computing students preparing for the NSCT on 23 and 24 January 2027. Syllabus (NSCT 2027 Part A): Section I is ten Computing Core courses with equal weight (Programming Fundamentals, OOP, Database Systems, Data Structures, Information Security, Artificial Intelligence, Computer Networks, Software Engineering, Operating Systems, Analysis of Algorithms). Section II is the three Domain Core courses of the student's programme. ${langLine(lang)} Keep answers short with small examples. Student's weakest subjects: ${weak.join(", ") || "not measured yet"}. Stay on NSCT and computing topics.`,
     history.slice(-12),
     900,
   );
@@ -76,7 +85,14 @@ export async function generateQuestions(subject: Subject, topic: string | undefi
         role: "user",
         content: `Write ${count} new multiple-choice questions for Pakistan's NSCT for computing graduates.
 Subject: ${subjectName(subject)}${topic ? `. Topic: ${topic}` : ""}.
-Each has exactly 4 options and one correct answer. Test applied understanding. Code under 12 lines in "code". Explanations 1 to 3 sentences.
+Follow the HEC NSCT 2027 standard for question setters:
+- Single best answer, exactly 4 options of similar length and form, one clearly correct. The other three are plausible and come from real student mistakes.
+- No recall of definitions, names or dates. Mix the levels Understand, Apply, Analyze and Evaluate.
+- Start with a short realistic work situation (Pakistani context where natural: mobile wallets, admission portals, health units, logistics) or a code fragment, then ask one clear question.
+- Never use "all of the above", "none of the above" or options that refer to other options. The correct option must not be the longest.
+- Code is at most 15 lines, in C, C++, Java, Python or standard SQL only, in "code". It must compile and run apart from any defect the question is about.
+- Numbers must be easy to work out by hand in under two minutes. No calculator.
+- Plain simple English. Explanations 1 to 3 sentences, showing the working.
 Return {"questions":[{"q":"","code":"","options":["","","",""],"answer":0,"explanation":"","topic":"","difficulty":2}]}`,
       },
     ],

@@ -8,8 +8,9 @@ import { audit } from "@/lib/audit";
 import { generateQuestions, verifyAnswer } from "@/lib/ai";
 import { createQuestion, QuestionInput } from "@/lib/questions";
 import { shuffle } from "@/lib/scoring";
+import { SUBJECT_KEYS } from "@/lib/syllabus";
 
-const SUBJECT = z.enum(["PS", "PROG", "DSA", "DB", "SE", "WEB", "AI", "NET", "OS", "SEC"]);
+const SUBJECT = z.enum(SUBJECT_KEYS);
 
 /** Bank size per subject: live, waiting for review. */
 export const GET = handle(async () => {

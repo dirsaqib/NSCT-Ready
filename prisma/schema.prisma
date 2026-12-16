@@ -33,6 +33,7 @@ enum AccountStatus {
 }
 
 enum Subject {
+  // 2026 pattern areas. PS, PROG, DSA and WEB are kept only for the results of older tests.
   PS
   PROG
   DSA
@@ -43,6 +44,41 @@ enum Subject {
   NET
   OS
   SEC
+  // NSCT 2027 Section I, Computing Core (DB, SE, AI, NET, OS and SEC above are reused)
+  PF
+  OOP
+  DS
+  AA
+  // NSCT 2027 Section II, Domain Core
+  TOA
+  CA
+  PDC
+  SCD
+  SQE
+  SRE
+  ML
+  DL
+  NLP
+  DM
+  DV
+  BDA
+  NS
+  SSD
+  DF
+  EB
+  BIO
+  GEN
+  SA
+  ERP
+  MIS
+  MM
+  GDD
+  VPT
+  WT
+  DBA
+  SNA
+  DLD
+  SS
 }
 
 enum QuestionType {
@@ -183,6 +219,7 @@ model User {
   shortlistedBy Shortlist[]       @relation("candidate")
   messagesFrom  EmployerMessage[] @relation("from")
   messagesTo    EmployerMessage[] @relation("to")
+  promptAttempts PromptAttempt[]
 }
 
 model Account {
@@ -339,7 +376,9 @@ model Question {
   subject            Subject
   topic              String
   difficulty         Int               @default(2)
-  skillLevel         String?
+  skillLevel         String?           // cognitive level: Understand, Apply, Analyse, Evaluate
+  ga                 String?           // graduate attribute (Seoul Accord): GA2, GA3, GA4 or GA5
+  competency         String?           // industry competency code, see COMPETENCIES in lib/syllabus.ts
   text               String
   code               String?
   options            String[]
@@ -984,4 +1023,23 @@ model ImportBatch {
   undoneAt     DateTime?
 
   @@index([universityId, createdAt])
+}
+
+// ---------- NSCT 2027 Part B practice: the 30-minute prompt-writing task ----------
+model PromptAttempt {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scenario    String    // key of the scenario in lib/partb.ts
+  text        String    @default("")
+  words       Int       @default(0)
+  startedAt   DateTime  @default(now())
+  endsAt      DateTime
+  submittedAt DateTime?
+  total       Int?      // marks out of 100
+  band        String?   // Distinguished, Proficient, Competent, Not yet competent
+  result      Json?     // per-criterion level, marks, indicators and feedback
+  marker      String?   // AI (rubric marked by the AI examiner) or SELF (student's own rubric check)
+
+  @@index([userId, submittedAt])
 }

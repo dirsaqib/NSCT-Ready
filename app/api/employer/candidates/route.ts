@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { requireAnyRole, HttpError } from "@/lib/auth";
 import { handle } from "@/lib/http";
 import { audit } from "@/lib/audit";
+import { SUBJECT_KEYS } from "@/lib/syllabus";
 
 /**
  * Search students who opted in to the talent pool. Only verified employers can search.
@@ -16,7 +17,7 @@ export const GET = handle(async (req: Request) => {
     if (!e?.verified) throw new HttpError(403, "Your organisation is waiting for verification by the platform team.");
   }
   const f = z.object({
-    skill: z.enum(["PS", "PROG", "DSA", "DB", "SE", "WEB", "AI", "NET", "OS", "SEC"]).optional(),
+    skill: z.enum(SUBJECT_KEYS).optional(),
     minSkill: z.coerce.number().int().min(0).max(100).default(60),
     minScore: z.coerce.number().int().min(0).max(100).default(0),
     program: z.string().optional(), universityId: z.string().optional(), city: z.string().optional(),

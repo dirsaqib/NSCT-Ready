@@ -49,7 +49,7 @@ export function ruleCoach(d: CoachData): CoachAdviceT {
     return {
       headline: "Start with Mock 1",
       summary: "We do not know your strengths yet. Mock 1 shows where you stand in every NSCT subject and tells you what to study.",
-      focus: [{ title: "Take Mock 1", why: "Your plan is built from your own answers.", action: "Open Mock tests and finish Mock 1 in one sitting." }, { title: "Or warm up first", why: "Short levels build confidence.", action: "Play level 1 of Problem Solving in Preparation." }],
+      focus: [{ title: "Take Mock 1", why: "Your plan is built from your own answers.", action: "Open Mock tests and finish Mock 1 in one sitting." }, { title: "Or warm up first", why: "Short levels build confidence.", action: "Play level 1 of Programming Fundamentals in Preparation." }],
       weekPlan: ["Day 1: Mock 1", "Day 2: read the guidance and the explanation of every wrong answer", "Day 3 to 7: two preparation levels a day in your weakest subjects, and one video lecture"],
       source: "rules",
     };

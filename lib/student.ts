@@ -1,6 +1,6 @@
 // Student journey: game-style preparation levels, the three fixed mocks, and guidance after each mock.
 import { prisma } from "./db";
-import { SUBJECTS } from "./syllabus";
+import { DOMAIN, SUBJECTS, paperFor } from "./syllabus";
 import { usedSeconds } from "./tests";
 import type { Subject } from "@prisma/client";
 
@@ -17,7 +17,7 @@ export async function preparation(userId: string, universityId: string | null) {
       _count: true,
     }),
     prisma.attempt.findMany({ where: { userId, submittedAt: { not: null }, type: { in: ["PRACTICE", "MINI_MOCK"] } }, select: { type: true, label: true, score: true, correct: true, submittedAt: true } }),
-    prisma.profile.findUnique({ where: { userId }, select: { streakDays: true } }),
+    prisma.profile.findUnique({ where: { userId }, select: { streakDays: true, program: true } }),
   ]);
   const best = new Map<string, number>();
   for (const a of attempts) if (a.label) best.set(`${a.type}|${a.label}`, Math.max(best.get(`${a.type}|${a.label}`) ?? 0, a.score));
@@ -25,7 +25,10 @@ export async function preparation(userId: string, universityId: string | null) {
   const rank = [...RANKS].reverse().find(([min]) => xp >= min)![1];
   const next = RANKS.find(([min]) => min > xp);
 
-  const worlds = SUBJECTS.map((s) => {
+  // Section II: the three Domain Core courses of the student's own programme, once their questions are live.
+  const paper = paperFor(profile?.program);
+  const mine = paper ? DOMAIN.filter((d) => paper.courses.includes(d.key) && topicRows.some((t) => t.subject === d.key)) : [];
+  const worlds = [...SUBJECTS, ...mine].map((s) => {
     const topics = topicRows.filter((t) => t.subject === s.key).sort((a, b) => b._count - a._count || a.topic.localeCompare(b.topic));
     let open = true;
     const levels = topics.map((t, i) => {
@@ -37,7 +40,7 @@ export async function preparation(userId: string, universityId: string | null) {
     const starred = levels.filter((l) => l.stars > 0).length;
     const bossBest = best.get(`MINI_MOCK|${s.key}`) ?? null;
     return {
-      key: s.key, name: s.name, short: s.short, weight: s.weight, levels,
+      key: s.key, name: s.name, short: s.short, weight: s.weight, section: s.section, levels,
       done: starred, total: levels.length, stars: levels.reduce((n, l) => n + l.stars, 0),
       boss: { unlocked: levels.length > 0 && starred >= Math.ceil(levels.length * 0.6), best: bossBest, stars: stars(bossBest) },
     };

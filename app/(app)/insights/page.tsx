@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Page, Card, Stat, useApi, Loading, Table, Tabs, Pill, fmtDate, download } from "@/components/ui";
+import { CORE_COLS, SUBJECT_SHORT } from "@/components/api";
 
 type Subj = { key: string; name: string; short: string; weight: number; accuracy: number | null; national: number | null; gap: number | null; answers: number; impact: number | null };
 type Topic = { subject: string; subjectName: string; topic: string; students: number; answers: number; accuracy: number; national: number | null };
@@ -20,7 +21,8 @@ type D = {
 
 const tone = (v: number | null) => (v == null ? "#EEF1F6" : v >= 70 ? "#D9F3E8" : v >= 50 ? "#FFF1D6" : "#FBE0DC");
 const ink = (v: number | null) => (v == null ? "var(--muted)" : v >= 70 ? "#0B7A5E" : v >= 50 ? "#8A5A0B" : "#B3372D");
-const SUBJ = ["PS", "PROG", "DSA", "DB", "SE", "WEB", "AI", "NET", "OS", "SEC"];
+const SUBJ = CORE_COLS.map(([k]) => k);
+const LABEL: Record<string, string> = Object.fromEntries(CORE_COLS);
 
 function Bars({ rows }: { rows: { label: string; value: number | null; ref?: number | null; note?: string }[] }) {
   return (
@@ -40,7 +42,7 @@ function Bars({ rows }: { rows: { label: string; value: number | null; ref?: num
 }
 
 function csv(rows: Stu[]) {
-  const head = ["Name", "Roll", "Department", "Program", "Semester", "Section", "Readiness", "Best mock", "Mocks done", "Last active", "Weakest subject", ...SUBJ, "Needs attention because"];
+  const head = ["Name", "Roll", "Department", "Program", "Semester", "Section", "Readiness", "Best mock", "Mocks done", "Last active", "Weakest subject", ...SUBJ.map((k) => SUBJECT_SHORT[k] ?? k), "Needs attention because"];
   const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const lines = [head.map(esc).join(","), ...rows.map((s) => [s.fullName, s.rollNumber, s.department, s.program, s.semester, s.section, s.readiness, s.bestMock, s.mocksDone, s.lastActive ? fmtDate(s.lastActive) : "", s.weakSubject, ...SUBJ.map((k) => s.subjects[k] ?? ""), s.reasons.join("; ")].map(esc).join(","))];
   const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
@@ -171,7 +173,7 @@ export default function Insights() {
               </div>
               <div className="tbl-wrap">
                 <table>
-                  <thead><tr><th>Student</th><th>Readiness</th><th>Mocks</th>{SUBJ.map((k) => <th key={k} style={{ textAlign: "center" }}>{k}</th>)}<th>Why</th><th></th></tr></thead>
+                  <thead><tr><th>Student</th><th>Readiness</th><th>Mocks</th>{SUBJ.map((k) => <th key={k} style={{ textAlign: "center" }} title={SUBJECT_SHORT[k]}>{LABEL[k]}</th>)}<th>Why</th><th></th></tr></thead>
                   <tbody>
                     {list.slice(0, 200).map((s) => (
                       <tr key={s.userId}>

@@ -4,10 +4,10 @@ import { readiness, band, nextStreak, studyPlan, priorities } from "../lib/scori
 describe("readiness", () => {
   it("is 0 with no data", () => expect(readiness({})).toEqual({ score: 0, tested: 0 }));
   it("weights subjects by the syllabus", () => {
-    // Perfect in Problem Solving (20%) only
-    expect(readiness({ PS: { correct: 10, total: 10 } }).score).toBe(20);
+    // Perfect in Programming Fundamentals only (each core course is 10%)
+    expect(readiness({ PF: { correct: 10, total: 10 } }).score).toBe(10);
     // Perfect everywhere
-    const all = Object.fromEntries(["PS", "PROG", "DSA", "DB", "SE", "WEB", "AI", "NET", "OS", "SEC"].map((k) => [k, { correct: 5, total: 5 }]));
+    const all = Object.fromEntries(["PF", "OOP", "DB", "DS", "SEC", "AI", "NET", "SE", "OS", "AA"].map((k) => [k, { correct: 5, total: 5 }]));
     expect(readiness(all)).toEqual({ score: 100, tested: 10 });
   });
 });
@@ -35,7 +35,7 @@ describe("plan", () => {
     expect(p[p.length - 1].title).toBe("Test week");
   });
   it("puts weak high-weight subjects first", () => {
-    const pr = priorities({ PS: { correct: 1, total: 10 }, OS: { correct: 1, total: 10 } });
-    expect(pr[0].key).toBe("PS");
+    const pr = priorities({ PF: { correct: 1, total: 10 }, OS: { correct: 9, total: 10 } });
+    expect(pr[0].key).toBe("PF");
   });
 });

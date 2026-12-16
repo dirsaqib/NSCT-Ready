@@ -3,16 +3,20 @@ import { prisma } from "./db";
 import { usedSeconds } from "./tests";
 import { HttpError } from "./errors";
 import { profileScope, type SessionUser } from "./auth";
-import { SUBJECTS } from "./syllabus";
+import { ALL_SUBJECTS, COMPETENCIES, GRADUATE_ATTRIBUTES, LEVELS, sectionOf } from "./syllabus";
 
 export const MOCK_TYPES = ["MOCK", "NATIONAL_MOCK", "DIAGNOSTIC"] as const;
 
-export type Section = { key: string; name: string; weight: number; total: number; correct: number; wrong: number; skipped: number; pct: number };
+export type Section = { key: string; name: string; weight: number; part: 0 | 1 | 2; total: number; correct: number; wrong: number; skipped: number; pct: number };
+/** One line of the NSCT 2027 skills profile: a cognitive level, a graduate attribute, a competency or a section of the paper. */
+export type Group = { key: string; name: string; note?: string; total: number; correct: number; pct: number };
 export type MockDetail = {
   attemptId: string; label: string; type: string; submittedAt: string | null; minutes: number; score: number;
   total: number; correct: number; wrong: number; skipped: number; autoSubmitted: string | null;
   student: { userId: string; fullName: string; rollNumber: string; program: string; semester: string; section: string | null; university: string; department: string | null };
   sections: Section[];
+  /** NSCT 2027 reporting: Section I and II scores, cognitive levels, graduate attributes (GA2 to GA5) and industry competencies. */
+  profile: { parts: Group[]; levels: Group[]; attributes: Group[]; competencies: Group[] };
   weakTopics: { topic: string; subject: string; wrong: number; total: number }[];
   questions: { n: number; subject: string; topic: string; status: "correct" | "wrong" | "skipped"; timeSec: number }[];
 };
@@ -30,7 +34,7 @@ export async function mockDetail(u: SessionUser, attemptId: string): Promise<Moc
   const a = await prisma.attempt.findUnique({
     where: { id: attemptId },
     select: { id: true, userId: true, type: true, label: true, score: true, startedAt: true, submittedAt: true, endsAt: true, lastSavedAt: true, flags: true,
-      items: { orderBy: { position: "asc" }, select: { position: true, chosen: true, correct: true, timeSec: true, question: { select: { subject: true, topic: true } } } } },
+      items: { orderBy: { position: "asc" }, select: { position: true, chosen: true, correct: true, timeSec: true, question: { select: { subject: true, topic: true, skillLevel: true, ga: true, competency: true } } } } },
   });
   if (!a) throw new HttpError(404, "Result not found.");
   await assertCanSee(u, a.userId);
@@ -38,11 +42,15 @@ export async function mockDetail(u: SessionUser, attemptId: string): Promise<Moc
   const p = await prisma.profile.findUnique({ where: { userId: a.userId }, select: { userId: true, fullName: true, rollNumber: true, program: true, semester: true, section: true, university: { select: { name: true } }, department: { select: { name: true } } } });
 
   const by = new Map<string, Section>();
+  const parts = new Map<string, { t: number; c: number }>(), levels = new Map<string, { t: number; c: number }>(), gas = new Map<string, { t: number; c: number }>(), comps = new Map<string, { t: number; c: number }>();
+  const bump = (m: Map<string, { t: number; c: number }>, k: string, right: boolean) => { const x = m.get(k) ?? { t: 0, c: 0 }; x.t++; if (right) x.c++; m.set(k, x); };
+  const group = (m: Map<string, { t: number; c: number }>, defs: { key: string; name: string; note?: string }[]): Group[] =>
+    defs.filter((d) => m.has(d.key)).map((d) => { const x = m.get(d.key)!; return { key: d.key, name: d.name, note: d.note, total: x.t, correct: x.c, pct: Math.round((100 * x.c) / x.t) }; });
   const topics = new Map<string, { topic: string; subject: string; wrong: number; total: number }>();
   const questions: MockDetail["questions"] = [];
   for (const it of a.items) {
-    const s = SUBJECTS.find((x) => x.key === it.question.subject);
-    const sec = by.get(it.question.subject) ?? { key: it.question.subject, name: s?.name ?? it.question.subject, weight: s?.weight ?? 0, total: 0, correct: 0, wrong: 0, skipped: 0, pct: 0 };
+    const s = ALL_SUBJECTS.find((x) => x.key === it.question.subject);
+    const sec = by.get(it.question.subject) ?? { key: it.question.subject, name: s?.name ?? it.question.subject, weight: s?.weight ?? 0, part: sectionOf(it.question.subject), total: 0, correct: 0, wrong: 0, skipped: 0, pct: 0 };
     const status: "correct" | "wrong" | "skipped" = !it.chosen?.length && it.correct !== true ? "skipped" : it.correct ? "correct" : "wrong";
     sec.total++; sec[status === "correct" ? "correct" : status === "wrong" ? "wrong" : "skipped"]++;
     by.set(it.question.subject, sec);
@@ -50,9 +58,15 @@ export async function mockDetail(u: SessionUser, attemptId: string): Promise<Moc
     const t = topics.get(tk) ?? { topic: it.question.topic, subject: s?.short ?? it.question.subject, wrong: 0, total: 0 };
     t.total++; if (status !== "correct") t.wrong++;
     topics.set(tk, t);
+    const right = status === "correct";
+    const part = sectionOf(it.question.subject);
+    if (part) bump(parts, String(part), right);
+    if (it.question.skillLevel) bump(levels, it.question.skillLevel, right);
+    if (it.question.ga) bump(gas, it.question.ga, right);
+    if (it.question.competency) bump(comps, it.question.competency, right);
     questions.push({ n: it.position + 1, subject: s?.short ?? it.question.subject, topic: it.question.topic, status, timeSec: it.timeSec });
   }
-  const sections = SUBJECTS.map((s) => by.get(s.key)).filter(Boolean).map((x) => ({ ...x!, pct: x!.total ? Math.round((100 * x!.correct) / x!.total) : 0 }));
+  const sections = ALL_SUBJECTS.map((s) => by.get(s.key)).filter(Boolean).map((x) => ({ ...x!, pct: x!.total ? Math.round((100 * x!.correct) / x!.total) : 0 }));
   const correct = sections.reduce((t, s) => t + s.correct, 0), wrong = sections.reduce((t, s) => t + s.wrong, 0), skipped = sections.reduce((t, s) => t + s.skipped, 0);
   const auto = a.flags?.find((f) => f.startsWith("AUTO_SUBMITTED_"));
   return {
@@ -61,7 +75,14 @@ export async function mockDetail(u: SessionUser, attemptId: string): Promise<Moc
     score: Math.round(a.score), total: a.items.length, correct, wrong, skipped,
     autoSubmitted: auto ? auto.replace("AUTO_SUBMITTED_", "").replace(/_/g, " ").toLowerCase() : null,
     student: { userId: a.userId, fullName: p?.fullName ?? "Student", rollNumber: p?.rollNumber ?? "", program: p?.program ?? "", semester: p?.semester ?? "", section: p?.section ?? null, university: p?.university?.name ?? "", department: p?.department?.name ?? null },
-    sections, weakTopics: [...topics.values()].filter((t) => t.wrong > 0).sort((x, y) => y.wrong - x.wrong || x.topic.localeCompare(y.topic)).slice(0, 12), questions,
+    sections,
+    profile: {
+      parts: group(parts, [{ key: "1", name: "Section I: Computing Core" }, { key: "2", name: "Section II: Domain Core" }]),
+      levels: group(levels, LEVELS.map((l) => ({ key: l.key, name: l.name, note: `${l.share}% of the NSCT paper` }))),
+      attributes: group(gas, GRADUATE_ATTRIBUTES.map((g) => ({ key: g.key, name: `${g.key}: ${g.name}`, note: g.plo }))),
+      competencies: group(comps, COMPETENCIES),
+    },
+    weakTopics: [...topics.values()].filter((t) => t.wrong > 0).sort((x, y) => y.wrong - x.wrong || x.topic.localeCompare(y.topic)).slice(0, 12), questions,
   };
 }
 

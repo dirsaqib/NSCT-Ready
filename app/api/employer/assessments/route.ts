@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { requireAnyRole } from "@/lib/auth";
 import { handle } from "@/lib/http";
 import { publicCode } from "@/lib/crypto";
+import { SUBJECT_KEYS } from "@/lib/syllabus";
 
 /** Employers build their own hiring tests on the same engine and share an invite code with candidates. */
 export const GET = handle(async () => {
@@ -21,7 +22,7 @@ export const POST = handle(async (req: Request) => {
   const u = await requireAnyRole(["EMPLOYER"]);
   const b = z.object({
     title: z.string().min(3).max(120),
-    counts: z.record(z.enum(["PS", "PROG", "DSA", "DB", "SE", "WEB", "AI", "NET", "OS", "SEC"]), z.number().int().min(0).max(40)),
+    counts: z.record(z.enum(SUBJECT_KEYS), z.number().int().min(0).max(40)),
     durationMin: z.number().int().min(10).max(180),
   }).parse(await req.json());
   return { assessment: await prisma.employerAssessment.create({ data: { ...b, employerId: u.employerId!, inviteCode: publicCode("HIRE") } }) };

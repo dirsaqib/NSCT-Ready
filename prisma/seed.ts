@@ -1,6 +1,6 @@
 // Seeds universities and the starter question bank. Safe to run more than once.
 import { PrismaClient, type Subject } from "@prisma/client";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { contentHash } from "../lib/crypto";
 import { hashPassword } from "../lib/password";
@@ -11,6 +11,15 @@ const UNIVERSITIES: [string, string, string][] = [
   ["Air University, Islamabad", "Islamabad", "Islamabad Capital Territory"],
   ["Air University, Multan Campus", "Multan", "Punjab"],
   ["Air University, Aerospace and Aviation Campus Kamra", "Kamra", "Punjab"],
+  ["Air University, H-11 Campus", "Islamabad", "Islamabad Capital Territory"],
+  ["Air University, Kharian Campus", "Kharian", "Punjab"],
+  ["Air University, Karachi Campus", "Karachi", "Sindh"],
+  ["Air University, Bahu Campus", "Bahu", "Punjab"],
+  ["Bilquis College Nur Khan Base, Rawalpindi", "Rawalpindi", "Punjab"],
+  ["Fazaia College of Education for Women, Lahore", "Lahore", "Punjab"],
+  ["College of Education, Peshawar", "Peshawar", "Khyber Pakhtunkhwa"],
+  ["Aero Medical Institute, PAF Base Masroor, Karachi", "Karachi", "Sindh"],
+  ["College of Education for Women, Peshawar", "Peshawar", "Khyber Pakhtunkhwa"],
   ["Bahria University", "Islamabad", "Islamabad Capital Territory"],
   ["COMSATS University Islamabad", "Islamabad", "Islamabad Capital Territory"],
   ["FAST-NUCES", "Islamabad", "Islamabad Capital Territory"],
@@ -206,9 +215,9 @@ const CAMPUSES: Record<string, [string, string][]> = {
 };
 const COMPUTING_PROGRAMS = ["BS Computer Science", "BS Software Engineering", "BS Information Technology", "BS Artificial Intelligence", "BS Data Science", "BS Cyber Security"];
 
-type SeedQ = { id: string; s: Subject; t: string; d: number; q: string; code?: string; o: string[]; a: number; e: string; r?: string; x?: number };
+type SeedQ = { id: string; s: Subject; t: string; d: number; q: string; code?: string; o: string[]; a: number; e: string; r?: string; x?: number; lv?: string; ga?: string; cp?: string };
 // Raise this number whenever the reviewed bank in seed/questions*.json changes. Existing rows are then updated once.
-const SEED_REV = 2;
+const SEED_REV = 3;
 
 async function main() {
   // Runs on every Vercel build. Each part checks what is already there and fills only what is missing,
@@ -257,11 +266,14 @@ async function main() {
     ...JSON.parse(readFileSync(join(process.cwd(), "seed", "questions4.json"), "utf8")),
     ...JSON.parse(readFileSync(join(process.cwd(), "seed", "questions5.json"), "utf8")),
     ...JSON.parse(readFileSync(join(process.cwd(), "seed", "questions6.json"), "utf8")),
+    // NSCT 2027 bank: one file per course, written and checked against the HEC 2027 framework.
+    // The 2026-pattern questions above are all marked retired, so they stay in old results but are no longer given.
+    ...readdirSync(join(process.cwd(), "seed")).filter((f) => /^questions27-.+\.json$/.test(f)).sort().flatMap((f) => JSON.parse(readFileSync(join(process.cwd(), "seed", f), "utf8")) as SeedQ[]),
   ];
   // Bank review sync: questions already in the database take the reviewed wording, options, difficulty and reference.
   // Questions marked "x" in the files (near-duplicates and weak items) are retired, so students no longer get them.
   // Runs once per SEED_REV. A question an admin retired by hand stays retired.
-  const toRow = (x: SeedQ) => ({ id: `seed-${x.id}`, qtext: x.q, code: x.code || null, options: x.o, answers: [x.a], explanation: x.e, difficulty: x.d, reference: x.r ?? null, status: x.x ? "RETIRED" : "LIVE", hash: contentHash(x.q, x.o) });
+  const toRow = (x: SeedQ) => ({ id: `seed-${x.id}`, qtext: x.q, code: x.code || null, options: x.o, answers: [x.a], explanation: x.e, difficulty: x.d, reference: x.r ?? null, status: x.x ? "RETIRED" : "LIVE", hash: contentHash(x.q, x.o), topic: x.t, level: x.lv ?? null, ga: x.ga ?? null, cp: x.cp ?? null });
   const stale = await prisma.question.count({ where: { source: "SEED", seedRev: { lt: SEED_REV }, id: { in: qs.map((x) => `seed-${x.id}`) } } });
   if (stale > 0) {
     let done = 0;
@@ -271,8 +283,9 @@ async function main() {
         done += await prisma.$executeRaw`
           UPDATE "Question" q SET "text" = v.qtext, "code" = v.code, "options" = v.options, "answers" = v.answers, "explanation" = v.explanation,
             "difficulty" = v.difficulty, "reference" = v.reference, "contentHash" = v.hash, "seedRev" = ${SEED_REV}, "updatedAt" = now(),
+            "topic" = v.topic, "skillLevel" = v.level, "ga" = v.ga, "competency" = v.cp,
             "status" = CASE WHEN q."status" = 'RETIRED' THEN q."status" ELSE v.status::"QuestionStatus" END
-          FROM jsonb_to_recordset(${JSON.stringify(rows)}::jsonb) AS v(id text, qtext text, code text, options text[], answers int[], explanation text, difficulty int, reference text, status text, hash text)
+          FROM jsonb_to_recordset(${JSON.stringify(rows)}::jsonb) AS v(id text, qtext text, code text, options text[], answers int[], explanation text, difficulty int, reference text, status text, hash text, topic text, level text, ga text, cp text)
           WHERE q.id = v.id AND q."source" = 'SEED' AND q."seedRev" < ${SEED_REV}`;
       } catch (e) {
         // Slower but simple fallback, one row at a time, so a deploy never fails on the sync.
@@ -280,7 +293,7 @@ async function main() {
         for (const r of rows) {
           const cur = await prisma.question.findFirst({ where: { id: r.id, source: "SEED", seedRev: { lt: SEED_REV } }, select: { status: true } });
           if (!cur) continue;
-          await prisma.question.update({ where: { id: r.id }, data: { text: r.qtext, code: r.code, options: r.options, answers: r.answers, explanation: r.explanation, difficulty: r.difficulty, reference: r.reference, contentHash: r.hash, seedRev: SEED_REV, status: cur.status === "RETIRED" ? "RETIRED" : (r.status as "LIVE" | "RETIRED") } });
+          await prisma.question.update({ where: { id: r.id }, data: { text: r.qtext, code: r.code, options: r.options, answers: r.answers, explanation: r.explanation, difficulty: r.difficulty, reference: r.reference, contentHash: r.hash, seedRev: SEED_REV, topic: r.topic, skillLevel: r.level, ga: r.ga, competency: r.cp, status: cur.status === "RETIRED" ? "RETIRED" : (r.status as "LIVE" | "RETIRED") } });
           done++;
         }
       }
@@ -292,7 +305,7 @@ async function main() {
     // createMany with skipDuplicates is one query, so it is fast even from a distant build region.
     await prisma.question.createMany({
       skipDuplicates: true,
-      data: qs.map((x) => ({ id: `seed-${x.id}`, type: "SINGLE" as const, subject: x.s, topic: x.t, difficulty: x.d, text: x.q, code: x.code || null, options: x.o, answers: [x.a], explanation: x.e, reference: x.r ?? null, seedRev: SEED_REV, source: "SEED" as const, status: x.x ? ("RETIRED" as const) : ("LIVE" as const), contentHash: contentHash(x.q, x.o) })),
+      data: qs.map((x) => ({ id: `seed-${x.id}`, type: "SINGLE" as const, subject: x.s, topic: x.t, difficulty: x.d, text: x.q, code: x.code || null, options: x.o, answers: [x.a], explanation: x.e, reference: x.r ?? null, skillLevel: x.lv ?? null, ga: x.ga ?? null, competency: x.cp ?? null, seedRev: SEED_REV, source: "SEED" as const, status: x.x ? ("RETIRED" as const) : ("LIVE" as const), contentHash: contentHash(x.q, x.o) })),
     });
     // Example multi-select, scenario and coding questions so every question type can be tried.
     const extras = [
@@ -364,12 +377,23 @@ async function main() {
   }
 
   // ---------- Test blueprints (editable in Super admin > Tests and schedule) ----------
+  // NSCT 2027 design: the ten Computing Core courses carry equal weight. Section II (Domain Core) is added
+  // by the test engine for each student's programme, so it is not listed here.
+  const coreEach = (n: number) => ({ PF: n, OOP: n, DB: n, DS: n, SEC: n, AI: n, NET: n, SE: n, OS: n, AA: n });
   const blueprints = [
-    { key: "DIAGNOSTIC", name: "Diagnostic test", counts: { PS: 4, PROG: 2, DSA: 2, DB: 2, SE: 2, WEB: 2, AI: 2, NET: 2, OS: 1, SEC: 1 }, durationMin: 25, passMark: 50, negativeMarking: 0 },
-    { key: "MOCK", name: "Full mock test", counts: { PS: 12, PROG: 6, DSA: 6, DB: 6, SE: 6, WEB: 6, AI: 6, NET: 6, OS: 3, SEC: 3 }, durationMin: 60, passMark: 50, negativeMarking: 0 },
-    { key: "NATIONAL_MOCK", name: "National mock test", counts: { PS: 12, PROG: 6, DSA: 6, DB: 6, SE: 6, WEB: 6, AI: 6, NET: 6, OS: 3, SEC: 3 }, durationMin: 60, passMark: 50, negativeMarking: 0 },
+    { key: "DIAGNOSTIC", name: "Diagnostic test", counts: coreEach(2), durationMin: 40, passMark: 50, negativeMarking: 0 },
+    { key: "MOCK", name: "Full mock test", counts: coreEach(5), durationMin: 90, passMark: 50, negativeMarking: 0 },
+    { key: "NATIONAL_MOCK", name: "National mock test", counts: coreEach(5), durationMin: 90, passMark: 50, negativeMarking: 0 },
   ];
-  for (const b of blueprints) if (!(await prisma.blueprint.count({ where: { key: b.key } }))) await prisma.blueprint.create({ data: { ...b, difficulty: { 1: 30, 2: 50, 3: 20 } } });
+  for (const b of blueprints) {
+    const cur = await prisma.blueprint.findUnique({ where: { key: b.key } });
+    if (!cur) await prisma.blueprint.create({ data: { ...b, difficulty: { 1: 25, 2: 50, 3: 25 } } });
+    // A blueprint still on the 2026 areas is moved to the 2027 design once. A 2027 blueprint edited by the admin is left alone.
+    else if (["PS", "PROG", "DSA", "WEB"].some((k) => ((cur.counts ?? {}) as Record<string, number>)[k] > 0)) {
+      await prisma.blueprint.update({ where: { key: b.key }, data: { counts: b.counts, durationMin: b.durationMin } });
+      console.log(`Seed: blueprint ${b.key} moved to the NSCT 2027 design.`);
+    }
+  }
 
   // ---------- Help centre FAQ ----------
   for (const [category, question, answer, order] of [
@@ -384,7 +408,12 @@ async function main() {
     ["Tests", "What is a lab test?", "A test your department runs in a computer lab. Your invigilator shows an access code on the board. Results appear after the department releases them.", 5],
     ["Certificates", "How do I get a certificate?", "Pass a full mock or the national mock with no integrity flags, on a verified account. Employers can check it with its code.", 1],
     ["Payments", "Do I have to pay?", "No. Core preparation is free. Students whose university has a plan or sponsor get Pro free. Others can buy Pro with JazzCash, Easypaisa or a card.", 1],
-    ["About NSCT", "When is NSCT 2027?", "The test is announced for 23 January 2027. Check the official announcement for any change.", 1],
+    ["About NSCT", "When is NSCT 2027?", "The computer based test is announced for 23 and 24 January 2027. Check the official announcement for any change.", 1],
+    ["About NSCT", "What is the pattern of NSCT 2027?", "Part A is a 2 hour paper of single best answer MCQs with four options and no negative marking. Section I covers ten Computing Core courses with equal weight and is 75% of Part A. Section II covers three Domain Core courses of your own programme and is 25%. Part B is one scenario where you write a prompt in 30 minutes.", 3],
+    ["About NSCT", "Which courses are in Section I?", "Programming Fundamentals, Object Oriented Programming, Database Systems, Data Structures, Information Security, Artificial Intelligence, Computer Networks, Software Engineering, Operating Systems and Analysis of Algorithms.", 4],
+    ["About NSCT", "What kind of questions should I expect?", "Questions test thinking, not memory. The design is about 25% Understand, 30% Apply, 25% Analyse and 20% Evaluate. Code is short and only in C, C++, Java, Python or SQL. No calculator is allowed, so the numbers are simple.", 5],
+    ["About NSCT", "How do I practise Part B?", "Open Part B practice. You get a scenario and 30 minutes to write one prompt of about 300 to 600 words. Your prompt is marked on five criteria out of 100, with feedback on each one.", 6],
+    ["About NSCT", "Can I practise the Section II courses of my programme?", "Yes, once the questions for your programme are loaded. Your three Domain Core courses then appear in Preparation after the ten Computing Core courses, and your mock papers include Section II. Computer Science and Software Engineering are loaded first. The other programmes follow.", 7],
     ["About NSCT", "Is TayariHub an official platform?", "No. TayariHub is an independent, free preparation platform by SimFusion (Private) Limited and is not affiliated with any government body or organisation.", 2],
   ] as [string, string, string, number][])
     if (!(await prisma.faq.count({ where: { question } }))) await prisma.faq.create({ data: { category, question, answer, order } });
@@ -398,7 +427,7 @@ async function main() {
   } });
   // ---------- Old FAQ wording that named other organisations ----------
   await prisma.faq.deleteMany({ where: { question: { in: ["Is NSCT Ready an official HEC platform?", "Is NSCT Ready an official platform?"] } } });
-  await prisma.faq.updateMany({ where: { question: "When is NSCT 2027?" }, data: { answer: "The test is announced for 23 January 2027. Check the official announcement for any change." } });
+  await prisma.faq.updateMany({ where: { question: "When is NSCT 2027?" }, data: { answer: "The computer based test is announced for 23 and 24 January 2027. Check the official announcement for any change." } });
 
   // ---------- Study material videos (verified YouTube links from Harvard CS50, MIT and others) ----------
   if ((await prisma.studyVideo.count()) === 0) {

@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { Page, Card, Stat, useApi, Loading, Table, Tabs, download } from "@/components/ui";
+import { CORE_COLS } from "@/components/api";
 
 type Bands = { Ready: number; "Almost ready": number; "Needs work": number; "Not started": number };
 type Sec = { key: string; name: string; short: string; weight: number; pct: number | null; questions: number };
@@ -15,7 +16,7 @@ const BAND: [keyof Bands, string, string][] = [["Ready", "#13A47F", "70% and abo
 const color = (b: keyof Bands) => BAND.find((x) => x[0] === b)![1];
 const tone = (p: number) => (p >= 70 ? "#0B7A5E" : p >= 50 ? "#8A5A0B" : "#B3372D");
 const bg = (p: number) => (p >= 70 ? "#D9F3E8" : p >= 50 ? "#FFF1D6" : "#FBE0DC");
-const SUBJ: [string, string][] = [["PS", "PS"], ["PROG", "Prog"], ["DSA", "DSA"], ["DB", "DB"], ["SE", "SE"], ["WEB", "Web"], ["AI", "AI"], ["NET", "Net"], ["OS", "OS"], ["SEC", "Sec"]];
+const SUBJ = CORE_COLS;
 
 function Score({ v }: { v: number | null }) {
   return v == null ? <span style={{ color: "var(--muted)" }}>-</span> : <b style={{ color: tone(v) }}>{v}%</b>;

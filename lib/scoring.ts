@@ -53,7 +53,7 @@ export function studyPlan(m: MasteryMap, hasDiagnostic: boolean, today = new Dat
     const last = i === weeks.length - 1;
     const second = i === weeks.length - 2;
     if (i === 0 && !hasDiagnostic)
-      return { ...w, title: "Find your level", tasks: ["Take the diagnostic test", "Practise your two weakest subjects", "15 minutes of Problem Solving drills daily"] };
+      return { ...w, title: "Find your level", tasks: ["Take the diagnostic test", "Practise your two weakest subjects", "Trace one short piece of code by hand every day"] };
     if (last)
       return { ...w, title: "Test week", tasks: ["Light revision from your Mistakes notebook", "Read your AI revision notes", "Check your test centre and bring your CNIC"] };
     if (second)
@@ -67,7 +67,7 @@ export function studyPlan(m: MasteryMap, hasDiagnostic: boolean, today = new Dat
       tasks: [
         `3 practice sets in ${a.name}`,
         `2 practice sets in ${b.name}`,
-        "15 minutes of Problem Solving drills daily",
+        "Trace one short piece of code by hand every day",
         "1 full mock test at the weekend",
         "Clear this week's mistakes",
       ],

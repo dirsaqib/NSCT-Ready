@@ -4,7 +4,7 @@ import StartButton from "@/components/StartButton";
 import { Page, useApi, Loading } from "@/components/ui";
 
 type Level = { n: number; topic: string; questions: number; best: number | null; stars: number; unlocked: boolean };
-type World = { key: string; name: string; short: string; weight: number; levels: Level[]; done: number; total: number; stars: number; boss: { unlocked: boolean; best: number | null; stars: number } };
+type World = { key: string; name: string; short: string; weight: number; section: number; levels: Level[]; done: number; total: number; stars: number; boss: { unlocked: boolean; best: number | null; stars: number } };
 type Prep = { xp: number; rank: string; nextRank: { name: string; at: number } | null; streak: number; played: number; worlds: World[] };
 
 const Stars = ({ n }: { n: number }) => <span className="stars">{[1, 2, 3].map((i) => <span key={i} className={i <= n ? "" : "off"}>★</span>)}</span>;
@@ -15,7 +15,7 @@ const Stars = ({ n }: { n: number }) => <span className="stars">{[1, 2, 3].map((
  */
 export default function Prepare() {
   const { data, error } = useApi<Prep>("/api/me/prepare");
-  const [sel, setSel] = useState("PS");
+  const [sel, setSel] = useState("PF");
   if (!data) return <Page title="Preparation"><Loading error={error} /></Page>;
   const w = data.worlds.find((x) => x.key === sel)!;
   const toNext = data.nextRank ? Math.round((100 * data.xp) / data.nextRank.at) : 100;
@@ -40,7 +40,7 @@ export default function Prepare() {
       <div className="worlds">
         {data.worlds.map((x) => (
           <button key={x.key} className={`world ${x.key === sel ? "on" : ""}`} onClick={() => setSel(x.key)}>
-            <b className="small">{x.short}</b> <span className="tiny muted">{x.weight}%</span>
+            <b className="small">{x.short}</b> <span className="tiny muted">{x.section === 2 ? "Sec II" : `${x.weight}%`}</span>
             <div className="tiny muted">{x.done} of {x.total} levels</div>
             <div className="meter"><i style={{ width: `${x.total ? (100 * x.done) / x.total : 0}%` }} /></div>
           </button>
@@ -49,7 +49,7 @@ export default function Prepare() {
 
       <div className="card">
         <div className="row between" style={{ marginBottom: 12 }}>
-          <div><h2 style={{ margin: 0 }}>{w.name}</h2><span className="small muted">{w.weight}% of the NSCT · {w.stars} of {w.total * 3} stars</span></div>
+          <div><h2 style={{ margin: 0 }}>{w.name}</h2><span className="small muted">{w.section === 2 ? "Section II, a course of your programme" : `${w.weight}% of Section I`} · {w.stars} of {w.total * 3} stars</span></div>
         </div>
         {w.levels.length === 0 ? <div className="empty">Levels for this subject are being added.</div> : (
           <div className="path">

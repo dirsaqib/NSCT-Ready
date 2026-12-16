@@ -12,7 +12,7 @@ type Data = { rows: { subject: string; status: string; _count: number }[]; aiRea
  */
 export default function Generate() {
   const { data, error, reload } = useApi<Data>("/api/admin/generate");
-  const [subject, setSubject] = useState("PS");
+  const [subject, setSubject] = useState("PF");
   const [topic, setTopic] = useState("");
   const [difficulty, setDifficulty] = useState("");
   const [batches, setBatches] = useState(10);

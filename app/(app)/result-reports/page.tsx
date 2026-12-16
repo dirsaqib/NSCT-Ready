@@ -11,7 +11,7 @@ type Data = {
   deptGroups: Group[]; programs: Group[]; campuses: Group[]; universities: Group[]; students: Stu[];
   filters: { departments: { id: string; name: string }[]; campuses: { id: string; name: string }[]; universities: { id: string; name: string }[] }; isAdmin: boolean; scoped: boolean;
 };
-type TabKey = "subjects" | "students" | "dept" | "programs" | "campus" | "uni";
+type TabKey = "subjects" | "attributes" | "students" | "dept" | "programs" | "campus" | "uni";
 
 const BLUE = "#1D55CC", GREEN = "#13A47F", RED = "#D9534F", GREY = "#9AA5B8";
 const TIER: [string, string, string][] = [["Weakest", RED, "lowest three subjects"], ["Average", BLUE, "middle subjects"], ["Strongest", GREEN, "highest three subjects"]];
@@ -81,7 +81,7 @@ export default function ResultReports() {
 
   const o = data?.overall;
   const showUni = !!data && (data.isAdmin || data.universities.length > 1);
-  const tabs: [TabKey, string][] = [["subjects", "Subject-wise"], ["students", "Student-wise"], ["dept", "Department-wise"], ["programs", "Program-wise"], ["campus", "Campus-wise"], ...(showUni ? [["uni", "University-wise"] as [TabKey, string]] : [])];
+  const tabs: [TabKey, string][] = [["subjects", "Course-wise"], ["attributes", "Graduate attributes"], ["students", "Student-wise"], ["dept", "Department-wise"], ["programs", "Program-wise"], ["campus", "Campus-wise"], ...(showUni ? [["uni", "University-wise"] as [TabKey, string]] : [])];
 
   return (
     <Page title="Result reports" sub="Mock test results by subject, student, department, program, campus and university. Percentile compares each student with every student in Pakistan who took a TayariHub mock."
@@ -131,6 +131,7 @@ export default function ResultReports() {
             </Card>
           )}
 
+          {tab === "attributes" && <Attributes qs={qs} />}
           {tab === "students" && (
             <Card title={`Student-wise results (${students.length})`} style={{ marginTop: 14 }} right={
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -165,5 +166,53 @@ export default function ResultReports() {
         </>
       )}
     </Page>
+  );
+}
+
+type AttrData = {
+  tests: number; students: number; threshold: number;
+  attributes: { key: string; name: string; plo: string; share: number; questions: number; pct: number | null; attainedPct: number | null }[];
+  levels: { key: string; name: string; share: number; questions: number; pct: number | null }[];
+  competencies: { key: string; name: string; questions: number; pct: number | null }[];
+  programs: { program: string; students: number; ga: Record<string, { pct: number | null; attainedPct: number | null }> }[];
+};
+const attrTone = (p: number | null) => (p == null ? "#9AA7BA" : p >= 70 ? "#0B7A5E" : p >= 50 ? "#8A5A0B" : "#B3372D");
+
+/** NSCT 2027 view: graduate attributes (GA2 to GA5), cognitive levels and the industry competency profile. */
+function Attributes({ qs }: { qs: string }) {
+  const { data, error } = useApi<AttrData>(`/api/results/attributes?${qs}`, [qs]);
+  if (!data) return <Loading error={error} />;
+  const Bar = ({ label, note, p, right }: { label: string; note?: string; p: number | null; right?: string }) => (
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(160px,300px) 1fr 120px", gap: 12, alignItems: "center", padding: "7px 0", borderTop: "1px solid #EDF1F7" }}>
+      <div><div style={{ fontWeight: 700, fontSize: 13 }}>{label}</div>{note && <div className="tiny muted">{note}</div>}</div>
+      <div style={{ height: 12, background: "#EDF1F7", borderRadius: 99 }}><div style={{ width: `${p ?? 0}%`, height: "100%", borderRadius: 99, background: attrTone(p) }} /></div>
+      <div style={{ textAlign: "right", fontSize: 12 }}><b style={{ color: attrTone(p), fontSize: 14 }}>{p == null ? "-" : `${p}%`}</b>{right ? <div className="tiny muted">{right}</div> : null}</div>
+    </div>
+  );
+  if (!data.attributes.some((a) => a.questions > 0)) return <Card title="Graduate attributes" style={{ marginTop: 14 }}><div className="empty">No results on the NSCT 2027 question bank yet. This report fills in as students take the new mock tests.</div></Card>;
+  return (
+    <>
+      <Card title="Graduate attribute attainment (Seoul Accord)" style={{ marginTop: 14 }}>
+        <p className="small muted" style={{ marginTop: -6 }}>Every NSCT question is mapped to one graduate attribute. This shows the average score on each attribute across {data.tests.toLocaleString()} mock tests by {data.students.toLocaleString()} students, and the share of students who scored {data.threshold}% or more on it. It can be used as evidence for outcome-based accreditation.</p>
+        {data.attributes.map((a) => <Bar key={a.key} label={`${a.key}: ${a.name}`} note={`${a.plo}. About ${a.share}% of the paper.`} p={a.pct} right={a.attainedPct == null ? undefined : `${a.attainedPct}% of students attained`} />)}
+      </Card>
+      <div className="grid g2" style={{ marginTop: 14, alignItems: "start" }}>
+        <Card title="By cognitive level">
+          <p className="small muted" style={{ marginTop: -6 }}>The NSCT paper has no pure recall questions. A low score on Analyze or Evaluate means students know the content but struggle to use it.</p>
+          {data.levels.map((l) => <Bar key={l.key} label={l.name} note={`${l.share}% of the paper`} p={l.pct} />)}
+        </Card>
+        <Card title="Industry competency profile">
+          <p className="small muted" style={{ marginTop: -6 }}>The ten job skills that NSCT reports to employers.</p>
+          {[...data.competencies].sort((a, b) => (a.pct ?? 0) - (b.pct ?? 0)).map((c) => <Bar key={c.key} label={c.name} p={c.pct} />)}
+        </Card>
+      </div>
+      <Card title="Attribute attainment by programme" style={{ marginTop: 14 }}>
+        <Table rows={data.programs} empty="No results yet." cols={[
+          ["Programme", (r) => <b>{r.program}</b>],
+          ["Students", (r) => r.students],
+          ...data.attributes.map((a) => [a.key, (r: AttrData["programs"][number]) => { const g = r.ga[a.key]; return g?.pct == null ? "-" : <span><b style={{ color: attrTone(g.pct) }}>{g.pct}%</b>{g.attainedPct != null && <span className="tiny muted"> · {g.attainedPct}% attained</span>}</span>; }] as [string, (r: AttrData["programs"][number]) => React.ReactNode]),
+        ]} />
+      </Card>
+    </>
   );
 }

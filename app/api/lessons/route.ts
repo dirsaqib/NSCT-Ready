@@ -9,7 +9,9 @@ import { SubjectEnum } from "@/lib/questions";
 export const GET = handle(async (req: Request) => {
   await requireUser();
   const subject = SubjectEnum.optional().parse(new URL(req.url).searchParams.get("subject") || undefined);
-  return { lessons: await prisma.lesson.findMany({ where: subject ? { subject } : {}, orderBy: [{ subject: "asc" }, { topic: "asc" }, { order: "asc" }] }) };
+  // Notes saved under the 2026 areas stay visible under the matching 2027 courses.
+  const alias: Record<string, string[]> = { PF: ["PF", "PROG"], OOP: ["OOP", "PROG"], DS: ["DS", "DSA"], AA: ["AA", "DSA"] };
+  return { lessons: await prisma.lesson.findMany({ where: subject ? { subject: { in: (alias[subject] ?? [subject]) as never[] } } : {}, orderBy: [{ subject: "asc" }, { topic: "asc" }, { order: "asc" }] }) };
 });
 
 const Lesson = z.object({

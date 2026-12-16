@@ -3,8 +3,9 @@ import { z } from "zod";
 import { prisma } from "./db";
 import { contentHash } from "./crypto";
 import { HttpError } from "./errors";
+import { SUBJECT_KEYS } from "./syllabus";
 
-export const SubjectEnum = z.enum(["PS", "PROG", "DSA", "DB", "SE", "WEB", "AI", "NET", "OS", "SEC"]);
+export const SubjectEnum = z.enum(SUBJECT_KEYS);
 export const SKILL_LEVELS = ["Remember", "Understand", "Apply", "Analyse", "Evaluate", "Create"] as const;
 
 export const QuestionInput = z
@@ -90,6 +91,8 @@ export async function createQuestion(d: QuestionData, authorId: string, authorUn
   return prisma.question.create({
     data: {
       type: d.type, subject: d.subject, topic: d.topic, difficulty: d.difficulty, skillLevel: d.skillLevel, text: d.text, code: d.code || null,
+      // The graduate attribute follows the cognitive level, as in the HEC blueprint (Understand and Apply GA2, Analyze GA3, Evaluate GA4).
+      ga: d.skillLevel ? ({ Understand: "GA2", Apply: "GA2", Analyse: "GA3", Evaluate: "GA4" } as Record<string, string>)[d.skillLevel] ?? null : null,
       options: d.type === "CODE" ? [] : d.options, answers: d.type === "CODE" ? [] : d.answers, explanation: d.explanation, scenarioId,
       language: d.language, starterCode: d.starterCode, tests: d.tests, source: d.source, replacesId: d.replacesId,
       contentHash: contentHashValue, authorId, authorUniversityId, status: live || dept || uni ? "LIVE" : "SUBMITTED",

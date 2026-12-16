@@ -14,7 +14,8 @@
 "a": 3,
 "e": "The default list is created once and shared between calls, so both calls append to the same list.",
 "code": "def f(x, acc=[]):\n    acc.append(x)\n    return acc\na = f(1)\nb = f(2)\nprint(a, b)",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Python documentation (docs.python.org) (the Python tutorial)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Python documentation (docs.python.org) (the Python tutorial).",
+"x": 1
 },
 {
 "id": "q6-002",
@@ -31,7 +32,8 @@
 "a": 3,
 "e": "[[0]*2]*3 makes three references to the same inner list, so changing one row changes all.",
 "code": "grid = [[0] * 2] * 3\ngrid[0][0] = 5\nprint(grid)",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Python documentation (docs.python.org) (the Python tutorial)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Python documentation (docs.python.org) (the Python tutorial).",
+"x": 1
 },
 {
 "id": "q6-003",
@@ -48,7 +50,8 @@
 "a": 1,
 "e": "The lambdas capture the variable i, not its value. After the loop i is 2.",
 "code": "fs = [lambda: i for i in range(3)]\nprint(*[f() for f in fs])",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Python documentation (docs.python.org) (the Python tutorial)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Python documentation (docs.python.org) (the Python tutorial).",
+"x": 1
 },
 {
 "id": "q6-004",
@@ -65,7 +68,8 @@
 "a": 2,
 "e": "== compares values (equal). is compares identity, and a slice makes a new list.",
 "code": "a = [1, 2, 3]\nb = a[:]\nprint(a == b, a is b)",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Python documentation (docs.python.org) (the Python tutorial)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Python documentation (docs.python.org) (the Python tutorial).",
+"x": 1
 },
 {
 "id": "q6-005",
@@ -82,7 +86,8 @@
 "a": 3,
 "e": "In a dict merge the later value for the same key wins.",
 "code": "d1 = {'x': 1, 'y': 2}\nd2 = {'x': 3}\nprint({**d1, **d2})",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Python documentation (docs.python.org) (the Python tutorial)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Python documentation (docs.python.org) (the Python tutorial).",
+"x": 1
 },
 {
 "id": "q6-006",
@@ -99,7 +104,8 @@
 "a": 1,
 "e": "Starred assignment collects the middle values into a list.",
 "code": "a, *b, c = [1, 2, 3, 4, 5]\nprint(a, b, c)",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Python documentation (docs.python.org) (the Python tutorial)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Python documentation (docs.python.org) (the Python tutorial).",
+"x": 1
 },
 {
 "id": "q6-007",
@@ -116,7 +122,8 @@
 "a": 0,
 "e": "x inside f is local because it is assigned there, and the global x stays 10. f returns 15 but the result is not printed.",
 "code": "x = 10\ndef f():\n    x = 5\n    return x + 10\nf()\nprint(x)",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Python documentation (docs.python.org) (the Python tutorial)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Python documentation (docs.python.org) (the Python tutorial).",
+"x": 1
 },
 {
 "id": "q6-008",
@@ -133,7 +140,8 @@
 "a": 0,
 "e": "The pointer p changes x through *p, so both print the new value 6.",
 "code": "int x = 5;\nint *p = &x;\n*p = *p + 1;\nprintf(\"%d %d\", x, *p);",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Kernighan and Ritchie, The C Programming Language (types, operators, pointers and arrays)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Kernighan and Ritchie, The C Programming Language (types, operators, pointers and arrays).",
+"x": 1
 },
 {
 "id": "q6-009",
@@ -150,7 +158,8 @@
 "a": 2,
 "e": "x++ returns 1 then x becomes 2. ++x makes x 3 and returns 3. The && is true, so y = x = 3.",
 "code": "int x = 1, y = 0;\nif (x++ && ++x) y = x;\nprintf(\"%d\", y);",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Kernighan and Ritchie, The C Programming Language (types, operators, pointers and arrays)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Kernighan and Ritchie, The C Programming Language (types, operators, pointers and arrays).",
+"x": 1
 },
 {
 "id": "q6-010",
@@ -167,7 +176,8 @@
 "a": 0,
 "e": "Integer division 7/2 gives 3, and 3 % 2 is 1.",
 "code": "printf(\"%d\", (7 / 2) % 2);",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Kernighan and Ritchie, The C Programming Language (types, operators, pointers and arrays)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Kernighan and Ritchie, The C Programming Language (types, operators, pointers and arrays).",
+"x": 1
 },
 {
 "id": "q6-011",
@@ -184,7 +194,8 @@
 "a": 0,
 "e": "Both parameters are references, so the swap changes the caller's variables.",
 "code": "void sw(int &a, int &b) { int t = a; a = b; b = t; }\nint main() { int x = 10, y = 20; sw(x, y); cout << x << \" \" << y; }",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Kernighan and Ritchie, The C Programming Language (types, operators, pointers and arrays)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Kernighan and Ritchie, The C Programming Language (types, operators, pointers and arrays).",
+"x": 1
 },
 {
 "id": "q6-012",
@@ -201,7 +212,8 @@
 "a": 0,
 "e": "show is virtual, so a base pointer to a B object calls B's version at run time.",
 "code": "struct A { virtual void show() { cout << \"A\"; } };\nstruct B : A { void show() override { cout << \"B\"; } };\nint main() { A *p = new B(); p->show(); }",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Kernighan and Ritchie, The C Programming Language (types, operators, pointers and arrays)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Kernighan and Ritchie, The C Programming Language (types, operators, pointers and arrays).",
+"x": 1
 },
 {
 "id": "q6-013",
@@ -217,7 +229,8 @@
 ],
 "a": 2,
 "e": "The total bytes divided by bytes per element gives the element count, 5.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Kernighan and Ritchie, The C Programming Language (types, operators, pointers and arrays)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Programming fundamentals. Further reading: Kernighan and Ritchie, The C Programming Language (types, operators, pointers and arrays).",
+"x": 1
 },
 {
 "id": "q6-014",
@@ -234,7 +247,8 @@
 "a": 3,
 "e": "new String creates a separate object, so == is false. equals compares the characters and is true.",
 "code": "String a = new String(\"nsct\");\nString b = new String(\"nsct\");\nSystem.out.println((a == b) + \" \" + a.equals(b));",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes and objects in Java)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes and objects in Java).",
+"x": 1
 },
 {
 "id": "q6-015",
@@ -251,7 +265,8 @@
 "a": 3,
 "e": "Creating a Child first runs the Parent constructor, then the Child constructor.",
 "code": "class Parent { Parent() { System.out.print(\"Parent\"); } }\nclass Child extends Parent { Child() { System.out.print(\"Child\"); } }\n// new Child();",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes and objects in Java)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes and objects in Java).",
+"x": 1
 },
 {
 "id": "q6-016",
@@ -268,7 +283,8 @@
 "a": 1,
 "e": "The finally block runs even when the try block returns.",
 "code": "static int f() {\n  try { System.out.print(\"try \"); return 1; }\n  finally { System.out.print(\"finally\"); }\n}\n// f();",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes and objects in Java)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes and objects in Java).",
+"x": 1
 },
 {
 "id": "q6-017",
@@ -284,7 +300,8 @@
 ],
 "a": 0,
 "e": "Overloading is chosen at compile time by the number or types of parameters. Return type alone is not enough.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes and objects in Java)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes and objects in Java).",
+"x": 1
 },
 {
 "id": "q6-018",
@@ -300,7 +317,8 @@
 ],
 "a": 0,
 "e": "A subclass must be usable anywhere its parent is expected without surprising behaviour.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes, inheritance and polymorphism)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes, inheritance and polymorphism).",
+"x": 1
 },
 {
 "id": "q6-019",
@@ -316,7 +334,8 @@
 ],
 "a": 1,
 "e": "High-level code should depend on abstractions, which also makes testing with a fake database easy.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes, inheritance and polymorphism)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Object-oriented programming. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (classes, inheritance and polymorphism).",
+"x": 1
 },
 {
 "id": "q6-020",
@@ -332,7 +351,8 @@
 ],
 "a": 2,
 "e": "The read, add and write steps can interleave, so updates get lost. This is a race condition.",
-"r": "NSCT area: Programming (C++/Java/Python), sub-area: Introduction to concurrency and parallelism. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (concurrency)."
+"r": "NSCT area: Programming (C++/Java/Python), sub-area: Introduction to concurrency and parallelism. Further reading: Deitel and Deitel, C++ How to Program and Java How to Program (concurrency).",
+"x": 1
 },
 {
 "id": "q6-021",
@@ -349,7 +369,8 @@
 "a": 2,
 "e": "The outer loop runs n times and the inner loop doubles j, running about log n times.",
 "code": "for i in range(n):\n    j = 1\n    while j < n:\n        j *= 2",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q6-022",
@@ -365,7 +386,8 @@
 ],
 "a": 0,
 "e": "This is the merge sort recurrence. By the master theorem it is Theta(n log n).",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q6-023",
@@ -381,7 +403,8 @@
 ],
 "a": 3,
 "e": "The problem halves each time with constant work, as in binary search.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q6-024",
@@ -397,7 +420,8 @@
 ],
 "a": 1,
 "e": "a = 4, b = 2, so n^(log2 4) = n^2 dominates the extra n work.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q6-025",
@@ -413,7 +437,8 @@
 ],
 "a": 1,
 "e": "It recomputes the same values again and again. Memoization brings it down to O(n).",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Complexity and optimization. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (growth of functions).",
+"x": 1
 },
 {
 "id": "q6-026",
@@ -429,7 +454,8 @@
 ],
 "a": 3,
 "e": "Each partition removes only the pivot, so the depth is n and total work is about n squared over 2.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Sorting algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (sorting and order statistics)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Sorting algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (sorting and order statistics).",
+"x": 1
 },
 {
 "id": "q6-027",
@@ -445,7 +471,8 @@
 ],
 "a": 2,
 "e": "Stable sorts keep equal keys in their original order. Merge and insertion sort do. Quick, heap and selection sort usually do not.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Sorting algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (sorting and order statistics)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Sorting algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (sorting and order statistics).",
+"x": 1
 },
 {
 "id": "q6-028",
@@ -461,7 +488,8 @@
 ],
 "a": 2,
 "e": "Each element is compared once with its neighbour and does not move.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Sorting algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (sorting and order statistics)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Sorting algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (sorting and order statistics).",
+"x": 1
 },
 {
 "id": "q6-029",
@@ -477,7 +505,8 @@
 ],
 "a": 3,
 "e": "2^20 is about 1,048,576, so at most about 20 halvings are needed.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Searching algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Searching algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees).",
+"x": 1
 },
 {
 "id": "q6-030",
@@ -493,7 +522,8 @@
 ],
 "a": 3,
 "e": "The tree has root 50, left subtree 30 (20, 40) and right subtree 70 (60, 80). Postorder visits left, right, then root.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees).",
+"x": 1
 },
 {
 "id": "q6-031",
@@ -509,7 +539,8 @@
 ],
 "a": 3,
 "e": "The insert makes a right-right imbalance at 10, and a left rotation makes 20 the root.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees).",
+"x": 1
 },
 {
 "id": "q6-032",
@@ -525,7 +556,8 @@
 ],
 "a": 0,
 "e": "Sorted insertion makes a chain like a linked list, so search becomes O(n).",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees).",
+"x": 1
 },
 {
 "id": "q6-033",
@@ -541,7 +573,8 @@
 ],
 "a": 3,
 "e": "In 0-indexed heaps the left child is 2i + 1 and the right child is 2i + 2.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Tree algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (binary search trees and balanced trees).",
+"x": 1
 },
 {
 "id": "q6-034",
@@ -557,7 +590,8 @@
 ],
 "a": 3,
 "e": "Most nodes are near the bottom and sift down only a little, so the total work is linear.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Non-linear data structures. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (heapsort and priority queues)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Non-linear data structures. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (heapsort and priority queues).",
+"x": 1
 },
 {
 "id": "q6-035",
@@ -573,7 +607,8 @@
 ],
 "a": 0,
 "e": "Dijkstra can fail with negative weights. Bellman-Ford relaxes all edges V - 1 times and can also detect negative cycles.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Graph algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary graph algorithms and shortest paths)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Graph algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary graph algorithms and shortest paths).",
+"x": 1
 },
 {
 "id": "q6-036",
@@ -589,7 +624,8 @@
 ],
 "a": 3,
 "e": "Each vertex and each edge is processed a constant number of times.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Graph algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary graph algorithms and shortest paths)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Graph algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary graph algorithms and shortest paths).",
+"x": 1
 },
 {
 "id": "q6-037",
@@ -605,7 +641,8 @@
 ],
 "a": 0,
 "e": "A cycle would require a task to come before itself.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Graph algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary graph algorithms and shortest paths)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Graph algorithms. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (elementary graph algorithms and shortest paths).",
+"x": 1
 },
 {
 "id": "q6-038",
@@ -621,7 +658,8 @@
 ],
 "a": 2,
 "e": "One LCS is BCBA, which has 4 characters.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Algorithm design techniques. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (dynamic programming)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Algorithm design techniques. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (dynamic programming).",
+"x": 1
 },
 {
 "id": "q6-039",
@@ -637,7 +675,8 @@
 ],
 "a": 1,
 "e": "Greedy takes 4 + 1 + 1 = 3 coins, but 3 + 3 uses only 2. This is why coin change needs dynamic programming.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Algorithm design techniques. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (dynamic programming)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Algorithm design techniques. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (dynamic programming).",
+"x": 1
 },
 {
 "id": "q6-040",
@@ -653,7 +692,8 @@
 ],
 "a": 1,
 "e": "You hash in constant time and then scan a chain of average length alpha.",
-"r": "NSCT area: Data Structures and Algorithms, sub-area: Hashing. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (hash tables)."
+"r": "NSCT area: Data Structures and Algorithms, sub-area: Hashing. Further reading: Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms (hash tables).",
+"x": 1
 },
 {
 "id": "q6-041",
@@ -669,7 +709,8 @@
 ],
 "a": 1,
 "e": "A -> B is a partial dependency on part of the key (A, D), so R is not in 2NF.",
-"r": "NSCT area: Databases, sub-area: Database design and normalization. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (relational database design)."
+"r": "NSCT area: Databases, sub-area: Database design and normalization. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (relational database design).",
+"x": 1
 },
 {
 "id": "q6-042",
@@ -685,7 +726,8 @@
 ],
 "a": 3,
 "e": "A -> B -> C is transitive, and C depends on a non-key attribute.",
-"r": "NSCT area: Databases, sub-area: Database design and normalization. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (relational database design)."
+"r": "NSCT area: Databases, sub-area: Database design and normalization. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (relational database design).",
+"x": 1
 },
 {
 "id": "q6-043",
@@ -701,7 +743,8 @@
 ],
 "a": 1,
 "e": "From A we get B, from B we get C, and from C we get D.",
-"r": "NSCT area: Databases, sub-area: Database design and normalization. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (relational database design)."
+"r": "NSCT area: Databases, sub-area: Database design and normalization. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (relational database design).",
+"x": 1
 },
 {
 "id": "q6-044",
@@ -717,7 +760,8 @@
 ],
 "a": 0,
 "e": "BCNF requires every determinant to be a superkey. 3NF allows it when Y is a prime attribute.",
-"r": "NSCT area: Databases, sub-area: Database design and normalization. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (relational database design)."
+"r": "NSCT area: Databases, sub-area: Database design and normalization. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (relational database design).",
+"x": 1
 },
 {
 "id": "q6-045",
@@ -733,7 +777,8 @@
 ],
 "a": 1,
 "e": "COUNT(*) counts rows. COUNT(column) skips NULLs.",
-"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL)."
+"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL).",
+"x": 1
 },
 {
 "id": "q6-046",
@@ -749,7 +794,8 @@
 ],
 "a": 0,
 "e": "WHERE filters rows before grouping. HAVING filters groups after aggregation.",
-"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL)."
+"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL).",
+"x": 1
 },
 {
 "id": "q6-047",
@@ -765,7 +811,8 @@
 ],
 "a": 2,
 "e": "The 6 matched rows plus 2 unmatched students with NULLs gives 8.",
-"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL)."
+"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL).",
+"x": 1
 },
 {
 "id": "q6-048",
@@ -781,7 +828,8 @@
 ],
 "a": 2,
 "e": "Any comparison with NULL is unknown, not true. Use IS NULL instead.",
-"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL)."
+"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL).",
+"x": 1
 },
 {
 "id": "q6-049",
@@ -797,7 +845,8 @@
 ],
 "a": 3,
 "e": "Take the maximum of salaries below the overall maximum.",
-"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL)."
+"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL).",
+"x": 1
 },
 {
 "id": "q6-050",
@@ -813,7 +862,8 @@
 ],
 "a": 0,
 "e": "A Cartesian product pairs every row of R with every row of S.",
-"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL)."
+"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL).",
+"x": 1
 },
 {
 "id": "q6-051",
@@ -829,7 +879,8 @@
 ],
 "a": 3,
 "e": "The same row read twice in one transaction gives different values.",
-"r": "NSCT area: Databases, sub-area: Transaction management. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (transactions)."
+"r": "NSCT area: Databases, sub-area: Transaction management. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (transactions).",
+"x": 1
 },
 {
 "id": "q6-052",
@@ -845,7 +896,8 @@
 ],
 "a": 1,
 "e": "Read committed reads only committed data but does not hold read locks until the end.",
-"r": "NSCT area: Databases, sub-area: Transaction management. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (transactions)."
+"r": "NSCT area: Databases, sub-area: Transaction management. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (transactions).",
+"x": 1
 },
 {
 "id": "q6-053",
@@ -861,7 +913,8 @@
 ],
 "a": 0,
 "e": "Holding locks until commit prevents cascading rollback. Deadlocks are still possible.",
-"r": "NSCT area: Databases, sub-area: Transaction management. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (transactions)."
+"r": "NSCT area: Databases, sub-area: Transaction management. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (transactions).",
+"x": 1
 },
 {
 "id": "q6-054",
@@ -877,7 +930,8 @@
 ],
 "a": 0,
 "e": "This lets the database undo or redo changes after a crash.",
-"r": "NSCT area: Databases, sub-area: Transaction management. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (transactions)."
+"r": "NSCT area: Databases, sub-area: Transaction management. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (transactions).",
+"x": 1
 },
 {
 "id": "q6-055",
@@ -893,7 +947,8 @@
 ],
 "a": 1,
 "e": "B+ tree leaves are linked in order, so ranges are scanned efficiently.",
-"r": "NSCT area: Databases, sub-area: Indexing and file organization. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (indexing)."
+"r": "NSCT area: Databases, sub-area: Indexing and file organization. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (indexing).",
+"x": 1
 },
 {
 "id": "q6-056",
@@ -909,7 +964,8 @@
 ],
 "a": 0,
 "e": "A composite index is used from its leftmost column. Filtering on age alone cannot use it well.",
-"r": "NSCT area: Databases, sub-area: Indexing and file organization. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (indexing)."
+"r": "NSCT area: Databases, sub-area: Indexing and file organization. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (indexing).",
+"x": 1
 },
 {
 "id": "q6-057",
@@ -925,7 +981,8 @@
 ],
 "a": 2,
 "e": "The junction table, for example Enrollment(student_id, course_id), holds the pairs.",
-"r": "NSCT area: Databases, sub-area: Data models. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (database design using the E-R model)."
+"r": "NSCT area: Databases, sub-area: Data models. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (database design using the E-R model).",
+"x": 1
 },
 {
 "id": "q6-058",
@@ -941,7 +998,8 @@
 ],
 "a": 0,
 "e": "Division finds values related to all tuples in another relation.",
-"r": "NSCT area: Databases, sub-area: Relational algebra and calculus. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (the relational algebra)."
+"r": "NSCT area: Databases, sub-area: Relational algebra and calculus. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (the relational algebra).",
+"x": 1
 },
 {
 "id": "q6-059",
@@ -957,7 +1015,8 @@
 ],
 "a": 1,
 "e": "Partition tolerance is required in practice, so the trade-off is consistency against availability.",
-"r": "NSCT area: Databases, sub-area: NoSQL databases. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (big data and NoSQL storage)."
+"r": "NSCT area: Databases, sub-area: NoSQL databases. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (big data and NoSQL storage).",
+"x": 1
 },
 {
 "id": "q6-060",
@@ -974,7 +1033,8 @@
 "a": 1,
 "e": "NOT EXISTS keeps students for whom the subquery finds no matching row.",
 "code": "SELECT name FROM Student s\nWHERE NOT EXISTS (\n  SELECT 1 FROM Enroll e WHERE e.sid = s.id\n);",
-"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL)."
+"r": "NSCT area: Databases, sub-area: SQL. Further reading: Silberschatz, Korth and Sudarshan, Database System Concepts (introduction to SQL).",
+"x": 1
 },
 {
 "id": "q6-061",
@@ -990,7 +1050,8 @@
 ],
 "a": 2,
 "e": "11 - 9 + 2 = 4, so at least 4 independent paths need tests.",
-"r": "NSCT area: Software Engineering, sub-area: Software metrics. Further reading: Sommerville, Software Engineering (project planning and estimation)."
+"r": "NSCT area: Software Engineering, sub-area: Software metrics. Further reading: Sommerville, Software Engineering (project planning and estimation).",
+"x": 1
 },
 {
 "id": "q6-062",
@@ -1006,7 +1067,8 @@
 ],
 "a": 1,
 "e": "Test just outside and just on each boundary, where defects are most likely.",
-"r": "NSCT area: Software Engineering, sub-area: Software testing. Further reading: Sommerville, Software Engineering (software testing)."
+"r": "NSCT area: Software Engineering, sub-area: Software testing. Further reading: Sommerville, Software Engineering (software testing).",
+"x": 1
 },
 {
 "id": "q6-063",
@@ -1022,7 +1084,8 @@
 ],
 "a": 0,
 "e": "An if with no else can be fully covered without ever testing the false outcome.",
-"r": "NSCT area: Software Engineering, sub-area: Software testing. Further reading: Sommerville, Software Engineering (software testing)."
+"r": "NSCT area: Software Engineering, sub-area: Software testing. Further reading: Sommerville, Software Engineering (software testing).",
+"x": 1
 },
 {
 "id": "q6-064",
@@ -1038,7 +1101,8 @@
 ],
 "a": 3,
 "e": "Regression tests catch changes that break existing behaviour.",
-"r": "NSCT area: Software Engineering, sub-area: Software testing. Further reading: Sommerville, Software Engineering (software testing)."
+"r": "NSCT area: Software Engineering, sub-area: Software testing. Further reading: Sommerville, Software Engineering (software testing).",
+"x": 1
 },
 {
 "id": "q6-065",
@@ -1054,7 +1118,8 @@
 ],
 "a": 3,
 "e": "Stable requirements and regulation favour plan-driven models with test plans tied to each phase.",
-"r": "NSCT area: Software Engineering, sub-area: Software process models. Further reading: Sommerville, Software Engineering (software processes)."
+"r": "NSCT area: Software Engineering, sub-area: Software process models. Further reading: Sommerville, Software Engineering (software processes).",
+"x": 1
 },
 {
 "id": "q6-066",
@@ -1070,7 +1135,8 @@
 ],
 "a": 3,
 "e": "Each spiral loop includes explicit risk analysis.",
-"r": "NSCT area: Software Engineering, sub-area: Software process models. Further reading: Sommerville, Software Engineering (software processes)."
+"r": "NSCT area: Software Engineering, sub-area: Software process models. Further reading: Sommerville, Software Engineering (software processes).",
+"x": 1
 },
 {
 "id": "q6-067",
@@ -1086,7 +1152,8 @@
 ],
 "a": 2,
 "e": "The product owner owns and orders the backlog to maximise value.",
-"r": "NSCT area: Software Engineering, sub-area: Agile software development. Further reading: The Scrum Guide (scrumguides.org) (roles, events and artifacts)."
+"r": "NSCT area: Software Engineering, sub-area: Agile software development. Further reading: The Scrum Guide (scrumguides.org) (roles, events and artifacts).",
+"x": 1
 },
 {
 "id": "q6-068",
@@ -1102,7 +1169,8 @@
 ],
 "a": 2,
 "e": "Average velocity is 22, and 132 / 22 = 6 sprints.",
-"r": "NSCT area: Software Engineering, sub-area: Agile software development. Further reading: The Scrum Guide (scrumguides.org) (roles, events and artifacts)."
+"r": "NSCT area: Software Engineering, sub-area: Agile software development. Further reading: The Scrum Guide (scrumguides.org) (roles, events and artifacts).",
+"x": 1
 },
 {
 "id": "q6-069",
@@ -1118,7 +1186,8 @@
 ],
 "a": 1,
 "e": "An exponent a little above 1 means larger projects cost a bit more per line.",
-"r": "NSCT area: Software Engineering, sub-area: Software metrics. Further reading: Sommerville, Software Engineering (project planning and estimation)."
+"r": "NSCT area: Software Engineering, sub-area: Software metrics. Further reading: Sommerville, Software Engineering (project planning and estimation).",
+"x": 1
 },
 {
 "id": "q6-070",
@@ -1134,7 +1203,8 @@
 ],
 "a": 2,
 "e": "Data coupling is the loosest and most desirable form.",
-"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Sommerville, Software Engineering (design and implementation)."
+"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Sommerville, Software Engineering (design and implementation).",
+"x": 1
 },
 {
 "id": "q6-071",
@@ -1150,7 +1220,8 @@
 ],
 "a": 0,
 "e": "A class should have one reason to change.",
-"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Sommerville, Software Engineering (design and implementation)."
+"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Sommerville, Software Engineering (design and implementation).",
+"x": 1
 },
 {
 "id": "q6-072",
@@ -1166,7 +1237,8 @@
 ],
 "a": 1,
 "e": "Singleton ensures a single instance with global access, though it should be used sparingly.",
-"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Gamma, Helm, Johnson and Vlissides, Design Patterns (the pattern catalogue)."
+"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Gamma, Helm, Johnson and Vlissides, Design Patterns (the pattern catalogue).",
+"x": 1
 },
 {
 "id": "q6-073",
@@ -1182,7 +1254,8 @@
 ],
 "a": 1,
 "e": "An adapter wraps the new class and translates calls to the expected interface.",
-"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Gamma, Helm, Johnson and Vlissides, Design Patterns (the pattern catalogue)."
+"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Gamma, Helm, Johnson and Vlissides, Design Patterns (the pattern catalogue).",
+"x": 1
 },
 {
 "id": "q6-074",
@@ -1198,7 +1271,8 @@
 ],
 "a": 3,
 "e": "Subscribers are notified when the subject's state changes.",
-"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Gamma, Helm, Johnson and Vlissides, Design Patterns (the pattern catalogue)."
+"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Gamma, Helm, Johnson and Vlissides, Design Patterns (the pattern catalogue).",
+"x": 1
 },
 {
 "id": "q6-075",
@@ -1214,7 +1288,8 @@
 ],
 "a": 1,
 "e": "It states how well the system works, not what it does.",
-"r": "NSCT area: Software Engineering, sub-area: Requirements engineering. Further reading: Sommerville, Software Engineering (requirements engineering)."
+"r": "NSCT area: Software Engineering, sub-area: Requirements engineering. Further reading: Sommerville, Software Engineering (requirements engineering).",
+"x": 1
 },
 {
 "id": "q6-076",
@@ -1230,7 +1305,8 @@
 ],
 "a": 3,
 "e": "Composition means the part's lifetime is owned by the whole.",
-"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Fowler, UML Distilled (class, sequence and state diagrams)."
+"r": "NSCT area: Software Engineering, sub-area: Software design. Further reading: Fowler, UML Distilled (class, sequence and state diagrams).",
+"x": 1
 },
 {
 "id": "q6-077",
@@ -1246,7 +1322,8 @@
 ],
 "a": 3,
 "e": "Git marks the conflicting hunks for a person to resolve.",
-"r": "NSCT area: Software Engineering, sub-area: Software configuration management. Further reading: Chacon and Straub, Pro Git (git-scm.com/book) (Git basics and branching)."
+"r": "NSCT area: Software Engineering, sub-area: Software configuration management. Further reading: Chacon and Straub, Pro Git (git-scm.com/book) (Git basics and branching).",
+"x": 1
 },
 {
 "id": "q6-078",
@@ -1262,7 +1339,8 @@
 ],
 "a": 1,
 "e": "Each push triggers an automatic build and tests.",
-"r": "NSCT area: Software Engineering, sub-area: Software configuration management. Further reading: Sommerville, Software Engineering (DevOps and code management)."
+"r": "NSCT area: Software Engineering, sub-area: Software configuration management. Further reading: Sommerville, Software Engineering (DevOps and code management).",
+"x": 1
 },
 {
 "id": "q6-079",
@@ -1278,7 +1356,8 @@
 ],
 "a": 3,
 "e": "Adaptive maintenance responds to changes in the environment.",
-"r": "NSCT area: Software Engineering, sub-area: Software maintenance and evolution. Further reading: Sommerville, Software Engineering (software evolution)."
+"r": "NSCT area: Software Engineering, sub-area: Software maintenance and evolution. Further reading: Sommerville, Software Engineering (software evolution).",
+"x": 1
 },
 {
 "id": "q6-080",
@@ -1294,7 +1373,8 @@
 ],
 "a": 3,
 "e": "Cost of fixing grows sharply in later phases.",
-"r": "NSCT area: Software Engineering, sub-area: Software quality assurance. Further reading: Sommerville, Software Engineering (quality management)."
+"r": "NSCT area: Software Engineering, sub-area: Software quality assurance. Further reading: Sommerville, Software Engineering (quality management).",
+"x": 1
 },
 {
 "id": "q6-081",
@@ -1311,7 +1391,8 @@
 "a": 3,
 "e": "var is function-scoped, so all callbacks see the same i, which is 3 when they run.",
 "code": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
-"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide)."
+"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide).",
+"x": 1
 },
 {
 "id": "q6-082",
@@ -1328,7 +1409,8 @@
 "a": 3,
 "e": "Synchronous code runs first (A, D). Promise callbacks are microtasks and run before timer callbacks.",
 "code": "console.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');",
-"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide)."
+"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide).",
+"x": 1
 },
 {
 "id": "q6-083",
@@ -1344,7 +1426,8 @@
 ],
 "a": 0,
 "e": "[] becomes '' and {} becomes '[object Object]'. Floating point makes 0.1 + 0.2 slightly more than 0.3.",
-"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide)."
+"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide).",
+"x": 1
 },
 {
 "id": "q6-084",
@@ -1361,7 +1444,8 @@
 "a": 3,
 "e": "const stops reassigning the variable, but the array itself can still change.",
 "code": "const a = [1, 2, 3];\na.push(4);\nconsole.log(a);",
-"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide)."
+"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide).",
+"x": 1
 },
 {
 "id": "q6-085",
@@ -1378,7 +1462,8 @@
 "a": 1,
 "e": "map doubles the values to [2, 4, 6] and reduce adds them to 12.",
 "code": "const r = [1, 2, 3].map(x => x * 2).reduce((s, x) => s + x, 0);\nconsole.log(r);",
-"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide)."
+"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide).",
+"x": 1
 },
 {
 "id": "q6-086",
@@ -1394,7 +1479,8 @@
 ],
 "a": 3,
 "e": "An ID selector outweighs any number of classes and elements.",
-"r": "NSCT area: Web Development, sub-area: CSS. Further reading: MDN Web Docs (developer.mozilla.org) (CSS)."
+"r": "NSCT area: Web Development, sub-area: CSS. Further reading: MDN Web Docs (developer.mozilla.org) (CSS).",
+"x": 1
 },
 {
 "id": "q6-087",
@@ -1410,7 +1496,8 @@
 ],
 "a": 0,
 "e": "Content 200 + padding 20 + border 10 = 230px. With border-box it would be 200px.",
-"r": "NSCT area: Web Development, sub-area: CSS. Further reading: MDN Web Docs (developer.mozilla.org) (CSS)."
+"r": "NSCT area: Web Development, sub-area: CSS. Further reading: MDN Web Docs (developer.mozilla.org) (CSS).",
+"x": 1
 },
 {
 "id": "q6-088",
@@ -1426,7 +1513,8 @@
 ],
 "a": 1,
 "e": "If no ancestor is positioned, it falls back to the initial containing block.",
-"r": "NSCT area: Web Development, sub-area: CSS. Further reading: MDN Web Docs (developer.mozilla.org) (CSS)."
+"r": "NSCT area: Web Development, sub-area: CSS. Further reading: MDN Web Docs (developer.mozilla.org) (CSS).",
+"x": 1
 },
 {
 "id": "q6-089",
@@ -1442,7 +1530,8 @@
 ],
 "a": 2,
 "e": "PUT and DELETE are idempotent. POST usually is not.",
-"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (HTTP)."
+"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (HTTP).",
+"x": 1
 },
 {
 "id": "q6-090",
@@ -1458,7 +1547,8 @@
 ],
 "a": 0,
 "e": "401 means not authenticated. 403 means authenticated but not permitted.",
-"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (HTTP)."
+"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (HTTP).",
+"x": 1
 },
 {
 "id": "q6-091",
@@ -1474,7 +1564,8 @@
 ],
 "a": 3,
 "e": "CORS headers tell the browser which origins may read the response.",
-"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (HTTP)."
+"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (HTTP).",
+"x": 1
 },
 {
 "id": "q6-092",
@@ -1490,7 +1581,8 @@
 ],
 "a": 3,
 "e": "Escaping output and a Content Security Policy prevent XSS.",
-"r": "NSCT area: Web Development, sub-area: Web security. Further reading: OWASP Top 10 (owasp.org) (web application risks)."
+"r": "NSCT area: Web Development, sub-area: Web security. Further reading: OWASP Top 10 (owasp.org) (web application risks).",
+"x": 1
 },
 {
 "id": "q6-093",
@@ -1506,7 +1598,8 @@
 ],
 "a": 3,
 "e": "HttpOnly blocks JavaScript access, Secure needs HTTPS and SameSite reduces CSRF.",
-"r": "NSCT area: Web Development, sub-area: Web security. Further reading: OWASP Top 10 (owasp.org) (web application risks)."
+"r": "NSCT area: Web Development, sub-area: Web security. Further reading: OWASP Top 10 (owasp.org) (web application risks).",
+"x": 1
 },
 {
 "id": "q6-094",
@@ -1522,7 +1615,8 @@
 ],
 "a": 3,
 "e": "Anti-CSRF tokens and SameSite cookies stop it.",
-"r": "NSCT area: Web Development, sub-area: Web security. Further reading: OWASP Top 10 (owasp.org) (web application risks)."
+"r": "NSCT area: Web Development, sub-area: Web security. Further reading: OWASP Top 10 (owasp.org) (web application risks).",
+"x": 1
 },
 {
 "id": "q6-095",
@@ -1538,7 +1632,8 @@
 ],
 "a": 2,
 "e": "The server sends ready HTML instead of an empty page that waits for JavaScript.",
-"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (how the web works)."
+"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (how the web works).",
+"x": 1
 },
 {
 "id": "q6-096",
@@ -1554,7 +1649,8 @@
 ],
 "a": 1,
 "e": "Pagination returns small pages that load quickly.",
-"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (how the web works)."
+"r": "NSCT area: Web Development, sub-area: Web architecture and protocols. Further reading: MDN Web Docs (developer.mozilla.org) (how the web works).",
+"x": 1
 },
 {
 "id": "q6-097",
@@ -1571,7 +1667,8 @@
 "a": 2,
 "e": "typeof null is 'object', a long-standing JavaScript quirk.",
 "code": "console.log(typeof null);",
-"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide)."
+"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide).",
+"x": 1
 },
 {
 "id": "q6-098",
@@ -1588,7 +1685,8 @@
 "a": 1,
 "e": "Strict equality checks type too. The number 5 and the string '5' differ.",
 "code": "console.log(5 === '5');",
-"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide)."
+"r": "NSCT area: Web Development, sub-area: JavaScript. Further reading: MDN Web Docs (developer.mozilla.org) (JavaScript guide).",
+"x": 1
 },
 {
 "id": "q6-099",
@@ -1604,7 +1702,8 @@
 ],
 "a": 3,
 "e": "Calling setCount schedules a re-render with the new value.",
-"r": "NSCT area: Web Development, sub-area: Frontend frameworks. Further reading: MDN Web Docs (developer.mozilla.org) (client-side frameworks)."
+"r": "NSCT area: Web Development, sub-area: Frontend frameworks. Further reading: MDN Web Docs (developer.mozilla.org) (client-side frameworks).",
+"x": 1
 },
 {
 "id": "q6-100",
@@ -1620,7 +1719,8 @@
 ],
 "a": 1,
 "e": "Users download only the code needed for the current page.",
-"r": "NSCT area: Web Development, sub-area: Performance optimization. Further reading: MDN Web Docs (developer.mozilla.org) (web performance)."
+"r": "NSCT area: Web Development, sub-area: Performance optimization. Further reading: MDN Web Docs (developer.mozilla.org) (web performance).",
+"x": 1
 },
 {
 "id": "q6-101",
@@ -1636,7 +1736,8 @@
 ],
 "a": 1,
 "e": "Precision = TP / (TP + FP) = 90 / 120 = 75%.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Mitchell, Machine Learning (evaluating hypotheses)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Mitchell, Machine Learning (evaluating hypotheses).",
+"x": 1
 },
 {
 "id": "q6-102",
@@ -1652,7 +1753,8 @@
 ],
 "a": 2,
 "e": "Recall = TP / (TP + FN) = 90 / 100 = 90%.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Mitchell, Machine Learning (evaluating hypotheses)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Mitchell, Machine Learning (evaluating hypotheses).",
+"x": 1
 },
 {
 "id": "q6-103",
@@ -1668,7 +1770,8 @@
 ],
 "a": 1,
 "e": "With imbalanced classes, use precision, recall, F1 or AUC.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Mitchell, Machine Learning (evaluating hypotheses)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Mitchell, Machine Learning (evaluating hypotheses).",
+"x": 1
 },
 {
 "id": "q6-104",
@@ -1684,7 +1787,8 @@
 ],
 "a": 2,
 "e": "F1 = 2PR / (P + R) = 2 x 0.54 / 1.5 = 0.72.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Mitchell, Machine Learning (evaluating hypotheses)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Mitchell, Machine Learning (evaluating hypotheses).",
+"x": 1
 },
 {
 "id": "q6-105",
@@ -1700,7 +1804,8 @@
 ],
 "a": 0,
 "e": "A large gap between training and validation means the model memorised the training data.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Goodfellow, Bengio and Courville, Deep Learning (machine learning basics: capacity, overfitting and underfitting)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Goodfellow, Bengio and Courville, Deep Learning (machine learning basics: capacity, overfitting and underfitting).",
+"x": 1
 },
 {
 "id": "q6-106",
@@ -1716,7 +1821,8 @@
 ],
 "a": 2,
 "e": "A more complex model or better features usually helps.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Goodfellow, Bengio and Courville, Deep Learning (machine learning basics: capacity, overfitting and underfitting)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Goodfellow, Bengio and Courville, Deep Learning (machine learning basics: capacity, overfitting and underfitting).",
+"x": 1
 },
 {
 "id": "q6-107",
@@ -1732,7 +1838,8 @@
 ],
 "a": 1,
 "e": "Fit the scaler on training data only, then apply it to the test data.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Goodfellow, Bengio and Courville, Deep Learning (machine learning basics: capacity, overfitting and underfitting)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Model evaluation. Further reading: Goodfellow, Bengio and Courville, Deep Learning (machine learning basics: capacity, overfitting and underfitting).",
+"x": 1
 },
 {
 "id": "q6-108",
@@ -1748,7 +1855,8 @@
 ],
 "a": 1,
 "e": "A single neighbour follows every noisy point. Larger k smooths the boundary.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Supervised learning. Further reading: Mitchell, Machine Learning (decision trees, Bayesian learning and instance-based learning)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Supervised learning. Further reading: Mitchell, Machine Learning (decision trees, Bayesian learning and instance-based learning).",
+"x": 1
 },
 {
 "id": "q6-109",
@@ -1764,7 +1872,8 @@
 ],
 "a": 1,
 "e": "It is unsupervised and can get stuck in local minima, so it is run from several starts.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Supervised learning. Further reading: Mitchell, Machine Learning (decision trees, Bayesian learning and instance-based learning)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Supervised learning. Further reading: Mitchell, Machine Learning (decision trees, Bayesian learning and instance-based learning).",
+"x": 1
 },
 {
 "id": "q6-110",
@@ -1780,7 +1889,8 @@
 ],
 "a": 0,
 "e": "An even 50/50 split gives the maximum entropy of 1 bit.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Supervised learning. Further reading: Mitchell, Machine Learning (decision trees, Bayesian learning and instance-based learning)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Supervised learning. Further reading: Mitchell, Machine Learning (decision trees, Bayesian learning and instance-based learning).",
+"x": 1
 },
 {
 "id": "q6-111",
@@ -1796,7 +1906,8 @@
 ],
 "a": 1,
 "e": "Sigmoid saturates and its gradients shrink in deep networks.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Deep learning. Further reading: Goodfellow, Bengio and Courville, Deep Learning (deep feedforward networks)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Deep learning. Further reading: Goodfellow, Bengio and Courville, Deep Learning (deep feedforward networks).",
+"x": 1
 },
 {
 "id": "q6-112",
@@ -1812,7 +1923,8 @@
 ],
 "a": 3,
 "e": "A learning rate that is too high makes gradient descent overshoot.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Deep learning. Further reading: Goodfellow, Bengio and Courville, Deep Learning (deep feedforward networks)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Deep learning. Further reading: Goodfellow, Bengio and Courville, Deep Learning (deep feedforward networks).",
+"x": 1
 },
 {
 "id": "q6-113",
@@ -1828,7 +1940,8 @@
 ],
 "a": 1,
 "e": "An admissible heuristic never overestimates, which keeps A* optimal. A heuristic that overestimates can make A* miss the shortest path.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Introduction to AI. Further reading: Russell and Norvig, Artificial Intelligence: A Modern Approach (solving problems by searching)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Introduction to AI. Further reading: Russell and Norvig, Artificial Intelligence: A Modern Approach (solving problems by searching).",
+"x": 1
 },
 {
 "id": "q6-114",
@@ -1844,7 +1957,8 @@
 ],
 "a": 1,
 "e": "BFS explores level by level, so the first time it reaches the goal it uses the fewest edges.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Introduction to AI. Further reading: Russell and Norvig, Artificial Intelligence: A Modern Approach (solving problems by searching)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Introduction to AI. Further reading: Russell and Norvig, Artificial Intelligence: A Modern Approach (solving problems by searching).",
+"x": 1
 },
 {
 "id": "q6-115",
@@ -1860,7 +1974,8 @@
 ],
 "a": 0,
 "e": "Bayes' rule: about 1 true positive against about 10 false positives per 1,000 people, so about 1 in 11.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Mathematical foundations. Further reading: Russell and Norvig, Artificial Intelligence: A Modern Approach (quantifying uncertainty)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Mathematical foundations. Further reading: Russell and Norvig, Artificial Intelligence: A Modern Approach (quantifying uncertainty).",
+"x": 1
 },
 {
 "id": "q6-116",
@@ -1876,7 +1991,8 @@
 ],
 "a": 2,
 "e": "Self-attention relates all positions in one step.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Natural language processing. Further reading: Russell and Norvig, Artificial Intelligence: A Modern Approach (natural language processing)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Natural language processing. Further reading: Russell and Norvig, Artificial Intelligence: A Modern Approach (natural language processing).",
+"x": 1
 },
 {
 "id": "q6-117",
@@ -1892,7 +2008,8 @@
 ],
 "a": 1,
 "e": "Grounding answers in retrieved sources (RAG) reduces it.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Deep learning. Further reading: Goodfellow, Bengio and Courville, Deep Learning (sequence modelling)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Deep learning. Further reading: Goodfellow, Bengio and Courville, Deep Learning (sequence modelling).",
+"x": 1
 },
 {
 "id": "q6-118",
@@ -1908,7 +2025,8 @@
 ],
 "a": 3,
 "e": "PCA projects data onto the directions of greatest variance.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Data collection and pre-processing. Further reading: Mitchell, Machine Learning (concept learning and data)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: Data collection and pre-processing. Further reading: Mitchell, Machine Learning (concept learning and data).",
+"x": 1
 },
 {
 "id": "q6-119",
@@ -1924,7 +2042,8 @@
 ],
 "a": 3,
 "e": "Models learn historical bias. Audit data and outcomes for fairness.",
-"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: AI ethics, security and privacy. Further reading: Russell and Norvig, Artificial Intelligence: A Modern Approach (philosophy, ethics and safety of AI)."
+"r": "NSCT area: AI / Machine Learning and Data Analytics, sub-area: AI ethics, security and privacy. Further reading: Russell and Norvig, Artificial Intelligence: A Modern Approach (philosophy, ethics and safety of AI).",
+"x": 1
 },
 {
 "id": "q6-120",
@@ -1940,7 +2059,8 @@
 ],
 "a": 3,
 "e": "2^5 = 32 addresses, minus the network and broadcast addresses, gives 30.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (IPv4 addressing)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (IPv4 addressing).",
+"x": 1
 },
 {
 "id": "q6-121",
@@ -1956,7 +2076,8 @@
 ],
 "a": 1,
 "e": "/26 blocks are 64 wide. 70 falls in 64 to 127, so the broadcast is .127.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (IPv4 addressing)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (IPv4 addressing).",
+"x": 1
 },
 {
 "id": "q6-122",
@@ -1972,7 +2093,8 @@
 ],
 "a": 3,
 "e": "22 ones means 8 + 8 + 6, and the third octet is 11111100 = 252.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (IPv4 addressing)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (IPv4 addressing).",
+"x": 1
 },
 {
 "id": "q6-123",
@@ -1988,7 +2110,8 @@
 ],
 "a": 3,
 "e": "3 extra bits give 8 subnets, the smallest number at least 6. Each /27 has 30 usable hosts.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (IPv4 addressing)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (IPv4 addressing).",
+"x": 1
 },
 {
 "id": "q6-124",
@@ -2004,7 +2127,8 @@
 ],
 "a": 0,
 "e": "A /25 splits the last octet at 128.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (IPv4 addressing)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (IPv4 addressing).",
+"x": 1
 },
 {
 "id": "q6-125",
@@ -2020,7 +2144,8 @@
 ],
 "a": 0,
 "e": "The three-way handshake synchronises sequence numbers on both sides.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Transport layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (transport layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Transport layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (transport layer).",
+"x": 1
 },
 {
 "id": "q6-126",
@@ -2036,7 +2161,8 @@
 ],
 "a": 0,
 "e": "Throughput is at most window / RTT = 64 KB / 0.1 s = 640 KB/s.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Transport layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (transport layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Transport layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (transport layer).",
+"x": 1
 },
 {
 "id": "q6-127",
@@ -2052,7 +2178,8 @@
 ],
 "a": 0,
 "e": "Duplicate ACKs suggest one lost segment, not heavy congestion.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Transport layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (transport layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Transport layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (transport layer).",
+"x": 1
 },
 {
 "id": "q6-128",
@@ -2068,7 +2195,8 @@
 ],
 "a": 1,
 "e": "Real-time media tolerates small loss better than delay.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Transport layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (transport layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Transport layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (transport layer).",
+"x": 1
 },
 {
 "id": "q6-129",
@@ -2084,7 +2212,8 @@
 ],
 "a": 0,
 "e": "RIP is distance-vector using hop counts. BGP routes between autonomous systems.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer: control plane)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer: control plane).",
+"x": 1
 },
 {
 "id": "q6-130",
@@ -2100,7 +2229,8 @@
 ],
 "a": 2,
 "e": "Routers use the longest prefix match.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer: control plane)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer: control plane).",
+"x": 1
 },
 {
 "id": "q6-131",
@@ -2133,7 +2263,8 @@
 ],
 "a": 0,
 "e": "8,000 bits / 1,000,000 bits per second = 8 ms.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Data communication. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (delay, loss and throughput)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Data communication. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (delay, loss and throughput).",
+"x": 1
 },
 {
 "id": "q6-133",
@@ -2149,7 +2280,8 @@
 ],
 "a": 1,
 "e": "The browser needs the IP address before it can connect.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Application layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (application layer)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Application layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (application layer).",
+"x": 1
 },
 {
 "id": "q6-134",
@@ -2165,7 +2297,8 @@
 ],
 "a": 2,
 "e": "IaaS still requires managing virtual machines.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Cloud computing. Further reading: NIST SP 800-145, The NIST Definition of Cloud Computing (service and deployment models)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Cloud computing. Further reading: NIST SP 800-145, The NIST Definition of Cloud Computing (service and deployment models).",
+"x": 1
 },
 {
 "id": "q6-135",
@@ -2181,7 +2314,8 @@
 ],
 "a": 3,
 "e": "Vertical scaling would add more CPU or RAM to one server.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Cloud computing. Further reading: NIST SP 800-145, The NIST Definition of Cloud Computing (service and deployment models)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Cloud computing. Further reading: NIST SP 800-145, The NIST Definition of Cloud Computing (service and deployment models).",
+"x": 1
 },
 {
 "id": "q6-136",
@@ -2197,7 +2331,8 @@
 ],
 "a": 2,
 "e": "Switches forward by MAC address and routers by IP address.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Computer networks. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (protocol layers and service models)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Computer networks. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (protocol layers and service models).",
+"x": 1
 },
 {
 "id": "q6-137",
@@ -2213,7 +2348,8 @@
 ],
 "a": 2,
 "e": "Two flips keep the parity unchanged. CRC detects far more errors.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Data link layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (error detection and correction)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Data link layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (error detection and correction).",
+"x": 1
 },
 {
 "id": "q6-138",
@@ -2229,7 +2365,8 @@
 ],
 "a": 2,
 "e": "IPv4 is 32 bits and MAC addresses are 48 bits.",
-"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer: data plane)."
+"r": "NSCT area: Computer Networks and Cloud Computing, sub-area: Network layer. Further reading: Kurose and Ross, Computer Networking: A Top-Down Approach (the network layer: data plane).",
+"x": 1
 },
 {
 "id": "q6-139",
@@ -2245,7 +2382,8 @@
 ],
 "a": 3,
 "e": "Waits are 0, 24 and 27, so the average is 51 / 3 = 17 ms.",
-"r": "NSCT area: Operating Systems, sub-area: CPU scheduling. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (CPU scheduling)."
+"r": "NSCT area: Operating Systems, sub-area: CPU scheduling. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (CPU scheduling).",
+"x": 1
 },
 {
 "id": "q6-140",
@@ -2261,7 +2399,8 @@
 ],
 "a": 3,
 "e": "Order P2, P3, P1 gives waits 0, 3 and 6, so the average is 3 ms.",
-"r": "NSCT area: Operating Systems, sub-area: CPU scheduling. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (CPU scheduling)."
+"r": "NSCT area: Operating Systems, sub-area: CPU scheduling. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (CPU scheduling).",
+"x": 1
 },
 {
 "id": "q6-141",
@@ -2277,7 +2416,8 @@
 ],
 "a": 0,
 "e": "Every process finishes before its quantum ends.",
-"r": "NSCT area: Operating Systems, sub-area: CPU scheduling. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (CPU scheduling)."
+"r": "NSCT area: Operating Systems, sub-area: CPU scheduling. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (CPU scheduling).",
+"x": 1
 },
 {
 "id": "q6-142",
@@ -2293,7 +2433,8 @@
 ],
 "a": 3,
 "e": "This problem is called starvation.",
-"r": "NSCT area: Operating Systems, sub-area: CPU scheduling. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (CPU scheduling)."
+"r": "NSCT area: Operating Systems, sub-area: CPU scheduling. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (CPU scheduling).",
+"x": 1
 },
 {
 "id": "q6-143",
@@ -2309,7 +2450,8 @@
 ],
 "a": 1,
 "e": "It grants a request only if the system stays in a safe state.",
-"r": "NSCT area: Operating Systems, sub-area: Deadlocks. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (deadlocks)."
+"r": "NSCT area: Operating Systems, sub-area: Deadlocks. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (deadlocks).",
+"x": 1
 },
 {
 "id": "q6-144",
@@ -2325,7 +2467,8 @@
 ],
 "a": 2,
 "e": "4 KB = 2^12 bytes, so 12 bits address a byte inside a page.",
-"r": "NSCT area: Operating Systems, sub-area: Memory management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (main memory and virtual memory)."
+"r": "NSCT area: Operating Systems, sub-area: Memory management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (main memory and virtual memory).",
+"x": 1
 },
 {
 "id": "q6-145",
@@ -2341,7 +2484,8 @@
 ],
 "a": 3,
 "e": "FIFO gives 9 faults. With 4 frames it gives 10, which is Belady's anomaly.",
-"r": "NSCT area: Operating Systems, sub-area: Memory management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (main memory and virtual memory)."
+"r": "NSCT area: Operating Systems, sub-area: Memory management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (main memory and virtual memory).",
+"x": 1
 },
 {
 "id": "q6-146",
@@ -2357,7 +2501,8 @@
 ],
 "a": 1,
 "e": "Faults at 7, 0, 1, 2, 3 and 4. The repeated 0s are hits, so 6 faults.",
-"r": "NSCT area: Operating Systems, sub-area: Memory management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (main memory and virtual memory)."
+"r": "NSCT area: Operating Systems, sub-area: Memory management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (main memory and virtual memory).",
+"x": 1
 },
 {
 "id": "q6-147",
@@ -2373,7 +2518,8 @@
 ],
 "a": 0,
 "e": "Hit: 20 + 100 = 120. Miss: 20 + 100 + 100 = 220. 0.8 x 120 + 0.2 x 220 = 140 ns.",
-"r": "NSCT area: Operating Systems, sub-area: Memory management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (main memory and virtual memory)."
+"r": "NSCT area: Operating Systems, sub-area: Memory management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (main memory and virtual memory).",
+"x": 1
 },
 {
 "id": "q6-148",
@@ -2389,7 +2535,8 @@
 ],
 "a": 1,
 "e": "Too many processes compete for too little memory.",
-"r": "NSCT area: Operating Systems, sub-area: Memory management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (main memory and virtual memory)."
+"r": "NSCT area: Operating Systems, sub-area: Memory management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (main memory and virtual memory).",
+"x": 1
 },
 {
 "id": "q6-149",
@@ -2405,7 +2552,8 @@
 ],
 "a": 3,
 "e": "The first three pass and the value reaches 0. The next two block.",
-"r": "NSCT area: Operating Systems, sub-area: Concurrency and synchronization. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (synchronization tools)."
+"r": "NSCT area: Operating Systems, sub-area: Concurrency and synchronization. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (synchronization tools).",
+"x": 1
 },
 {
 "id": "q6-150",
@@ -2421,7 +2569,8 @@
 ],
 "a": 2,
 "e": "empty counts free slots, full counts filled slots and mutex protects the buffer.",
-"r": "NSCT area: Operating Systems, sub-area: Concurrency and synchronization. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (synchronization tools)."
+"r": "NSCT area: Operating Systems, sub-area: Concurrency and synchronization. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (synchronization tools).",
+"x": 1
 },
 {
 "id": "q6-151",
@@ -2438,7 +2587,8 @@
 "a": 3,
 "e": "Each fork doubles the number of processes. Three forks make 8 processes, each printing once.",
 "code": "fork();\nfork();\nfork();\nprintf(\"hi\\n\");",
-"r": "NSCT area: Operating Systems, sub-area: Process management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (processes)."
+"r": "NSCT area: Operating Systems, sub-area: Process management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (processes).",
+"x": 1
 },
 {
 "id": "q6-152",
@@ -2454,7 +2604,8 @@
 ],
 "a": 1,
 "e": "Its entry stays in the process table until the parent collects its exit status.",
-"r": "NSCT area: Operating Systems, sub-area: Process management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (processes)."
+"r": "NSCT area: Operating Systems, sub-area: Process management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (processes).",
+"x": 1
 },
 {
 "id": "q6-153",
@@ -2470,7 +2621,8 @@
 ],
 "a": 0,
 "e": "43 is 7 cylinders away, closer than 82 at 32 away.",
-"r": "NSCT area: Operating Systems, sub-area: Secondary storage management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (mass-storage structure)."
+"r": "NSCT area: Operating Systems, sub-area: Secondary storage management. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (mass-storage structure).",
+"x": 1
 },
 {
 "id": "q6-154",
@@ -2486,7 +2638,8 @@
 ],
 "a": 3,
 "e": "The kernel runs the privileged operation, then returns to user mode.",
-"r": "NSCT area: Operating Systems, sub-area: Operating system structures. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (operating-system structures)."
+"r": "NSCT area: Operating Systems, sub-area: Operating system structures. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (operating-system structures).",
+"x": 1
 },
 {
 "id": "q6-155",
@@ -2502,7 +2655,8 @@
 ],
 "a": 2,
 "e": "Each block points to the next, so reaching block n means following n links.",
-"r": "NSCT area: Operating Systems, sub-area: File systems. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (file-system interface and implementation)."
+"r": "NSCT area: Operating Systems, sub-area: File systems. Further reading: Silberschatz, Galvin and Gagne, Operating System Concepts (file-system interface and implementation).",
+"x": 1
 },
 {
 "id": "q6-156",
@@ -2518,7 +2672,8 @@
 ],
 "a": 1,
 "e": "Anyone can verify it with Alice's public key. To keep it secret she would encrypt with Bob's public key.",
-"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions)."
+"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions).",
+"x": 1
 },
 {
 "id": "q6-157",
@@ -2534,7 +2689,8 @@
 ],
 "a": 1,
 "e": "Fast hashes let attackers try billions of guesses per second.",
-"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions)."
+"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions).",
+"x": 1
 },
 {
 "id": "q6-158",
@@ -2550,7 +2706,8 @@
 ],
 "a": 2,
 "e": "n = 5 x 11 = 55 and phi(n) = 4 x 10 = 40.",
-"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions)."
+"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions).",
+"x": 1
 },
 {
 "id": "q6-159",
@@ -2566,7 +2723,8 @@
 ],
 "a": 2,
 "e": "On its own it does not authenticate, so it is combined with certificates to stop man-in-the-middle attacks.",
-"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions)."
+"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions).",
+"x": 1
 },
 {
 "id": "q6-160",
@@ -2582,7 +2740,8 @@
 ],
 "a": 0,
 "e": "Modes such as GCM or CBC with random IVs hide patterns.",
-"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions)."
+"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions).",
+"x": 1
 },
 {
 "id": "q6-161",
@@ -2598,7 +2757,8 @@
 ],
 "a": 0,
 "e": "Parameters are sent separately from the SQL text, so input cannot change the query.",
-"r": "NSCT area: Cyber Security, sub-area: Web application security. Further reading: OWASP Top 10 (owasp.org) (web application risks)."
+"r": "NSCT area: Cyber Security, sub-area: Web application security. Further reading: OWASP Top 10 (owasp.org) (web application risks).",
+"x": 1
 },
 {
 "id": "q6-162",
@@ -2614,7 +2774,8 @@
 ],
 "a": 3,
 "e": "The server must check that the logged-in user owns the record.",
-"r": "NSCT area: Cyber Security, sub-area: Web application security. Further reading: OWASP Top 10 (owasp.org) (web application risks)."
+"r": "NSCT area: Cyber Security, sub-area: Web application security. Further reading: OWASP Top 10 (owasp.org) (web application risks).",
+"x": 1
 },
 {
 "id": "q6-163",
@@ -2630,7 +2791,8 @@
 ],
 "a": 2,
 "e": "The factors must be of different types: something you know and something you have. A password with a PIN, or two biometrics, is still one type.",
-"r": "NSCT area: Cyber Security, sub-area: Authentication and access control. Further reading: Stallings and Brown, Computer Security: Principles and Practice (user authentication)."
+"r": "NSCT area: Cyber Security, sub-area: Authentication and access control. Further reading: Stallings and Brown, Computer Security: Principles and Practice (user authentication).",
+"x": 1
 },
 {
 "id": "q6-164",
@@ -2646,7 +2808,8 @@
 ],
 "a": 2,
 "e": "Port 443 is HTTPS. SSH uses 22, Telnet 23 and RDP 3389.",
-"r": "NSCT area: Cyber Security, sub-area: Network security. Further reading: Stallings, Cryptography and Network Security (network and Internet security)."
+"r": "NSCT area: Cyber Security, sub-area: Network security. Further reading: Stallings, Cryptography and Network Security (network and Internet security).",
+"x": 1
 },
 {
 "id": "q6-165",
@@ -2662,7 +2825,8 @@
 ],
 "a": 2,
 "e": "HTTPS with valid certificates prevents reading or changing the traffic.",
-"r": "NSCT area: Cyber Security, sub-area: Network security. Further reading: Stallings, Cryptography and Network Security (network and Internet security)."
+"r": "NSCT area: Cyber Security, sub-area: Network security. Further reading: Stallings, Cryptography and Network Security (network and Internet security).",
+"x": 1
 },
 {
 "id": "q6-166",
@@ -2678,7 +2842,8 @@
 ],
 "a": 3,
 "e": "Rate limiting and CDN protection help.",
-"r": "NSCT area: Cyber Security, sub-area: Malware and attack techniques. Further reading: Stallings and Brown, Computer Security: Principles and Practice (denial-of-service attacks and intrusion detection)."
+"r": "NSCT area: Cyber Security, sub-area: Malware and attack techniques. Further reading: Stallings and Brown, Computer Security: Principles and Practice (denial-of-service attacks and intrusion detection).",
+"x": 1
 },
 {
 "id": "q6-167",
@@ -2694,7 +2859,8 @@
 ],
 "a": 1,
 "e": "It limits damage if an account is compromised.",
-"r": "NSCT area: Cyber Security, sub-area: Security principles. Further reading: Stallings and Brown, Computer Security: Principles and Practice (overview)."
+"r": "NSCT area: Cyber Security, sub-area: Security principles. Further reading: Stallings and Brown, Computer Security: Principles and Practice (overview).",
+"x": 1
 },
 {
 "id": "q6-168",
@@ -2710,7 +2876,8 @@
 ],
 "a": 0,
 "e": "Bulk data is then encrypted with fast symmetric ciphers such as AES.",
-"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions)."
+"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions).",
+"x": 1
 },
 {
 "id": "q6-169",
@@ -2726,7 +2893,8 @@
 ],
 "a": 1,
 "e": "Check the sender and the link domain, and never enter passwords from email links.",
-"r": "NSCT area: Cyber Security, sub-area: Malware and attack techniques. Further reading: Stallings and Brown, Computer Security: Principles and Practice (denial-of-service attacks and intrusion detection)."
+"r": "NSCT area: Cyber Security, sub-area: Malware and attack techniques. Further reading: Stallings and Brown, Computer Security: Principles and Practice (denial-of-service attacks and intrusion detection).",
+"x": 1
 },
 {
 "id": "q6-170",
@@ -2742,7 +2910,8 @@
 ],
 "a": 2,
 "e": "Bounds checking and safer functions prevent it.",
-"r": "NSCT area: Cyber Security, sub-area: Web application security. Further reading: OWASP Top 10 (owasp.org) (web application risks)."
+"r": "NSCT area: Cyber Security, sub-area: Web application security. Further reading: OWASP Top 10 (owasp.org) (web application risks).",
+"x": 1
 },
 {
 "id": "q6-171",
@@ -2758,7 +2927,8 @@
 ],
 "a": 2,
 "e": "Rate limiting slows guessing attacks.",
-"r": "NSCT area: Cyber Security, sub-area: Authentication and access control. Further reading: Stallings and Brown, Computer Security: Principles and Practice (user authentication)."
+"r": "NSCT area: Cyber Security, sub-area: Authentication and access control. Further reading: Stallings and Brown, Computer Security: Principles and Practice (user authentication).",
+"x": 1
 },
 {
 "id": "q6-172",
@@ -2774,7 +2944,8 @@
 ],
 "a": 3,
 "e": "MD5 and SHA-1 have broken collision resistance and should not be used for security.",
-"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions)."
+"r": "NSCT area: Cyber Security, sub-area: Cryptography. Further reading: Stallings, Cryptography and Network Security (symmetric ciphers, public-key cryptography and hash functions).",
+"x": 1
 },
 {
 "id": "q6-173",
@@ -2790,7 +2961,8 @@
 ],
 "a": 2,
 "e": "Matching hashes show the image is identical to the original.",
-"r": "NSCT area: Cyber Security, sub-area: Digital forensics. Further reading: Stallings and Brown, Computer Security: Principles and Practice (security auditing)."
+"r": "NSCT area: Cyber Security, sub-area: Digital forensics. Further reading: Stallings and Brown, Computer Security: Principles and Practice (security auditing).",
+"x": 1
 },
 {
 "id": "q6-174",
@@ -2806,7 +2978,8 @@
 ],
 "a": 2,
 "e": "The terms are n(n + 1): 7 x 8 = 56.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q6-175",
@@ -2822,7 +2995,8 @@
 ],
 "a": 1,
 "e": "The terms are factorials. 6! = 720.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q6-176",
@@ -2838,7 +3012,8 @@
 ],
 "a": 0,
 "e": "Differences are 2, 4, 8, 16, 32. 33 + 32 = 65.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q6-177",
@@ -2854,7 +3029,8 @@
 ],
 "a": 1,
 "e": "These are squares of primes 2, 3, 5, 7, 11, 13. 11 squared is 121.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q6-178",
@@ -2870,7 +3046,8 @@
 ],
 "a": 2,
 "e": "Each term is 2^n - 1.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Pattern recognition. Further reading: Rosen, Discrete Mathematics and Its Applications (sequences and summations).",
+"x": 1
 },
 {
 "id": "q6-179",
@@ -2886,7 +3063,8 @@
 ],
 "a": 2,
 "e": "Rates add: 1/6 + 1/3 = 1/2 tank per hour.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q6-180",
@@ -2902,7 +3080,8 @@
 ],
 "a": 2,
 "e": "Together they do 1/6 per day, so 4/6 is done in 4 days. Sara does the remaining 1/3 at 1/15 per day, which is 5 days.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q6-181",
@@ -2918,7 +3097,8 @@
 ],
 "a": 0,
 "e": "1.2 x 0.8 = 0.96.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q6-182",
@@ -2934,7 +3114,8 @@
 ],
 "a": 3,
 "e": "Total 120 km in 2 + 1 = 3 hours gives 40 km per hour.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q6-183",
@@ -2950,7 +3131,8 @@
 ],
 "a": 0,
 "e": "5 x 4 x 3 = 60.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q6-184",
@@ -2966,7 +3148,8 @@
 ],
 "a": 3,
 "e": "3C2 x 4C1 = 3 x 4 = 12.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q6-185",
@@ -2982,7 +3165,8 @@
 ],
 "a": 2,
 "e": "4/52 x 3/51 = 12/2652 = 1/221.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q6-186",
@@ -2998,7 +3182,8 @@
 ],
 "a": 0,
 "e": "3 x 2 = 6 mixed pairs out of 5C2 = 10 pairs.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q6-187",
@@ -3014,7 +3199,8 @@
 ],
 "a": 2,
 "e": "10,000 x 1.1 x 1.1 = 12,100.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q6-188",
@@ -3030,7 +3216,8 @@
 ],
 "a": 1,
 "e": "Total falls from 100 to 72, so the removed number is 28.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q6-189",
@@ -3046,7 +3233,8 @@
 ],
 "a": 2,
 "e": "Powers of 2 mod 7 repeat 2, 4, 1. 100 = 3 x 33 + 1, so the remainder is 2.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Mathematical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (counting and probability).",
+"x": 1
 },
 {
 "id": "q6-190",
@@ -3062,7 +3250,8 @@
 ],
 "a": 1,
 "e": "Seats: A _ C B _. D cannot be next to A, so E is second and D is last.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Logical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (logic and proofs)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Logical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (logic and proofs).",
+"x": 1
 },
 {
 "id": "q6-191",
@@ -3095,7 +3284,8 @@
 ],
 "a": 1,
 "e": "If B is truthful, C lies, so A and B are not both liars, which fits because A lies. Other choices lead to contradictions.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Logical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (logic and proofs)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Logical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (logic and proofs).",
+"x": 1
 },
 {
 "id": "q6-193",
@@ -3111,7 +3301,8 @@
 ],
 "a": 0,
 "e": "Today is Saturday, so the day after tomorrow is Monday.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Logical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (logic and proofs)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Logical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (logic and proofs).",
+"x": 1
 },
 {
 "id": "q6-194",
@@ -3127,7 +3318,8 @@
 ],
 "a": 3,
 "e": "Each letter moves one place forward.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Logical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (logic and proofs)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Logical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (logic and proofs).",
+"x": 1
 },
 {
 "id": "q6-195",
@@ -3143,7 +3335,8 @@
 ],
 "a": 2,
 "e": "The minute hand is at 90 degrees and the hour hand at 97.5 degrees.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Logical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (logic and proofs)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Logical reasoning. Further reading: Rosen, Discrete Mathematics and Its Applications (logic and proofs).",
+"x": 1
 },
 {
 "id": "q6-196",
@@ -3160,7 +3353,8 @@
 "a": 1,
 "e": "The loop visits indices 0, 2 and 4, which hold 1, 3 and 6. 1 + 3 + 6 = 10.",
 "code": "a = [1, 2, 3, 4, 6]\ns = 0\nfor i in range(0, len(a), 2):\n    s += a[i]\nprint(s)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q6-197",
@@ -3177,7 +3371,8 @@
 "a": 2,
 "e": "f(7) = 1 + f(5) = 2 + f(3) = 3 + f(1) = 3 + 1 = 4.",
 "code": "def f(n):\n    if n <= 1:\n        return 1\n    return 1 + f(n - 2)\nprint(f(7))",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q6-198",
@@ -3194,7 +3389,8 @@
 "a": 1,
 "e": "x doubles while it is below 10: 1, 2, 4, 8.",
 "code": "x = 1\nwhile x < 10:\n    print(x, end=' ')\n    x *= 2",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q6-199",
@@ -3211,7 +3407,8 @@
 "a": 2,
 "e": "The loop multiplies 1 to 5.",
 "code": "r = 1\nfor k in range(1, 6):\n    r *= k\nprint(r)",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Problem solving using programming. Further reading: Python documentation (docs.python.org) (tutorial on control flow).",
+"x": 1
 },
 {
 "id": "q6-200",
@@ -3227,7 +3424,8 @@
 ],
 "a": 1,
 "e": "Weigh 3 against 3. If balanced, weigh the last 2. Otherwise weigh 1 against 1 from the heavier 3.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Algorithmic thinking. Further reading: Levitin, Introduction to the Design and Analysis of Algorithms (algorithm design basics)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Algorithmic thinking. Further reading: Levitin, Introduction to the Design and Analysis of Algorithms (algorithm design basics).",
+"x": 1
 },
 {
 "id": "q6-201",
@@ -3243,7 +3441,8 @@
 ],
 "a": 2,
 "e": "Halving 1,000 reaches 1 in about 10 steps.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Algorithmic thinking. Further reading: Levitin, Introduction to the Design and Analysis of Algorithms (algorithm design basics)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Algorithmic thinking. Further reading: Levitin, Introduction to the Design and Analysis of Algorithms (algorithm design basics).",
+"x": 1
 },
 {
 "id": "q6-202",
@@ -3259,7 +3458,8 @@
 ],
 "a": 2,
 "e": "(300 - 200) / 200 = 50%.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data-driven problem solving. Further reading: Rosen, Discrete Mathematics and Its Applications (discrete probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data-driven problem solving. Further reading: Rosen, Discrete Mathematics and Its Applications (discrete probability).",
+"x": 1
 },
 {
 "id": "q6-203",
@@ -3275,6 +3475,7 @@
 ],
 "a": 3,
 "e": "Passed at least one = 60 + 50 - 30 = 80%, so 20% failed both.",
-"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data-driven problem solving. Further reading: Rosen, Discrete Mathematics and Its Applications (discrete probability)."
+"r": "NSCT area: Problem Solving and Analytical Skills, sub-area: Data-driven problem solving. Further reading: Rosen, Discrete Mathematics and Its Applications (discrete probability).",
+"x": 1
 }
 ]

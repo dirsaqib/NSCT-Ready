@@ -4,7 +4,7 @@ import { prisma } from "@/lib/db";
 import { requireRole, HttpError } from "@/lib/auth";
 import { handle } from "@/lib/http";
 import { audit } from "@/lib/audit";
-import { BLUEPRINTS, DURATION_SEC } from "@/lib/syllabus";
+import { BLUEPRINTS, DURATION_SEC, SUBJECT_KEYS } from "@/lib/syllabus";
 
 /** Test blueprints: questions per subject, difficulty mix, time limit, pass mark, negative marking. */
 export const GET = handle(async () => {
@@ -16,7 +16,7 @@ export const GET = handle(async () => {
   return { blueprints: [...saved, ...defaults] };
 });
 
-const Subj = z.enum(["PS", "PROG", "DSA", "DB", "SE", "WEB", "AI", "NET", "OS", "SEC"]);
+const Subj = z.enum(SUBJECT_KEYS);
 
 export const PUT = handle(async (req: Request) => {
   const u = await requireRole("ADMIN");

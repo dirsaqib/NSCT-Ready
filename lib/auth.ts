@@ -13,8 +13,8 @@ import { audit } from "./audit";
 
 export { HttpError };
 
-/** Roles that must use two-factor authentication. */
-export const TWO_FACTOR_ROLES: Role[] = ["HOD", "CAMPUS_ADMIN", "FOCAL", "CHAIR", "GOV", "ADMIN"];
+/** Roles that must use two-factor authentication. The super admin (ADMIN) is not forced and can turn it on from the Security page. */
+export const TWO_FACTOR_ROLES: Role[] = ["HOD", "CAMPUS_ADMIN", "FOCAL", "CHAIR", "GOV"];
 
 /** Find the account for a login: email, or university plus roll number. */
 async function findLogin(login: string, universityId?: string) {

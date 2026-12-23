@@ -18,7 +18,7 @@ Built with Next.js 14, TypeScript, PostgreSQL (Prisma), NextAuth and the Anthrop
 | SPONSOR | Impact of their sponsorship, PDF impact report | /sponsor |
 | ADMIN | Everything | /admin/analytics |
 
-Staff scoping is enforced on the server (`profileScope` in `lib/auth.ts`). Staff roles must use two-factor sign-in.
+Staff scoping is enforced on the server (`profileScope` in `lib/auth.ts`). Staff roles (except the super admin) must use two-factor sign-in.
 
 ## NSCT 2027 framework
 
@@ -40,7 +40,7 @@ The platform follows the HEC and ETC framework for NSCT 2027 (computer based tes
 - Students self-register with proof of enrollment; their focal person approves. Focal persons self-register with an appointment letter; the super admin approves
 - Bulk upload gives every student a temporary password that must be changed at first sign-in. Focal persons reset student passwords, the super admin resets focal passwords
 - Three panels: Student (tests, results, lessons, AI coach), Focal person (own university only: verification, logins, question bank, lab tests, detailed PDF reports for HODs) and Super admin (everything plus system logs)
-- Two-factor (authenticator app) for all staff, with reset by the super admin
+- Two-factor (authenticator app) for all staff except the super admin, with reset by the super admin
 - Account lock after 5 wrong codes, rate limits on sign-in, OTP, AI and payments
 - Status: pending, verified, active, blocked. Focal persons verify or ask the student to fix details. Changing roll number or university sends the account back to pending
 - English interface

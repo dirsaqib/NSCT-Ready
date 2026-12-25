@@ -2,6 +2,7 @@
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Page, Card, Stat, useApi, Loading } from "@/components/ui";
+import RankCard from "@/components/RankCard";
 import type { Report, CourseRow, Status } from "@/lib/report";
 
 const LOOK: Record<Status, { label: string; ink: string; bg: string }> = {
@@ -23,6 +24,7 @@ function View() {
   return (
     <Page title={mine ? "My result report" : `Result report: ${d.student.name}`} sub={[d.student.roll, d.student.program, d.student.university, d.student.campus].filter(Boolean).join(" · ")}
       actions={<button className="btn sm" onClick={() => window.print()}>Print or save as PDF</button>}>
+      {mine && <RankCard />}
       <div className="grid g4" style={{ marginBottom: 16 }}>
         <Stat k="Readiness" v={d.readiness} d={d.band.label} />
         <Stat k="Best mock" v={`${d.bestMock}%`} />

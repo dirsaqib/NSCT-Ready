@@ -3,6 +3,7 @@ import LandingFx from "@/components/LandingFx";
 import ChatWidget from "@/components/ChatWidget";
 
 import { liveStats } from "@/lib/liveStats";
+import { officialNotice, OFFICIAL_URL } from "@/lib/officialNotice";
 
 // Refreshed every 5 minutes, so the dashboard stays live without touching the database on every visit.
 export const revalidate = 300;
@@ -16,6 +17,7 @@ const fmt = (v: number) => v.toLocaleString("en-US");
 
 export default async function Landing() {
   const L = await liveStats();
+  const off = await officialNotice();
   const c = L.questions;
   const n = (c > 0 ? Math.floor(c / 10) * 10 : 1000).toLocaleString("en-US");
   return (
@@ -23,7 +25,7 @@ export default async function Landing() {
 <div className="lp-announce"><span className="lp-ann-tag">NEW</span> NSCT 2027 is on 23 and 24 January 2027. Free full-length mock tests are open now. <Link href="/signup">Start preparing →</Link></div>
 <header className="lp-top"><div className="lp-wrap lp-nav">
 <Link href="/" className="lp-brand" aria-label="TayariHub home"><img src="/tayari-icon.png" alt="" width="40" height="40" /><span className="lp-word"><b>Tayari<em>Hub</em></b><small>TEST PREP &amp; ASSESSMENT PLATFORM</small></span></Link>
-<nav className="lp-links"><a href="#exams">Exams</a><a href="#features">Mock Tests</a><a href="#features">Study Materials</a><Link href="/signup/focal">For Universities</Link><a href="#about">About Us</a></nav>
+<nav className="lp-links"><a href="#exams">Exams</a><a href="#features">Mock Tests</a><a href="#features">Study Materials</a><Link href="/try">Free Trial</Link><Link href="/tools">Practice Tools</Link><Link href="/signup/focal">For Universities</Link><a href="#about">About Us</a></nav>
 <div className="lp-cta"><Link href="/signin" className="lp-btn-out">Sign In</Link><Link href="/signup" className="lp-btn-grad">Register Free <span className="lp-arr">→</span></Link></div>
 <button type="button" className="lp-burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
 </div>
@@ -36,9 +38,23 @@ export default async function Landing() {
 <span className="lp-pill"><svg className="lp-flag" viewBox="0 0 30 20" width="24" height="16" role="img" aria-label="Pakistan flag" style={{verticalAlign:"-3px",marginRight:8,borderRadius:2,boxShadow:"0 0 0 1px rgba(255,255,255,.35)"}}><rect width="30" height="20" fill="#fff"/><rect x="7.5" width="22.5" height="20" fill="#01411C"/><circle cx="18.6" cy="10.4" r="6" fill="#fff"/><circle cx="20.2" cy="9" r="5.3" fill="#01411C"/><polygon points="20.70,5.58 21.91,6.45 23.16,5.62 22.71,7.05 23.89,7.98 22.39,8.00 21.86,9.40 21.39,7.98 19.89,7.91 21.10,7.02" fill="#fff"/></svg>PAKISTAN&apos;S FREE TEST PREP HUB · 100% FREE FOR STUDENTS</span>
 <h1><span className="lp-l1">Prepare for NSCT 2027, NTS &amp; Entry Tests.</span><br /><em className="lp-l2">Free, for every student in Pakistan.</em></h1>
 <p>Master topic levels through gamified practice, take realistic full-length mock exams, watch expert video lectures, and see exactly which sections to work on next.</p>
-<div className="lp-btns"><Link href="/signup" className="lp-btn-gold">Start Free Preparation <span className="lp-arr">→</span></Link><Link href="/signup/focal" className="lp-btn-white">🎓 For University Focal Persons</Link></div>
+<div className="lp-btns"><Link href="/signup" className="lp-btn-gold">Start Free Preparation <span className="lp-arr">→</span></Link><Link href="/try" className="lp-btn-white">⚡ Try a 10 minute test, no login</Link><Link href="/signup/focal" className="lp-btn-white">🎓 For University Focal Persons</Link></div>
 <div className="lp-already">Already have an account? <Link href="/signin">Sign in</Link></div>
 <div className="lp-ticks"><span>✓ No credit card needed</span><span>✓ {n}+ Curated MCQs</span><span>✓ Section-wise results</span></div>
+<section className="lp-official" style={{maxWidth:960,margin:"28px auto",padding:"18px 20px",borderRadius:16,background:"#fff",border:"1px solid #DCE6E0",boxShadow:"0 8px 24px rgba(7,59,46,.08)",color:"#13201A"}} aria-label="Official NSCT information">
+<div style={{display:"flex",justifyContent:"space-between",gap:12,flexWrap:"wrap",alignItems:"center"}}>
+<div><b style={{fontSize:18}}>Official NSCT information</b><div style={{fontSize:13,color:"#5E6B64",marginTop:2}}>TayariHub is an independent practice site. Registration and the real test are only on the official HEC portal.</div></div>
+<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer" style={{background:"#0B6E4F",color:"#fff",padding:"10px 18px",borderRadius:10,fontWeight:700,textDecoration:"none"}}>Open nsct.hec.gov.pk ↗</a>
+</div>
+<ul style={{margin:"12px 0 0",paddingLeft:18,lineHeight:1.6,fontSize:14.5}}>
+<li>NSCT 2027 dates: 23 and 24 January 2027.</li>
+{off.state==="maintenance" && <li>The official portal is under scheduled maintenance right now. Please check again shortly.</li>}
+{off.state==="unreachable" && <li>The official portal could not be reached just now. Open the link above to check the latest notice.</li>}
+{off.notices.map((t)=><li key={t}>{t}</li>)}
+</ul>
+<div style={{fontSize:12,color:"#5E6B64",marginTop:8}}>Checked automatically from the official site about every 30 minutes{off.state==="live" && off.notices.length===0 ? ". No separate notice was found on the page, so please open the official site for the full details." : "."}</div>
+</section>
+
 </div>
 <div className="lp-dash-wrap">
 <div className="lp-dash">

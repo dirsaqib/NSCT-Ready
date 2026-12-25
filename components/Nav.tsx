@@ -33,7 +33,7 @@ const PANELS: Record<string, { label: string; items: Item[] }[]> = {
   ],
 };
 const COMMON: Item[] = [["/notifications", "Notifications"], ["/support", "nav.support"], ["/help", "nav.help"], ["/security", "nav.security"]];
-const HOME: Record<string, string> = { STUDENT: "/dashboard", FACULTY: "/contribute", HOD: "/university", CAMPUS_ADMIN: "/university", FOCAL: "/university", CHAIR: "/university", GOV: "/gov", EMPLOYER: "/employer", SPONSOR: "/sponsor", ADMIN: "/admin/analytics" };
+export const HOME: Record<string, string> = { STUDENT: "/dashboard", FACULTY: "/contribute", HOD: "/university", CAMPUS_ADMIN: "/university", FOCAL: "/university", CHAIR: "/university", GOV: "/gov", EMPLOYER: "/employer", SPONSOR: "/sponsor", ADMIN: "/admin/analytics" };
 
 export default function Nav({ role }: { role: string }) {
   const p = usePathname();

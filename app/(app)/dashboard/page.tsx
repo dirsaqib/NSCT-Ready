@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { api } from "@/components/api";
 import { StatusTracker } from "@/components/StudentWidgets";
 import CoachCard from "@/components/CoachCard";
+import { HOME } from "@/components/Nav";
 
 type Dash = { profile: { fullName: string; program: string; university: { name: string } } | null; daysLeft: number; readiness: { score: number } };
 type Prep = { xp: number; rank: string; worlds: { done: number; total: number; stars: number }[] };
@@ -23,6 +24,7 @@ export default function Dashboard() {
       // Staff and the super admin have no student profile. The side menu sends them to their own home page.
       const role = await fetch("/api/auth/session").then((s) => s.json()).then((s) => s?.user?.role as string | undefined).catch(() => undefined);
       if (!role || role === "STUDENT") r.replace("/register");
+      else r.replace(HOME[role] ?? "/university");
     }).catch((e) => setErr(e.message));
     api<Prep>("/api/me/prepare").then(setPrep).catch(() => {});
     api<Mocks>("/api/me/mocks").then(setMk).catch(() => {});

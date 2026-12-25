@@ -1,7 +1,7 @@
 export const dynamic = "force-dynamic";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
-import { requireRole } from "@/lib/auth";
+import { requireRole, HttpError } from "@/lib/auth";
 import { handle } from "@/lib/http";
 import { audit } from "@/lib/audit";
 import { ownerDepartmentFor, ownerUniversityFor, QuestionInput, SubjectEnum, createQuestion, similarQuestions } from "@/lib/questions";
@@ -17,6 +17,8 @@ export const GET = handle(async (req: Request) => {
   const subject = SubjectEnum.optional().parse(sp.get("subject") || undefined);
   const status = z.enum(["DRAFT", "SUBMITTED", "PEER_REVIEW", "EXPERT_REVIEW", "LIVE", "RETIRED"]).optional().parse(sp.get("status") || undefined);
   const view = sp.get("view") ?? (u.role === "ADMIN" ? "all" : "mine");
+  // The weak-question list carries the answers of live national questions. Only the super admin sees it.
+  if (view === "weak" && u.role !== "ADMIN") throw new HttpError(403, "Only the super admin can open this list.");
   const base = { ...(subject ? { subject } : {}), ...(status ? { status } : {}) };
 
   let where: object;

@@ -46,7 +46,7 @@ function Contribute() {
       </div>
       {similar.length > 0 && <div className="notice" style={{ marginBottom: 12 }}>Saved. Similar questions already exist, please check yours is different: {similar.map((s) => s.text.slice(0, 60)).join(" | ")}</div>}
       <div className="card">
-        <Tabs value={tab} onChange={(t) => { setTab(t); setEdit(undefined); }} tabs={[["add", "Write a question"], ["upload", "Upload from Excel or CSV"], ["dept", "Our university bank"], ["ai", "Draft with AI"], ["review", "Assigned to me"], ["fix", "Fix weak questions"], ["mine", "My submissions"]]} />
+        <Tabs value={tab} onChange={(t) => { setTab(t); setEdit(undefined); }} tabs={[["add", "Write a question"], ["upload", "Upload from Excel or CSV"], ["dept", "Our university bank"], ["ai", "Draft with AI"], ["review", "Assigned to me"], ...(role === "ADMIN" ? [["fix", "Fix weak questions"] as [string, string]] : []), ["mine", "My submissions"]]} />
         {(tab === "add" || tab === "upload") && (
           <div className="grid g3" style={{ marginBottom: 12 }}>
             <label className="f">Save to<select value={bank} onChange={(e) => setBank(e.target.value as typeof bank)}>

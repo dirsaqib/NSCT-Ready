@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { currentUser, TWO_FACTOR_ROLES } from "@/lib/auth";
+import { currentUser, needsTwoFactor } from "@/lib/auth";
 import Nav from "@/components/Nav";
 import Providers from "@/components/Providers";
 import { LocaleProvider } from "@/components/Locale";
@@ -12,7 +12,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   if (u.status === "BLOCKED") redirect("/help?blocked=1");
   if (u.role !== "STUDENT" && u.status === "PENDING") redirect("/signin?pending=1");
   if (u.mustChangePassword) redirect("/change-password");
-  const needs2fa = TWO_FACTOR_ROLES.includes(u.role) && (!u.totpEnabled || !u.tfa);
+  const needs2fa = needsTwoFactor(u) && (!u.totpEnabled || !u.tfa);
   const brand = await getSetting<string>("branding.name");
   return (
     <Providers>

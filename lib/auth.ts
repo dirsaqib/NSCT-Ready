@@ -16,6 +16,13 @@ export { HttpError };
 /** Roles that must use two-factor authentication. The super admin (ADMIN) is not forced and can turn it on from the Security page. */
 export const TWO_FACTOR_ROLES: Role[] = ["HOD", "CAMPUS_ADMIN", "FOCAL", "CHAIR", "GOV"];
 
+/** Staging only: QA test accounts (@tayarihub.test) skip 2FA when QA_SKIP_2FA=1 on a Vercel Preview deployment. Never active on the live site. */
+export function needsTwoFactor(u: { role: Role; email?: string | null }): boolean {
+  if (!TWO_FACTOR_ROLES.includes(u.role)) return false;
+  const qa = process.env.VERCEL_ENV === "preview" && process.env.QA_SKIP_2FA === "1" && !!u.email?.toLowerCase().endsWith("@tayarihub.test");
+  return !qa;
+}
+
 /** Find the account for a login: email, or university plus roll number. */
 async function findLogin(login: string, universityId?: string) {
   const l = login.trim();
@@ -121,7 +128,7 @@ export async function requireUser(opts: { allowWithout2fa?: boolean; allowPasswo
   if (u.status === "BLOCKED") throw new HttpError(403, "Your account is blocked. Contact support.");
   if (u.role !== "STUDENT" && u.status === "PENDING") throw new HttpError(403, "Your registration is waiting for approval by the NSCT super admin.", "PENDING_APPROVAL");
   if (!opts.allowPasswordChange && u.mustChangePassword) throw new HttpError(403, "Please set a new password to continue.", "PASSWORD_CHANGE");
-  if (!opts.allowWithout2fa && TWO_FACTOR_ROLES.includes(u.role)) {
+  if (!opts.allowWithout2fa && needsTwoFactor(u)) {
     if (!u.totpEnabled) throw new HttpError(403, "Set up two-factor authentication to continue.", "2FA_SETUP");
     if (!u.tfa) throw new HttpError(403, "Enter your authenticator code to continue.", "2FA_REQUIRED");
   }

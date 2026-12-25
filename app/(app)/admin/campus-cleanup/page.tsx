@@ -19,6 +19,8 @@ export default function CampusCleanup() {
   const [msg, setMsg] = useState("");
   const [group, setGroup] = useState("Air University");
   const [picked, setPicked] = useState<Record<string, boolean>>({});
+  const [mFrom, setMFrom] = useState("");
+  const [mInto, setMInto] = useState("");
   if (!data) return <Page title="Campus cleanup"><Loading error={error} /></Page>;
   const post = async (body: object, ok: string) => {
     setMsg("");
@@ -109,6 +111,24 @@ export default function CampusCleanup() {
             ))}
           </tbody></table>
         )}
+
+        <h3 style={{ marginBottom: 6 }}>Merge any two rows yourself</h3>
+        <p className="muted" style={{ marginTop: 0 }}>For rows the list above does not catch, for example a college under a second spelling. You see how many students move before anything changes.</p>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+          <select value={mFrom} onChange={(e) => setMFrom(e.target.value)}><option value="">Row to remove…</option>{data.universities.filter((u) => u.groupName).map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}</select>
+          <span>into</span>
+          <select value={mInto} onChange={(e) => setMInto(e.target.value)}><option value="">Keep this row…</option>{data.universities.filter((u) => u.groupName && u.id !== mFrom).map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}</select>
+          <button className="btn sm" disabled={!mFrom || !mInto} onClick={async () => {
+            setMsg("");
+            try {
+              const pv = await api<MergeInfo>("/api/admin/campus-cleanup", { method: "POST", body: { op: "mergeUniversity", fromId: mFrom, intoId: mInto, dryRun: true } });
+              if (pv.rollClashes.length) { setMsg(`Cannot merge "${pv.from}": same roll number in both rows (${pv.rollClashes.slice(0, 5).join(", ")}).`); return; }
+              if (!confirm(`Move ${pv.students} students and ${pv.accounts} accounts from "${pv.from}" into "${pv.into}", then delete "${pv.from}"?`)) return;
+              const r = await api<MergeInfo>("/api/admin/campus-cleanup", { method: "POST", body: { op: "mergeUniversity", fromId: mFrom, intoId: mInto } });
+              setMsg(`Merged. ${r.students} students moved into ${r.into}.`); setMFrom(""); setMInto(""); reload();
+            } catch (e) { setMsg((e as Error).message); }
+          }}>Merge</button>
+        </div>
       </div>
     </Page>
   );

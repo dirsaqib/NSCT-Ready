@@ -2,11 +2,12 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { api, SUBJECT_SHORT } from "@/components/api";
+import { ALL_SUBJECTS } from "@/lib/syllabus";
 import { Page, Card, Stat, useApi, Loading, Table, Pill, Tabs, fmtDate, download, upload } from "@/components/ui";
 
 type S = {
   userId: string; fullName: string; rollNumber: string; program: string; semester: string; section: string | null; rejectReason: string | null; extraTimePct: number;
-  readiness: number; createdAt: string; campus: { name: string } | null; department: { name: string } | null; campusName?: string | null; departmentName?: string | null; gender?: string | null;
+  readiness: number; courseAcc?: number | null; createdAt: string; campus: { name: string } | null; department: { name: string } | null; campusName?: string | null; departmentName?: string | null; gender?: string | null;
   user: { id: string; email: string | null; phone: string | null; status: string; lastSeenAt: string | null; uploads?: { id: string; filename: string }[]; _count: { attempts: number } };
   mocks?: Record<string, { best: number; tries: number }>;
 };
@@ -22,10 +23,12 @@ function Students() {
   const [dept, setDept] = useState("");
   const [sort, setSort] = useState("roll");
   const [mock, setMock] = useState("");
+  const [course, setCourse] = useState("");
+  const [below, setBelow] = useState("50");
   const [page, setPage] = useState(0);
-  const filterKey = `${status}|${q}|${dept}|${sort}|${mock}`;
+  const filterKey = `${status}|${q}|${dept}|${sort}|${mock}|${course}|${below}`;
   useEffect(() => { setPage(0); }, [filterKey]);
-  const { data, error, reload } = useApi<{ total: number; all: number; tookMock: number; inProgress?: number; closing?: boolean; departments: { id: string | null; name: string; students: number; tookMock: number }[]; students: S[] }>(`/api/students?status=${status === "ALL" ? "" : status}&q=${encodeURIComponent(q)}&departmentId=${dept}&sort=${sort}&mock=${mock}&page=${page}`, [status, q, dept, sort, mock, page]);
+  const { data, error, reload } = useApi<{ total: number; all: number; tookMock: number; inProgress?: number; closing?: boolean; departments: { id: string | null; name: string; students: number; tookMock: number }[]; students: S[] }>(`/api/students?status=${status === "ALL" ? "" : status}&q=${encodeURIComponent(q)}&departmentId=${dept}&sort=${sort}&mock=${mock}&course=${course}&below=${below}&page=${page}`, [status, q, dept, sort, mock, page]);
   // Old tests that were never submitted are closed a few at a time. Keep refreshing until all are counted.
   useEffect(() => { if (!data?.closing) return; const t = setTimeout(() => reload(), 2500); return () => clearTimeout(t); }, [data]); // eslint-disable-line react-hooks/exhaustive-deps
   const [open, setOpen] = useState<Detail | null>(null);
@@ -91,6 +94,8 @@ function Students() {
           <input type="text" placeholder="Search name or roll number" value={q} onChange={(e) => setQ(e.target.value)} style={{ maxWidth: 280 }} />
           {data && data.departments.length > 1 && <select value={dept} onChange={(e) => setDept(e.target.value)}><option value="">All departments</option>{data.departments.filter((d) => d.id).map((d) => <option key={d.id!} value={d.id!}>{d.name} ({d.students})</option>)}</select>}
           <select value={mock} onChange={(e) => setMock(e.target.value)}><option value="">Mock: everyone</option><option value="taken">Took a mock</option><option value="none">Has not taken a mock</option></select>
+          <select value={course} onChange={(e) => setCourse(e.target.value)}><option value="">Course: any</option>{ALL_SUBJECTS.filter((x) => x.section !== 0).map((x) => <option key={x.key} value={x.key}>Weak in {x.name}</option>)}</select>
+          {course && <select value={below} onChange={(e) => setBelow(e.target.value)}><option value="40">below 40%</option><option value="50">below 50%</option><option value="60">below 60%</option></select>}
           <select value={sort} onChange={(e) => setSort(e.target.value)}><option value="roll">Sort by roll number</option><option value="name">Sort by name</option><option value="new">Newest first</option></select>
           {data && <span className="small muted" style={{ marginLeft: "auto", display: "inline-flex", gap: 8, alignItems: "center" }}>
             {data.total ? `Showing ${page * 500 + 1} to ${page * 500 + data.students.length} of ${data.total}` : "No students"}
@@ -122,6 +127,7 @@ function Students() {
             ["Contact", (s) => <span className="tiny">{s.user.email ?? s.user.phone}</span>],
             ["Status", (s) => <><Pill tone={s.user.status === "PENDING" ? "warn" : s.user.status === "BLOCKED" ? "bad" : undefined}>{s.user.status.toLowerCase()}</Pill>{s.rejectReason && <div className="tiny" style={{ color: "var(--bad)" }}>Asked to fix</div>}</>],
             ["Proof", (s) => s.user.uploads?.length ? <a className="small" href={`/api/uploads/${s.user.uploads[0].id}`} target="_blank" rel="noreferrer">View proof</a> : <span className="tiny muted">Uploaded by university</span>],
+            ...(course ? [[`${SUBJECT_SHORT[course as keyof typeof SUBJECT_SHORT] ?? course} %`, (s: S) => s.courseAcc != null ? `${s.courseAcc}%` : "n/a"] as [string, (s: S) => React.ReactNode]] : []),
             ["Mock 1", (s) => mockCell(s.mocks?.["Mock 1"])],
             ["Mock 2", (s) => mockCell(s.mocks?.["Mock 2"])],
             ["Mock 3", (s) => mockCell(s.mocks?.["Mock 3"])],

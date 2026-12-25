@@ -8,12 +8,12 @@ import { hashPassword } from "../lib/password";
 type Acct = { key: string; role: Role; name: string; uni: string; roll?: string };
 
 const ACCOUNTS: Acct[] = [
-  { key: "student1", role: "STUDENT", name: "QA Student One", uni: "Air University, Islamabad", roll: "QA-001" },
+  { key: "student1", role: "STUDENT", name: "QA Student One", uni: "Air University, E-9, Islamabad", roll: "QA-001" },
   { key: "student2", role: "STUDENT", name: "QA Student Two", uni: "Air University, Multan Campus", roll: "QA-002" },
-  { key: "focal", role: "FOCAL", name: "QA Focal Person", uni: "Air University, Islamabad" },
-  { key: "hod", role: "HOD", name: "QA Head of Department", uni: "Air University, Islamabad" },
-  { key: "campusadmin", role: "CAMPUS_ADMIN", name: "QA Campus Admin", uni: "Air University, Islamabad" },
-  { key: "admin", role: "ADMIN", name: "QA Super Admin", uni: "Air University, Islamabad" },
+  { key: "focal", role: "FOCAL", name: "QA Focal Person", uni: "Air University, E-9, Islamabad" },
+  { key: "hod", role: "HOD", name: "QA Head of Department", uni: "Air University, E-9, Islamabad" },
+  { key: "campusadmin", role: "CAMPUS_ADMIN", name: "QA Campus Admin", uni: "Air University, E-9, Islamabad" },
+  { key: "admin", role: "ADMIN", name: "QA Super Admin", uni: "Air University, E-9, Islamabad" },
 ];
 
 export async function seedQaAccounts(prisma: PrismaClient) {

@@ -9,10 +9,10 @@ import { seedQaAccounts } from "./qa-seed";
 const prisma = new PrismaClient();
 
 const UNIVERSITIES: [string, string, string][] = [
-  ["Air University, Islamabad", "Islamabad", "Islamabad Capital Territory"],
+  ["Air University, E-9, Islamabad", "Islamabad", "Islamabad Capital Territory"],
   ["Air University, Multan Campus", "Multan", "Punjab"],
   ["Air University, Aerospace and Aviation Campus Kamra", "Kamra", "Punjab"],
-  ["Air University, H-11 Campus", "Islamabad", "Islamabad Capital Territory"],
+  ["Air University, H-11, Islamabad", "Islamabad", "Islamabad Capital Territory"],
   ["Air University, Kharian Campus", "Kharian", "Punjab"],
   ["Air University, Karachi Campus", "Karachi", "Sindh"],
   ["Air University, Bahu Campus", "Bahu", "Punjab"],
@@ -232,13 +232,13 @@ async function main() {
     const sector = name === "Other" ? null : !PRIVATE.test(name) && PUBLIC.test(name) ? "Public" : "Private";
     const u = await prisma.university.upsert({ where: { name }, create: { name, city, province, sector }, update: { city, province, sector } });
     // Every university starts with one main campus. Its focal person adds the real departments and programs.
-    if (name !== "Other" && name !== "Air University, Islamabad" && !CAMPUSES[name]) {
+    if (name !== "Other" && name !== "Air University, E-9, Islamabad" && !CAMPUSES[name]) {
       await prisma.campus.upsert({ where: { universityId_name: { universityId: u.id, name: "Main campus" } }, create: { universityId: u.id, name: "Main campus", city }, update: {} });
     }
   }
 
-  // Air University, Islamabad: Faculty of Computing and AI departments for the pilot.
-  const au = await prisma.university.findUnique({ where: { name: "Air University, Islamabad" } });
+  // Air University, E-9, Islamabad: Faculty of Computing and AI departments for the pilot.
+  const au = await prisma.university.findUnique({ where: { name: "Air University, E-9, Islamabad" } });
   if (au) {
     const c = await prisma.campus.upsert({ where: { universityId_name: { universityId: au.id, name: "Main campus" } }, create: { universityId: au.id, name: "Main campus", city: "Islamabad" }, update: {} });
     for (const [name, programs] of [

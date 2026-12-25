@@ -50,8 +50,8 @@ function View() {
 
       <Card title="Mock tests" style={{ marginBottom: 16 }}>
         <table><tbody>
-          <tr><th>Mock</th><th>Best score</th><th>Attempts</th><th>Last taken</th></tr>
-          {d.mocks.map((m) => <tr key={m.n}><td>{m.label}</td><td>{m.best != null ? <b>{m.best}%</b> : <span className="muted">not taken</span>}</td><td>{m.tries}</td><td className="small">{m.last ? new Date(m.last).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "n/a"}</td></tr>)}
+          <tr><th>Mock</th><th>Best score</th><th>Attempts</th><th>Last taken</th><th>Pattern</th></tr>
+          {d.mocks.map((m) => <tr key={m.n}><td>{m.label}</td><td>{m.best != null ? <b>{m.best}%</b> : <span className="muted">not taken</span>}</td><td>{m.tries}</td><td className="small">{m.last ? new Date(m.last).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "n/a"}</td><td className="small">{m.pattern ? (m.pattern === "2027" ? "2027 pattern" : "Earlier 2026 pattern") : ""}</td></tr>)}
         </tbody></table>
       </Card>
 

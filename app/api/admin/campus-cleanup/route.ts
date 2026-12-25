@@ -30,7 +30,16 @@ export const GET = handle(async () => {
     orderBy: { name: "asc" },
   });
   const noCampus = await prisma.profile.count({ where: { campusId: null } });
-  return { universities: unis.map((u) => ({ id: u.id, name: u.name, groupName: u.groupName, campuses: u.campuses.length })), duplicates, focals, noCampus };
+  // Rows that are the same place under another spelling (Air University group only): same campus key, fewer students -> merge into the biggest.
+  const grp = await prisma.university.findMany({ where: { groupName: { not: null } }, select: { id: true, name: true, groupName: true, _count: { select: { profiles: true, users: true } } } });
+  const byKey = new Map<string, typeof grp>();
+  for (const g of grp) { const k = campusKey(g.name, g.groupName); byKey.set(k, [...(byKey.get(k) ?? []), g]); }
+  const suggestions = [...byKey.entries()].flatMap(([k, l]) => {
+    if (l.length < 2) return [];
+    const best = [...l].sort((a, b) => b._count.profiles - a._count.profiles)[0];
+    return l.filter((x) => x.id !== best.id).map((x) => ({ fromId: x.id, from: x.name, students: x._count.profiles, users: x._count.users, intoId: best.id, into: best.name, key: k }));
+  });
+  return { suggestions, universities: unis.map((u) => ({ id: u.id, name: u.name, groupName: u.groupName, campuses: u.campuses.length })), duplicates, focals, noCampus };
 });
 
 const Op = z.discriminatedUnion("op", [
@@ -38,7 +47,31 @@ const Op = z.discriminatedUnion("op", [
   z.object({ op: z.literal("group"), universityId: z.string(), groupName: z.string().max(80).nullable() }),
   z.object({ op: z.literal("groupWide"), userId: z.string(), value: z.boolean() }),
   z.object({ op: z.literal("relink") }),
+  z.object({ op: z.literal("mergeUniversity"), fromId: z.string(), intoId: z.string(), dryRun: z.boolean().optional() }),
+  z.object({ op: z.literal("fillCampus"), dryRun: z.boolean().optional() }),
 ]);
+
+type Tx = Parameters<Parameters<typeof prisma.$transaction>[0]>[0];
+/** Move everything from one campus into another campus of the same university, then delete the first. */
+async function moveCampus(tx: Tx, from: { id: string; departments: { id: string; name: string; programs: string[] }[] }, into: { id: string; departments: { id: string; name: string; programs: string[] }[] }) {
+  for (const d of from.departments) {
+    const twin = into.departments.find((x) => x.name.trim().toLowerCase() === d.name.trim().toLowerCase());
+    if (twin) {
+      await tx.profile.updateMany({ where: { departmentId: d.id }, data: { departmentId: twin.id } });
+      await tx.user.updateMany({ where: { departmentId: d.id }, data: { departmentId: twin.id } });
+      const programs = [...new Set([...twin.programs, ...d.programs])];
+      await tx.department.update({ where: { id: twin.id }, data: { programs } });
+      await tx.department.delete({ where: { id: d.id } });
+    } else {
+      await tx.department.update({ where: { id: d.id }, data: { campusId: into.id } });
+    }
+  }
+  await tx.profile.updateMany({ where: { campusId: from.id }, data: { campusId: into.id } });
+  await tx.user.updateMany({ where: { campusId: from.id }, data: { campusId: into.id } });
+  await tx.notice.updateMany({ where: { campusId: from.id }, data: { campusId: into.id } });
+  await tx.labTest.updateMany({ where: { campusId: from.id }, data: { campusId: into.id } });
+  await tx.campus.delete({ where: { id: from.id } });
+}
 
 export const POST = handle(async (req: Request) => {
   const u = await requireRole("ADMIN");
@@ -72,6 +105,60 @@ export const POST = handle(async (req: Request) => {
     return { ok: true, linked: n };
   }
 
+  if (b.op === "mergeUniversity") {
+    if (b.fromId === b.intoId) throw new HttpError(400, "Choose two different rows.");
+    const [from, into] = await Promise.all([
+      prisma.university.findUnique({ where: { id: b.fromId }, include: { campuses: { include: { departments: true } } } }),
+      prisma.university.findUnique({ where: { id: b.intoId }, include: { campuses: { include: { departments: true } } } }),
+    ]);
+    if (!from || !into) throw new HttpError(404, "University not found.");
+    const profiles = await prisma.profile.findMany({ where: { universityId: from.id }, select: { rollNumber: true } });
+    const taken = new Set((await prisma.profile.findMany({ where: { universityId: into.id }, select: { rollNumber: true } })).map((p) => p.rollNumber.toLowerCase()));
+    const clash = profiles.filter((p) => taken.has(p.rollNumber.toLowerCase())).map((p) => p.rollNumber);
+    const users = await prisma.user.count({ where: { universityId: from.id } });
+    const summary = { from: from.name, into: into.name, students: profiles.length, accounts: users, rollClashes: clash };
+    if (b.dryRun) return { ok: true, dryRun: true, ...summary };
+    if (clash.length) throw new HttpError(409, `Same roll number exists in both rows (${clash.slice(0, 5).join(", ")}). Nothing was changed.`);
+    await prisma.$transaction(async (tx) => {
+      const intoCampuses = [...into.campuses];
+      for (const c of from.campuses) {
+        const k = campusKey(c.name, into.groupName);
+        const twin = intoCampuses.find((x) => campusKey(x.name, into.groupName) === k);
+        if (twin) await moveCampus(tx, c, twin);
+        else { await tx.campus.update({ where: { id: c.id }, data: { universityId: into.id } }); intoCampuses.push({ ...c, universityId: into.id }); }
+      }
+      const data = { universityId: into.id };
+      const where = { universityId: from.id };
+      await tx.profile.updateMany({ where, data });
+      await tx.user.updateMany({ where, data });
+      await tx.notice.updateMany({ where, data });
+      await tx.labTest.updateMany({ where, data });
+      await tx.testWindow.updateMany({ where, data });
+      await tx.sponsorship.updateMany({ where, data });
+      await tx.importBatch.updateMany({ where, data });
+      await tx.universityPlan.updateMany({ where, data });
+      await tx.university.delete({ where: { id: from.id } });
+    }, { timeout: 60000 });
+    await audit(u.id, "university.merge", into.id, summary);
+    return { ok: true, ...summary };
+  }
+  if (b.op === "fillCampus") {
+    // Group rows that have exactly one campus record (usually "Main campus"): students and staff with no campus belong there.
+    const unis = await prisma.university.findMany({ where: { groupName: { not: null } }, select: { id: true, campuses: { select: { id: true } } } });
+    let n = 0;
+    for (const x of unis) {
+      if (x.campuses.length !== 1) continue;
+      const cid = x.campuses[0].id;
+      const loose = await prisma.profile.findMany({ where: { universityId: x.id, campusId: null }, select: { userId: true } });
+      n += loose.length;
+      if (b.dryRun || !loose.length) continue;
+      await prisma.profile.updateMany({ where: { universityId: x.id, campusId: null }, data: { campusId: cid } });
+      await prisma.user.updateMany({ where: { id: { in: loose.map((l) => l.userId) }, campusId: null }, data: { campusId: cid } });
+    }
+    if (!b.dryRun) await audit(u.id, "campus.fill", "profiles", { linked: n });
+    return { ok: true, linked: n, dryRun: !!b.dryRun };
+  }
+
   // Merge one campus into another of the same university. Students, staff and departments move over.
   if (b.fromId === b.intoId) throw new HttpError(400, "Choose two different campuses.");
   const [from, into] = await Promise.all([
@@ -81,23 +168,7 @@ export const POST = handle(async (req: Request) => {
   if (!from || !into) throw new HttpError(404, "Campus not found.");
   if (from.universityId !== into.universityId) throw new HttpError(400, "Both campuses must belong to the same university.");
   await prisma.$transaction(async (tx) => {
-    for (const d of from.departments) {
-      const twin = into.departments.find((x) => x.name.trim().toLowerCase() === d.name.trim().toLowerCase());
-      if (twin) {
-        await tx.profile.updateMany({ where: { departmentId: d.id }, data: { departmentId: twin.id } });
-        await tx.user.updateMany({ where: { departmentId: d.id }, data: { departmentId: twin.id } });
-        const programs = [...new Set([...twin.programs, ...d.programs])];
-        await tx.department.update({ where: { id: twin.id }, data: { programs } });
-        await tx.department.delete({ where: { id: d.id } });
-      } else {
-        await tx.department.update({ where: { id: d.id }, data: { campusId: into.id } });
-      }
-    }
-    await tx.profile.updateMany({ where: { campusId: from.id }, data: { campusId: into.id } });
-    await tx.user.updateMany({ where: { campusId: from.id }, data: { campusId: into.id } });
-    await tx.notice.updateMany({ where: { campusId: from.id }, data: { campusId: into.id } });
-    await tx.labTest.updateMany({ where: { campusId: from.id }, data: { campusId: into.id } });
-    await tx.campus.delete({ where: { id: from.id } });
+    await moveCampus(tx, from, into);
     if (b.newName) await tx.campus.update({ where: { id: into.id }, data: { name: b.newName.trim() } });
   });
   await audit(u.id, "campus.merge", into.id, { from: from.name, into: b.newName ?? into.name });

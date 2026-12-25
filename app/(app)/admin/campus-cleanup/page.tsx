@@ -9,7 +9,9 @@ type Data = {
   duplicates: { universityId: string; university: string; campuses: Camp[] }[];
   focals: { id: string; name: string | null; email: string | null; status: string; groupWide: boolean; university: { name: string; groupName: string | null } | null }[];
   noCampus: number;
+  suggestions: { fromId: string; from: string; students: number; users: number; intoId: string; into: string; key: string }[];
 };
+type MergeInfo = { from: string; into: string; students: number; accounts: number; rollClashes: string[]; linked?: number };
 
 /** Super admin: merge duplicate campuses, group Air University and its colleges, allow all-campus reports. */
 export default function CampusCleanup() {
@@ -75,6 +77,38 @@ export default function CampusCleanup() {
         <h2 style={{ marginTop: 0 }}>4. Students with no campus</h2>
         <p className="muted">{data.noCampus} students have no campus record. This links those who typed a campus name at sign-up to the matching campus.</p>
         <button className="btn sm" onClick={() => post({ op: "relink" }, "Done.")}>Link students to campuses</button>
+        <p className="muted" style={{ marginTop: 14 }}>Students who never typed a campus: in a university row with only one campus record, they belong to that campus.</p>
+        <button className="btn sm" onClick={async () => {
+          setMsg("");
+          try {
+            const pv = await api<{ linked: number }>("/api/admin/campus-cleanup", { method: "POST", body: { op: "fillCampus", dryRun: true } });
+            if (!confirm(`Put ${pv.linked} students with no campus into the single campus of their university row?`)) return;
+            await post({ op: "fillCampus" }, "Done.");
+          } catch (e) { setMsg((e as Error).message); }
+        }}>Fill campus for students with none</button>
+      </div>
+
+      <div className="card" style={{ marginTop: 16 }}>
+        <h2 style={{ marginTop: 0 }}>5. Same place listed more than once</h2>
+        <p className="muted">These rows have the same campus under another spelling (for example Air University E-9, Islamabad and Main Campus). Each one is merged into the biggest row for that campus: students, staff, departments and notices move over and the extra row is deleted. Students with the same roll number in both rows stop the merge and nothing changes.</p>
+        {data.suggestions.length === 0 && <p className="muted" style={{ margin: 0 }}>Nothing to merge.</p>}
+        {data.suggestions.length > 0 && (
+          <table><thead><tr><th>Row to remove</th><th>Students</th><th>Merge into</th><th></th></tr></thead><tbody>
+            {data.suggestions.map((x) => (
+              <tr key={x.fromId}><td>{x.from}</td><td>{x.students}</td><td>{x.into}</td>
+                <td><button className="btn sm" onClick={async () => {
+                  setMsg("");
+                  try {
+                    const pv = await api<MergeInfo>("/api/admin/campus-cleanup", { method: "POST", body: { op: "mergeUniversity", fromId: x.fromId, intoId: x.intoId, dryRun: true } });
+                    if (pv.rollClashes.length) { setMsg(`Cannot merge "${x.from}": same roll number in both rows (${pv.rollClashes.slice(0, 5).join(", ")}).`); return; }
+                    if (!confirm(`Move ${pv.students} students and ${pv.accounts} accounts from "${pv.from}" into "${pv.into}", then delete "${pv.from}"?`)) return;
+                    const r = await api<MergeInfo>("/api/admin/campus-cleanup", { method: "POST", body: { op: "mergeUniversity", fromId: x.fromId, intoId: x.intoId } });
+                    setMsg(`Merged. ${r.students} students moved into ${r.into}.`); reload();
+                  } catch (e) { setMsg((e as Error).message); }
+                }}>Merge</button></td></tr>
+            ))}
+          </tbody></table>
+        )}
       </div>
     </Page>
   );

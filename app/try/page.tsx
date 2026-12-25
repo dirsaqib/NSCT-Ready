@@ -9,6 +9,9 @@ const SECONDS = 600;
 
 const verdict = (p: number) => p >= 75 ? ["Excellent start", "You are already close to test ready. Mock 1, 2 and 3 will show the few courses that still need work."] : p >= 60 ? ["Good start", "You are on the right track. A few courses need more practice, and the full report will name them."] : p >= 40 ? ["Needs practice", "Some core courses are weak. The study plan and topic practice will help you improve step by step."] : ["Start early", "The test is on 23 and 24 January 2027. A daily plan can still bring a big change. Begin with the weak courses."];
 
+/** Shows `inline code` marks from the question bank as code. */
+const Md = ({ t }: { t: string }) => <>{t.split("`").map((x, k) => (k % 2 ? <code key={k} className="gt-ic">{x}</code> : x))}</>;
+
 /** Public guest trial. No login, nothing is saved. */
 export default function Try() {
   const [qs, setQs] = useState<Q[] | null>(null);
@@ -69,11 +72,11 @@ export default function Try() {
           <div className="gt-prog"><i style={{ width: `${((i + 1) / qs.length) * 100}%` }} /></div>
           <div className="gt-card">
             <span className="gt-course">{q.course}</span>
-            <h2>{q.text}</h2>
+            <h2><Md t={q.text} /></h2>
             {q.code && <pre>{q.code}</pre>}
             <div className="gt-opts">
               {q.options.map((o, k) => (
-                <button key={k} className={ans[q.id] === k ? "gt-opt on" : "gt-opt"} onClick={() => setAns({ ...ans, [q.id]: ans[q.id] === k ? null : k })}><span>{String.fromCharCode(65 + k)}</span>{o}</button>
+                <button key={k} className={ans[q.id] === k ? "gt-opt on" : "gt-opt"} onClick={() => setAns({ ...ans, [q.id]: ans[q.id] === k ? null : k })}><span>{String.fromCharCode(65 + k)}</span><Md t={o} /></button>
               ))}
             </div>
           </div>
@@ -104,7 +107,7 @@ export default function Try() {
                 <button onClick={() => setOpen(open === it.id ? null : it.id)}>
                   <span className="mk">{it.right ? "✓" : it.yours == null ? "–" : "✗"}</span><b>{it.course}</b><em>{it.right ? "Correct" : it.yours == null ? "Skipped" : "Wrong"}</em><i>{open === it.id ? "−" : "+"}</i>
                 </button>
-                {open === it.id && (() => { const qq = qs?.find((x) => x.id === it.id); return <div className="gt-ex"><p className="qt">{qq?.text}</p>{qq && <p>Correct answer: <b>{String.fromCharCode(65 + it.correctIndex)}. {qq.options[it.correctIndex]}</b></p>}{!it.right && it.yours != null && qq && <p>Your answer: {String.fromCharCode(65 + it.yours)}. {qq.options[it.yours]}</p>}<p className="ex">{it.explanation}</p></div>; })()}
+                {open === it.id && (() => { const qq = qs?.find((x) => x.id === it.id); return <div className="gt-ex"><p className="qt"><Md t={qq?.text ?? ""} /></p>{qq && <p>Correct answer: <b>{String.fromCharCode(65 + it.correctIndex)}. <Md t={qq.options[it.correctIndex]} /></b></p>}{!it.right && it.yours != null && qq && <p>Your answer: {String.fromCharCode(65 + it.yours)}. <Md t={qq.options[it.yours]} /></p>}<p className="ex"><Md t={it.explanation} /></p></div>; })()}
               </div>
             ))}
           </div>
@@ -137,7 +140,7 @@ const CSS = `
 .gt-card{background:#fff;color:#13201A;border-radius:18px;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
 .gt-course{display:inline-block;background:#E6F4EE;color:#0B6E4F;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px}
 .gt-card h2{font-size:19px;line-height:1.45;margin:12px 0;font-weight:700}.gt-card pre{background:#0f1f1a;color:#d7f5e8;padding:14px;border-radius:10px;overflow:auto;font-size:13.5px;line-height:1.5;margin:0 0 12px}
-.gt-opts{display:grid;gap:10px}.gt-opt{display:flex;gap:12px;align-items:center;text-align:left;background:#F4F7F5;border:2px solid #E1E8E4;border-radius:12px;padding:12px 14px;font-size:15.5px;cursor:pointer;color:#13201A;transition:.15s}
+.gt-ic{font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(11,110,79,.1);padding:1px 6px;border-radius:5px;font-size:.92em}.gt-opts{display:grid;gap:10px}.gt-opt{display:flex;gap:12px;align-items:center;text-align:left;background:#F4F7F5;border:2px solid #E1E8E4;border-radius:12px;padding:12px 14px;font-size:15.5px;cursor:pointer;color:#13201A;transition:.15s}
 .gt-opt span{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #C9D5CF;display:grid;place-items:center;font-weight:700;font-size:13px}
 .gt-opt:hover{border-color:#0B6E4F}.gt-opt.on{background:#E6F4EE;border-color:#0B6E4F}.gt-opt.on span{background:#0B6E4F;color:#fff;border-color:#0B6E4F}
 .gt-dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:16px 0}.gt-dots button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:600;cursor:pointer}

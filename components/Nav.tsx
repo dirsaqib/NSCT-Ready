@@ -9,13 +9,13 @@ import SimFusionMark from "./SimFusionMark";
 
 type Item = [string, string]; // href, label or i18n key
 // Kept short on purpose: each role sees only what it needs. Other pages stay reachable from inside these.
-const STUDENT: Item[] = [["/dashboard", "Home"], ["/prepare", "Preparation"], ["/mock", "Mock tests"], ["/partb", "Part B practice"], ["/learn", "Study materials"], ["/mock-results", "Mock results"], ["/results", "My progress"], ["/profile", "nav.profile"]];
+const STUDENT: Item[] = [["/dashboard", "Home"], ["/prepare", "Preparation"], ["/mock", "Mock tests"], ["/partb", "Part B practice"], ["/learn", "Study materials"], ["/mock-results", "Mock results"], ["/report", "My result report"], ["/results", "My progress"], ["/profile", "nav.profile"]];
 const UNI: Item[] = [["/university", "Dashboard"], ["/insights", "Readiness insights"], ["/campus-results", "Campus results"], ["/group-report", "All campuses report"], ["/mock-results", "Mock results"], ["/result-reports", "Result reports"], ["/mock-analysis", "Mock analysis"], ["/partb-report", "Part B results"], ["/students", "Students"], ["/contribute", "Question bank"], ["/departments", "Departments"]];
 // Pages that are not in the menu but are opened from buttons inside it.
 const HIDDEN: Record<string, string[]> = {
   STUDENT: ["/test", "/register", "/mistakes", "/bookmarks", "/practice", "/plan", "/diagnostic", "/discuss", "/leaderboard", "/messages", "/pro"],
-  FOCAL: ["/admin/notices", "/labtests", "/discuss"],
-  ADMIN: ["/test", "/register", "/prepare", "/mock", "/partb", "/learn", "/results"],
+  FOCAL: ["/admin/notices", "/labtests", "/discuss", "/report"],
+  ADMIN: ["/test", "/register", "/prepare", "/mock", "/partb", "/learn", "/results", "/report"],
 };
 const PANELS: Record<string, { label: string; items: Item[] }[]> = {
   STUDENT: [{ label: "My NSCT", items: STUDENT }],

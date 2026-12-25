@@ -142,6 +142,7 @@ function Students() {
         <div className="card" style={{ marginTop: 16, borderColor: "var(--brand)" }}>
           <div className="row between"><h2 style={{ margin: 0 }}>{open.user.profile.fullName}</h2><button className="btn sec sm" onClick={() => setOpen(null)}>Close</button></div>
           <p className="sub">{open.user.profile.rollNumber} · {open.user.profile.program} · {open.user.email ?? open.user.phone}</p>
+          <p style={{ margin: "0 0 8px" }}><a className="btn sm" href={`/report?student=${open.user.profile.userId}`}>Open result report (weak courses and topics)</a></p>
           <form className="row" style={{ margin: "12px 0" }} onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); act(open.user.profile.userId, "edit", { edit: { rollNumber: String(f.get("roll")), section: String(f.get("section") || ""), extraTimePct: Number(f.get("extra") || 0) } }); }}>
             <label className="small">Roll number <input name="roll" type="text" defaultValue={open.user.profile.rollNumber} style={{ width: 160 }} /></label>
             <label className="small">Section <input name="section" type="text" defaultValue={open.user.profile.section ?? ""} style={{ width: 70 }} /></label>

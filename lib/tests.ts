@@ -103,17 +103,21 @@ async function pick(subject: Subject, n: number, opts: { topic?: string; difficu
   return shuffle(out.slice(0, n));
 }
 
+/** Which of a programme's Domain Core courses already have enough live questions to be in a paper. */
+export async function domainStatus(courses: Subject[]) {
+  const ready = await prisma.question.groupBy({ by: ["subject"], where: { subject: { in: courses }, status: "LIVE", scope: "NATIONAL", type: "SINGLE" }, _count: { _all: true } });
+  return courses.map((c) => ({ key: c, ready: (ready.find((r) => r.subject === c)?._count._all ?? 0) >= DOMAIN_PER_COURSE * 3 }));
+}
+export async function domainReady(courses: Subject[]) { return (await domainStatus(courses)).every((x) => x.ready); }
+
 /** The questions of one NSCT 2027 paper: a block per Computing Core course in HEC order, then a block per Domain
  *  Core course of the student's programme once that programme's bank is ready. */
-async function nsctPaper(counts: Record<string, number>, o: { program?: string | null; withDomain: boolean; secure?: boolean; universityId?: string | null; exclude: Set<string> }) {
+export async function nsctPaper(counts: Record<string, number>, o: { program?: string | null; withDomain: boolean; secure?: boolean; universityId?: string | null; exclude: Set<string> }) {
   const core = CORE.map((s) => [s.key, counts[s.key] ?? 0] as const).filter(([, n]) => n > 0);
   const other = Object.entries(counts).filter(([k, n]) => n > 0 && !CORE.some((s) => s.key === k)) as [Subject, number][];
   let domain: Subject[] = [];
   const paper = o.withDomain ? paperFor(o.program) : null;
-  if (paper) {
-    const ready = await prisma.question.groupBy({ by: ["subject"], where: { subject: { in: paper.courses }, status: "LIVE", scope: "NATIONAL", type: "SINGLE" }, _count: { _all: true } });
-    if (paper.courses.every((c) => (ready.find((r) => r.subject === c)?._count._all ?? 0) >= DOMAIN_PER_COURSE * 3)) domain = paper.courses;
-  }
+  if (paper && (await domainReady(paper.courses))) domain = paper.courses;
   const total = core.reduce((t, [, n]) => t + n, 0) + other.reduce((t, [, n]) => t + n, 0) + domain.length * DOMAIN_PER_COURSE;
   const need = levelNeed(total);
   const ids: string[] = [];

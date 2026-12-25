@@ -1,4 +1,5 @@
 "use client";
+import { PROGRAMME_CHOICES } from "@/lib/syllabus";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -54,7 +55,7 @@ function NewTest({ departments, onDone }: { departments: Dept[]; onDone: (id: st
     title: "", mode: "ONLINE_LAB" as "ONLINE_LAB" | "OFFLINE_LAN", departmentId: departments.length === 1 ? departments[0].id : "",
     opensAt: local(new Date(now.getTime() + 86400000)), closesAt: local(new Date(now.getTime() + 86400000 + 3 * 3600000)),
     durationMin: 60, lateJoinMin: 15, negativeMarking: 0, passMark: 50, programs: "", sections: "", semesters: "", ip: "",
-    paper: "draw" as "draw" | "pick", source: "DEPARTMENT" as "DEPARTMENT" | "NATIONAL" | "BOTH",
+    paper: "nsct" as "nsct" | "draw" | "pick", nsctProgram: "OWN", campusId: "", source: "DEPARTMENT" as "DEPARTMENT" | "NATIONAL" | "BOTH",
   });
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [picked, setPicked] = useState<string[]>([]);
@@ -62,17 +63,18 @@ function NewTest({ departments, onDone }: { departments: Dept[]; onDone: (id: st
   const set = (p: Partial<typeof f>) => setF({ ...f, ...p });
   const bank = useApi<{ questions: Q[] }>(f.paper === "pick" ? `/api/questions?view=department${f.departmentId ? `&departmentId=${f.departmentId}` : ""}&status=LIVE` : null, [f.paper, f.departmentId]);
   const dept = departments.find((d) => d.id === f.departmentId);
-  const total = f.paper === "pick" ? picked.length : Object.values(counts).reduce((s, n) => s + n, 0);
+  const campuses = [...new Map(departments.map((d) => [d.campus.id, d.campus])).values()];
+  const total = f.paper === "nsct" ? 65 : f.paper === "pick" ? picked.length : Object.values(counts).reduce((s, n) => s + n, 0);
 
   return (
     <form className="card" style={{ marginBottom: 16 }} onSubmit={async (e) => {
       e.preventDefault(); setMsg("");
       try {
         const r = await api<{ test: { id: string } }>("/api/labtests", { body: {
-          title: f.title, mode: f.mode, departmentId: f.departmentId || null, durationMin: Number(f.durationMin), lateJoinMin: Number(f.lateJoinMin),
+          title: f.title, mode: f.mode, departmentId: f.departmentId || null, durationMin: f.paper === "nsct" ? 120 : Number(f.durationMin), campusId: f.campusId || null, lateJoinMin: Number(f.lateJoinMin),
           opensAt: new Date(f.opensAt).toISOString(), closesAt: new Date(f.closesAt).toISOString(), negativeMarking: Number(f.negativeMarking), passMark: Number(f.passMark),
           programs: list(f.programs), sections: list(f.sections).map((s) => s.toUpperCase()), semesters: list(f.semesters), ipAllowlist: list(f.ip),
-          ...(f.paper === "pick" ? { questionIds: picked } : { source: f.source, counts }),
+          ...(f.paper === "pick" ? { questionIds: picked } : f.paper === "nsct" ? { nsctProgram: f.nsctProgram } : { source: f.source, counts }),
         } });
         onDone(r.test.id);
       } catch (er) { setMsg((er as Error).message); }
@@ -89,7 +91,8 @@ function NewTest({ departments, onDone }: { departments: Dept[]; onDone: (id: st
       <div className="grid g3">
         <label className="f">Title<input type="text" required value={f.title} onChange={(e) => set({ title: e.target.value })} placeholder="BSCS 7A NSCT pre-test" /></label>
         {departments.length > 1 && <label className="f">Department<select value={f.departmentId} onChange={(e) => set({ departmentId: e.target.value })}><option value="">Whole {departments.length ? "scope" : "university"}</option>{departments.map((d) => <option key={d.id} value={d.id}>{d.campus.name} · {d.name}</option>)}</select></label>}
-        <label className="f">Minutes<input type="number" min={5} max={300} value={f.durationMin} onChange={(e) => set({ durationMin: Number(e.target.value) })} /></label>
+        {campuses.length > 1 && <label className="f">Campus<select value={f.campusId} onChange={(e) => set({ campusId: e.target.value })}><option value="">All campuses</option>{campuses.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>}
+        <label className="f">Minutes<input type="number" min={5} max={300} disabled={f.paper === "nsct"} value={f.paper === "nsct" ? 120 : f.durationMin} onChange={(e) => set({ durationMin: Number(e.target.value) })} /></label>
         <label className="f">Window opens<input type="datetime-local" required value={f.opensAt} onChange={(e) => set({ opensAt: e.target.value })} /></label>
         <label className="f">Window closes<input type="datetime-local" required value={f.closesAt} onChange={(e) => set({ closesAt: e.target.value })} /></label>
         <label className="f">No new starts after (minutes)<input type="number" min={0} max={120} value={f.lateJoinMin} onChange={(e) => set({ lateJoinMin: Number(e.target.value) })} /></label>
@@ -110,10 +113,21 @@ function NewTest({ departments, onDone }: { departments: Dept[]; onDone: (id: st
       )}
       <h3>Paper</h3>
       <div className="row" style={{ marginBottom: 8 }}>
+        <label className="check" style={{ padding: 0 }}><input type="radio" checked={f.paper === "nsct"} onChange={() => set({ paper: "nsct" })} /><span>Full NSCT Part A paper (recommended)</span></label>
         <label className="check" style={{ padding: 0 }}><input type="radio" checked={f.paper === "draw"} onChange={() => set({ paper: "draw" })} /><span>Draw at random per subject</span></label>
         <label className="check" style={{ padding: 0 }}><input type="radio" checked={f.paper === "pick"} onChange={() => set({ paper: "pick" })} /><span>Pick questions from our department bank</span></label>
       </div>
-      {f.paper === "draw" ? (
+      {f.paper === "nsct" ? (
+        <div className="card flat">
+          <label className="f" style={{ maxWidth: 420 }}>Programme
+            <select value={f.nsctProgram} onChange={(e) => set({ nsctProgram: e.target.value, programs: e.target.value === "OWN" ? "" : e.target.value })}>
+              <option value="OWN">Each student gets the paper of their own programme (recommended)</option>
+              {PROGRAMME_CHOICES.map((x) => <option key={x}>{x}</option>)}
+            </select>
+          </label>
+          <p className="small muted" style={{ marginBottom: 0 }}>The paper has the same shape as the real NSCT Part A: 5 questions from each of the ten Computing Core courses, then 5 from each of the three Domain Core courses of this programme. 65 questions, 2 hours, one best answer each, no negative marking. With "own programme" one test serves a whole campus: every student gets the Section II of their own programme, taken from the programme on their profile. A student whose programme has no Section II bank yet gets Section I only, with a shorter time. Choose a campus above to limit the test to that campus. To let students sit it from home, leave the network field below empty and share the access code.</p>
+        </div>
+      ) : f.paper === "draw" ? (
         <>
           <label className="f" style={{ maxWidth: 360 }}>Draw from<select value={f.source} onChange={(e) => set({ source: e.target.value as typeof f.source })}><option value="DEPARTMENT">Our department bank</option><option value="NATIONAL">National NSCT bank</option><option value="BOTH">Both</option></select></label>
           <div className="grid g5" style={{ marginTop: 8 }}>{SUBJECTS.map((s) => <label key={s.key} className="f">{s.short}<input type="number" min={0} max={100} value={counts[s.key] ?? 0} onChange={(e) => setCounts({ ...counts, [s.key]: Number(e.target.value) })} /></label>)}</div>

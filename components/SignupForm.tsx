@@ -1,10 +1,11 @@
 "use client";
+import { PROGRAMME_CHOICES } from "@/lib/syllabus";
 import { useEffect, useMemo, useState } from "react";
 import SearchSelect from "./SearchSelect";
 import { AKA } from "./universityAka";
 
 // Bachelor computing programs offered in Pakistan.
-const PROGRAMS = ["BS Artificial Intelligence", "BS Bioinformatics", "BS Computer Science", "BS Computer Engineering", "BS Cyber Security", "BS Data Science", "BS Information Systems", "BS Information Technology", "BS Multimedia and Gaming (Computer Games Development)", "BS Software Engineering"];
+const PROGRAMS = PROGRAMME_CHOICES;
 // Common names of computing departments in Pakistani universities, offered as suggestions.
 const COMMON_DEPTS = ["Computer Science", "Software Engineering", "Information Technology", "Computer Science and Information Technology", "Computing", "Artificial Intelligence", "Data Science", "Artificial Intelligence and Data Science", "Cyber Security", "Computer Engineering", "Information Systems", "Bioinformatics", "Computer Games Development", "Creative Technologies", "Electrical and Computer Engineering"];
 type Campus = { id: string; name: string; departments: { id: string; name: string; programs: string[] }[] };

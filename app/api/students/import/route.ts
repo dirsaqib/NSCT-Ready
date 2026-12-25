@@ -9,6 +9,7 @@ import { notify } from "@/lib/notify";
 import { normalisePhone } from "@/lib/otp";
 import { hashPassword, tempPassword } from "@/lib/password";
 import { normRoll } from "@/lib/register";
+import { programmeName } from "@/lib/syllabus";
 
 /**
  * Bulk upload students from Excel or a Moodle user export (CSV saved as .xlsx).
@@ -58,7 +59,11 @@ export const POST = handle(async (req: Request) => {
       const phoneRaw = col(row, "phone", "mobile");
       const phone = phoneRaw ? normalisePhone(phoneRaw) : null;
       const campus = campuses.find((c) => c.name.toLowerCase() === col(row, "campus").toLowerCase()) ?? (campuses.length === 1 ? campuses[0] : undefined);
-      const program = col(row, "program");
+      const programRaw = col(row, "program");
+      // The programme decides which Section II questions a student gets, so it is saved under its standard name.
+      const program = programmeName(programRaw) ?? programRaw;
+      if (!programRaw) warnings.push({ row: r, name, rollNumber: roll, note: "No program given. This student will get Section I only until a program is set. Add a program column and upload again." });
+      else if (!programmeName(programRaw)) warnings.push({ row: r, name, rollNumber: roll, note: `The program "${programRaw}" is not one of the NSCT computing programmes we know, so this student will get Section I only. Use a name such as BS Computer Science, BS Software Engineering or BS Information Technology.` });
       const allDepts = campuses.flatMap((c) => c.departments);
       // A department focal person can only add students to their own department.
       const dept = u.departmentId && u.role !== "ADMIN"

@@ -1,7 +1,7 @@
 // Student journey: game-style preparation levels, the three fixed mocks, and guidance after each mock.
 import { prisma } from "./db";
-import { DOMAIN, SUBJECTS, paperFor } from "./syllabus";
-import { usedSeconds } from "./tests";
+import { BLUEPRINTS, DOMAIN, DOMAIN_PER_COURSE, DURATION_SEC, SUBJECTS, paperFor, programmeName } from "./syllabus";
+import { domainStatus, usedSeconds } from "./tests";
 import type { Subject } from "@prisma/client";
 
 export const RANKS: [number, string][] = [[0, "Beginner"], [500, "Explorer"], [2000, "Achiever"], [5000, "Pro"], [10000, "NSCT Master"]];
@@ -104,5 +104,22 @@ export async function activity(userId: string) {
     },
     attempts: attempts.map((a) => ({ ...a, minutes: Math.round(usedSeconds(a, a.total) / 60) })),
     videos: videos.map((v) => ({ at: v.createdAt, video: vids.find((x) => x.id === v.target) ?? null })),
+  };
+}
+
+/** What a student's mock paper will contain, so it can be shown before they start. Follows the real NSCT 2027 Part A. */
+export async function mockPlan(userId: string) {
+  const profile = await prisma.profile.findUnique({ where: { userId }, select: { program: true } });
+  const paper = paperFor(profile?.program);
+  const sectionOne = (Object.values(BLUEPRINTS.MOCK) as (number | undefined)[]).reduce<number>((a, b) => a + (b ?? 0), 0);
+  const status = paper ? await domainStatus(paper.courses) : [];
+  const ready = status.length > 0 && status.every((x) => x.ready);
+  const sectionTwo = ready && paper ? paper.courses.length * DOMAIN_PER_COURSE : 0;
+  const questions = sectionOne + sectionTwo;
+  return {
+    program: profile?.program ?? null, standardName: programmeName(profile?.program), recognised: !!paper,
+    courses: status.map((x) => ({ ...x, name: DOMAIN.find((d) => d.key === x.key)?.name ?? x.key })),
+    sectionOne, sectionTwo, sectionTwoReady: ready,
+    questions, minutes: ready ? 120 : Math.round((DURATION_SEC.MOCK ?? 5400) / 60),
   };
 }

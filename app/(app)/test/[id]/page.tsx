@@ -197,7 +197,9 @@ export default function TestPage({ params }: { params: { id: string } }) {
     <div className="card" style={{ maxWidth: 560, margin: "40px auto", textAlign: "center" }}>
       <h1>Test submitted</h1>
       <p>{a.label} has been submitted. Your department will release the results. You will get a notification.</p>
-      <Link className="btn" href="/dashboard">Back to dashboard</Link>
+      {a.type === "LAB_TEST" || a.type === "MOCK" ? <p className="small muted">The real NSCT has a second part. Part B is a 30-minute prompt-writing task that follows Part A in the same sitting.</p> : null}
+      {a.type === "LAB_TEST" || a.type === "MOCK" ? <p><Link className="btn" href="/partb">Start Part B now (30 minutes)</Link></p> : null}
+      <Link className="btn sec" href="/dashboard">Back to dashboard</Link>
     </div>
   );
   if (a.submitted) return <>{autoMsg && <div className="notice bad" style={{ marginBottom: 12 }}>{autoMsg} Your score counts the questions you answered.</div>}<Report a={a} /></>;
@@ -360,6 +362,7 @@ function Report({ a }: { a: Attempt }) {
       <div className="top"><div><h1>Your result</h1><p className="sub">{a.label ?? a.type.replace("_", " ")}</p></div>
         <div className="row">
           {canCert && !cert && <button className="btn sec" onClick={async () => { try { setCert(await api(`/api/tests/${a.id}/certificate`, { method: "POST" })); } catch (e) { setCertErr((e as Error).message); } }}>Get certificate</button>}
+          {a.type === "MOCK" && <Link className="btn acc" href="/partb">Now Part B (30 min)</Link>}
           {a.type === "MOCK" && <Link className="btn acc" href="/mock">What to study next</Link>}
           {a.type === "PRACTICE" && <Link className="btn acc" href="/prepare">Next level</Link>}
           <Link className="btn sec" href="/dashboard">Dashboard</Link>

@@ -1,4 +1,5 @@
 // Shared helpers for self-registration and proof files.
+import { campusKey } from "@/lib/campusNames";
 import { prisma } from "./db";
 import { createHmac } from "crypto";
 import { HttpError } from "./errors";
@@ -111,9 +112,11 @@ export async function linkByProgram(universityId: string) {
 
 export async function matchPlace(universityId: string, campusName: string, departmentName: string, program?: string) {
   const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const group = (await prisma.university.findUnique({ where: { id: universityId }, select: { groupName: true } }))?.groupName;
   const campuses = await prisma.campus.findMany({ where: { universityId }, select: { id: true, name: true, city: true, departments: { select: { id: true, name: true } } } });
   const cn = norm(campusName);
-  const campus = campuses.find((c) => norm(c.name) === cn) ?? campuses.find((c) => cn && (norm(c.name).includes(cn) || cn.includes(norm(c.name)) || (c.city && norm(c.city) === cn)));
+  const ck = campusKey(campusName, group);
+  const campus = campuses.find((c) => norm(c.name) === cn) ?? campuses.find((c) => ck && campusKey(c.name, group) === ck) ?? campuses.find((c) => cn && (norm(c.name).includes(cn) || cn.includes(norm(c.name)) || (c.city && norm(c.city) === cn)));
   const dn = norm(departmentName);
   const pool = campus ? [campus, ...campuses.filter((c) => c !== campus)] : campuses;
   let department: { id: string; campusId: string } | undefined;

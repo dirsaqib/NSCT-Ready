@@ -189,6 +189,7 @@ model User {
   passwordHash     String?       // scrypt, see lib/password.ts
   mustChangePassword Boolean     @default(false)
   designation      String?       // focal persons: job title at the university
+  groupWide        Boolean       @default(false) // focal person who may see every campus and affiliated college of the university group
   createdAt        DateTime      @default(now())
 
   uploads       Upload[]
@@ -271,6 +272,7 @@ model University {
   province String?
   sector   String?          // Public | Private
   listed   Boolean          @default(true) // false = typed by a user at sign-up, waiting for the super admin to check
+  groupName String?         // e.g. "Air University": campuses and affiliated colleges listed as separate rows share one group
   users    User[]
   campuses Campus[]
   profiles Profile[]
@@ -923,6 +925,7 @@ model LabTest {
   sections         String[]                  // empty = all sections
   semesters        String[]
   shuffle          Boolean    @default(true)
+  ownProgramme     Boolean    @default(false) // every student gets the NSCT paper of their own programme, made when they start
   negativeMarking  Float      @default(0)
   passMark         Int        @default(50)
   resultsReleased  Boolean    @default(false)

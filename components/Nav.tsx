@@ -10,7 +10,7 @@ import SimFusionMark from "./SimFusionMark";
 type Item = [string, string]; // href, label or i18n key
 // Kept short on purpose: each role sees only what it needs. Other pages stay reachable from inside these.
 const STUDENT: Item[] = [["/dashboard", "Home"], ["/prepare", "Preparation"], ["/mock", "Mock tests"], ["/partb", "Part B practice"], ["/learn", "Study materials"], ["/mock-results", "Mock results"], ["/results", "My progress"], ["/profile", "nav.profile"]];
-const UNI: Item[] = [["/university", "Dashboard"], ["/insights", "Readiness insights"], ["/mock-results", "Mock results"], ["/result-reports", "Result reports"], ["/mock-analysis", "Mock analysis"], ["/partb-report", "Part B results"], ["/students", "Students"], ["/contribute", "Question bank"], ["/departments", "Departments"]];
+const UNI: Item[] = [["/university", "Dashboard"], ["/insights", "Readiness insights"], ["/campus-results", "Campus results"], ["/group-report", "All campuses report"], ["/mock-results", "Mock results"], ["/result-reports", "Result reports"], ["/mock-analysis", "Mock analysis"], ["/partb-report", "Part B results"], ["/students", "Students"], ["/contribute", "Question bank"], ["/departments", "Departments"]];
 // Pages that are not in the menu but are opened from buttons inside it.
 const HIDDEN: Record<string, string[]> = {
   STUDENT: ["/test", "/register", "/mistakes", "/bookmarks", "/practice", "/plan", "/diagnostic", "/discuss", "/leaderboard", "/messages", "/pro"],
@@ -28,7 +28,7 @@ const PANELS: Record<string, { label: string; items: Item[] }[]> = {
   EMPLOYER: [{ label: "Employer portal", items: [["/employer", "Find talent"]] }],
   SPONSOR: [{ label: "Sponsor portal", items: [["/sponsor", "Impact dashboard"]] }],
   ADMIN: [
-    { label: "Super admin panel", items: [["/admin/analytics", "Analytics"], ["/admin/approvals", "Focal person approvals"], ["/admin/users", "Users and passwords"], ["/students", "All students"], ["/mock-results", "Mock results"], ["/result-reports", "Result reports"], ["/mock-analysis", "Mock analysis"], ["/partb-report", "Part B results"], ["/admin/logs", "System logs"], ["/admin/messages", "Website chat messages"], ["/admin/uploads", "Student uploads"], ["/admin/audit", "Audit log"], ["/admin/drilldown", "Drill down"], ["/admin/live", "Live activity"], ["/admin/structure", "Universities and campuses"], ["/university", "University view"], ["/admin/questions", "Question bank"], ["/admin/generate", "AI question generator"], ["/admin/videos", "Study videos"], ["/admin/tests", "Tests and schedule"], ["/labtests", "Lab tests"], ["/contribute", "Upload questions"], ["/admin/content", "Lessons, FAQ, surveys, events"], ["/admin/notices", "Announcements"], ["/admin/business", "Business and payments"], ["/admin/support", "Support and re-checks"], ["/admin/settings", "Settings"]] },
+    { label: "Super admin panel", items: [["/admin/analytics", "Analytics"], ["/admin/approvals", "Focal person approvals"], ["/admin/users", "Users and passwords"], ["/students", "All students"], ["/mock-results", "Mock results"], ["/result-reports", "Result reports"], ["/mock-analysis", "Mock analysis"], ["/partb-report", "Part B results"], ["/admin/logs", "System logs"], ["/admin/messages", "Website chat messages"], ["/admin/uploads", "Student uploads"], ["/admin/audit", "Audit log"], ["/admin/drilldown", "Drill down"], ["/admin/live", "Live activity"], ["/admin/structure", "Universities and campuses"], ["/admin/campus-cleanup", "Campus cleanup and groups"], ["/group-report", "All campuses report"], ["/university", "University view"], ["/admin/questions", "Question bank"], ["/admin/generate", "AI question generator"], ["/admin/videos", "Study videos"], ["/admin/tests", "Tests and schedule"], ["/labtests", "Lab tests"], ["/contribute", "Upload questions"], ["/admin/content", "Lessons, FAQ, surveys, events"], ["/admin/notices", "Announcements"], ["/admin/business", "Business and payments"], ["/admin/support", "Support and re-checks"], ["/admin/settings", "Settings"]] },
     { label: "Preview", items: [["/dashboard", "Student view"]] },
   ],
 };
@@ -46,8 +46,12 @@ export default function Nav({ role }: { role: string }) {
     if (!allowed.some((a) => p === a || p.startsWith(a + "/"))) r.replace(HOME[role] ?? "/dashboard");
   }, [p, role]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    const f = () => api<{ unread: number }>("/api/notifications").then((x) => setUnread(x.unread)).catch(() => {});
-    f(); const id = setInterval(f, 60000); return () => clearInterval(id);
+    // Checked every 5 minutes and only while the tab is visible, so many open tabs do not keep the database busy.
+    const f = () => { if (document.hidden) return; api<{ unread: number }>("/api/notifications").then((x) => setUnread(x.unread)).catch(() => {}); };
+    const vis = () => { if (!document.hidden) f(); };
+    f(); const id = setInterval(f, 300000);
+    document.addEventListener("visibilitychange", vis);
+    return () => { clearInterval(id); document.removeEventListener("visibilitychange", vis); };
   }, []);
   const link = ([href, label]: Item) => (
     <Link key={href} href={href} className={p === href || p.startsWith(href + "/") ? "on" : ""}>

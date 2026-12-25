@@ -1,9 +1,10 @@
 "use client";
+import { PROGRAMME_CHOICES, paperFor } from "@/lib/syllabus";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { api } from "./api";
 
-const PROGRAMS = ["BS Computer Science", "BS Software Engineering", "BS Information Technology", "BS Artificial Intelligence", "BS Data Science", "BS Cyber Security", "BS Computer Games Development", "BS Bioinformatics", "Other computing program"];
+const PROGRAMS = PROGRAMME_CHOICES;
 type Campus = { id: string; name: string; departments: { id: string; name: string; programs: string[] }[] };
 type P = {
   fullName: string; universityId: string; campusId: string; departmentId: string; program: string; semester: string; section: string; rollNumber: string;
@@ -65,7 +66,7 @@ export default function ProfileForm({ after }: { after: string }) {
         <label className="f">Department<select value={p.departmentId} onChange={set("departmentId")}><option value="">Select</option>{depts.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</select></label>
       </div>
       <div className="grid g2">
-        <label className="f">Program<select required value={p.program} onChange={set("program")}><option value="">Select</option>{programs.map((x) => <option key={x}>{x}</option>)}</select></label>
+        <label className="f">Program<select required value={p.program} onChange={set("program")}><option value="">Select</option>{(p.program && !programs.includes(p.program) ? [p.program, ...programs] : programs).map((x) => <option key={x}>{x}</option>)}</select>{p.program && !paperFor(p.program) && <span className="tiny" style={{ color: "var(--bad, #C2453A)" }}>We could not match this to a computing programme, so your mock will not have Section II. Choose your programme from the list.</span>}</label>
         <label className="f">Roll number<input type="text" required value={p.rollNumber} onChange={set("rollNumber")} placeholder="As on your university card" /></label>
       </div>
       <div className="grid g3">

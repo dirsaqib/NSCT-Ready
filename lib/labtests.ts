@@ -6,7 +6,8 @@ import { prisma } from "./db";
 import { HttpError } from "./errors";
 import { profileScope, type SessionUser } from "./auth";
 import { shuffle } from "./scoring";
-import { gradeChoice } from "./tests";
+import { gradeChoice, nsctPaper } from "./tests";
+import { BLUEPRINTS, MIN_PER_QUESTION, paperFor } from "./syllabus";
 import { getSetting } from "./settings";
 
 export const STAFF_LAB_ROLES = ["HOD", "CAMPUS_ADMIN", "FOCAL", "CHAIR", "ADMIN"] as const;
@@ -37,6 +38,8 @@ export const LabTestInput = z.object({
   questionIds: z.array(z.string()).max(300).optional(),
   source: z.enum(["DEPARTMENT", "NATIONAL", "BOTH"]).default("DEPARTMENT"),
   counts: z.record(z.string(), z.number().int().min(0).max(100)).optional(),
+  // NSCT 2027 Part A paper for one programme: Section I (ten Computing Core courses) plus that programme's Section II.
+  nsctProgram: z.string().max(80).optional(),
 }).refine((d) => d.closesAt > d.opensAt, { message: "Closing time must be after opening time." });
 
 /** Which questions a staff member may put on a lab paper. */
@@ -57,7 +60,22 @@ export async function createLabTest(u: SessionUser, raw: unknown) {
   const campusId = scope.campusId ?? d.campusId ?? null;
 
   let ids: string[] = [];
-  if (d.questionIds?.length) {
+  let durationMin = d.durationMin;
+  let programs = d.programs;
+  const own = d.nsctProgram === "OWN";
+  if (own) {
+    // One test for a whole campus: each student gets the Part A paper of their own programme when they start.
+    if (d.mode !== "ONLINE_LAB") throw new HttpError(400, "A paper that follows each student's programme needs the online mode. For the offline lab server choose one programme.");
+    durationMin = 120;
+  } else if (d.nsctProgram) {
+    // Same shape as the real test: 5 questions per Computing Core course and 5 per Domain Core course, 2 hours, no negative marking.
+    if (!paperFor(d.nsctProgram)) throw new HttpError(400, "Choose a computing programme.");
+    const paper = await nsctPaper(BLUEPRINTS.MOCK as Record<string, number>, { program: d.nsctProgram, withDomain: true, secure: false, universityId: null, exclude: new Set() });
+    if (!paper.sectionTwo) throw new HttpError(409, `The Section II question bank for ${d.nsctProgram} is not ready yet, so a full NSCT paper cannot be made. Use "Draw at random per subject" for Section I only.`);
+    ids = paper.ids;
+    durationMin = Math.round(paper.total * MIN_PER_QUESTION);
+    if (!programs.length) programs = [d.nsctProgram];
+  } else if (d.questionIds?.length) {
     const ok = await prisma.question.findMany({ where: { id: { in: d.questionIds }, ...paperPoolWhere(u, "BOTH", departmentId) }, select: { id: true } });
     if (ok.length !== d.questionIds.length) throw new HttpError(400, "Some chosen questions are not available to your department.");
     ids = d.questionIds;
@@ -77,9 +95,9 @@ export async function createLabTest(u: SessionUser, raw: unknown) {
   return prisma.labTest.create({
     data: {
       title: d.title, mode: d.mode, universityId, campusId, departmentId, createdById: u.id, questionIds: ids,
-      durationMin: d.durationMin, opensAt: d.opensAt, closesAt: d.closesAt, lateJoinMin: d.lateJoinMin,
-      ipAllowlist: d.ipAllowlist.map((x) => x.trim()).filter(Boolean), programs: d.programs, sections: d.sections, semesters: d.semesters,
-      shuffle: d.shuffle, negativeMarking: d.negativeMarking, passMark: d.passMark,
+      durationMin, opensAt: d.opensAt, closesAt: d.closesAt, lateJoinMin: d.lateJoinMin,
+      ipAllowlist: d.ipAllowlist.map((x) => x.trim()).filter(Boolean), programs, sections: d.sections, semesters: d.semesters,
+      ownProgramme: own, shuffle: d.shuffle, negativeMarking: d.nsctProgram ? 0 : d.negativeMarking, passMark: d.passMark,
       accessCode: newAccessCode(), packageSecret: crypto.randomBytes(32).toString("base64"),
     },
   });
@@ -141,6 +159,11 @@ export async function labStartCheck(userId: string, labTestId: string, accessCod
   const p = await prisma.profile.findFirst({ where: { userId, ...rosterWhere(t) } });
   if (!p) throw new HttpError(403, "You are not on the list for this test.");
   if (await prisma.attempt.count({ where: { userId, labTestId: t.id } })) throw new HttpError(409, "You have already started this test. Ask the invigilator if you were disconnected.");
+  if (t.ownProgramme) {
+    // The student's own programme decides Section II. Without a recognised programme the paper has Section I only.
+    const paper = await nsctPaper(BLUEPRINTS.MOCK as Record<string, number>, { program: p.program, withDomain: true, secure: false, universityId: null, exclude: new Set() });
+    return { test: t, ids: paper.ids, durationMin: (paper.sectionTwo ? 120 : Math.round((paper.total * 120) / 65)) + t.extraMin };
+  }
   return { test: t, ids: t.shuffle ? shuffle(t.questionIds) : t.questionIds, durationMin: t.durationMin + t.extraMin };
 }
 
@@ -158,7 +181,7 @@ export async function monitor(t: LabTest) {
     const state = !a ? "NOT_STARTED" : a.submittedAt ? "SUBMITTED" : a.lastSavedAt && now - a.lastSavedAt.getTime() > 90000 ? "DISCONNECTED" : "IN_PROGRESS";
     return {
       userId: r.userId, name: r.fullName, roll: r.rollNumber, section: r.section, program: r.program, state,
-      attemptId: a?.id ?? null, seat: a?.seat ?? null, ip: a?.ip ?? null, answered, total: t.questionIds.length,
+      attemptId: a?.id ?? null, seat: a?.seat ?? null, ip: a?.ip ?? null, answered, total: t.ownProgramme ? 65 : t.questionIds.length,
       tabSwitches: a?.tabSwitches ?? 0, fullscreenExits: a?.fullscreenExits ?? 0, flags: a?.flags ?? [],
       score: a?.submittedAt ? a.score : null, endsAt: a?.endsAt ?? null, lastSavedAt: a?.lastSavedAt ?? null,
     };

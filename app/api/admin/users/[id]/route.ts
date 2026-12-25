@@ -42,6 +42,7 @@ const Patch = z.object({
   reset2fa: z.boolean().optional(),
   resetPassword: z.boolean().optional(),
   proUntil: z.string().datetime().nullable().optional(),
+  groupWide: z.boolean().optional(),
 });
 
 /** Assign a role and its place in the hierarchy, approve or block, reset two-factor, grant Pro. */

@@ -29,7 +29,8 @@ The platform follows the HEC and ETC framework for NSCT 2027 (computer based tes
 - Every question carries a cognitive level (Understand, Apply, Analyse, Evaluate), a graduate attribute (GA2 to GA5) and a competency. No recall questions
 - The 2027 question bank is in `seed/questions27-<COURSE>.json` and is loaded by `prisma/seed.ts` on every deploy. Older questions stay in the database but are retired from papers
 - Mock papers are built by `nsctPaper` in `lib/tests.ts`. Section II is added to a mock only when all three courses of the programme have enough live questions
-- Section II bank so far: Computer Science (TOA, CA, PDC), Software Engineering (SCD, SQE, SRE), Artificial Intelligence (ML, DL, NLP) and Data Mining from the Data Science paper. A student sees the Domain Core courses of their own programme in Preparation (`preparation` in `lib/student.ts`) as soon as those courses have live questions
+- Section II bank so far: Computer Science (TOA, CA, PDC), Software Engineering (SCD, SQE, SRE), Artificial Intelligence (ML, DL, NLP), Data Science (DM, DV, BDA), Information Technology (WT, DBA, SNA), Multimedia and Gaming (MM, GDD, VPT), Bioinformatics (EB, BIO, GEN), Cyber Security (NS, SSD, DF), Information Systems (SA, ERP, MIS) and Computer Engineering (CA, DLD, SS). A student sees the Domain Core courses of their own programme in Preparation (`preparation` in `lib/student.ts`) as soon as those courses have live questions
+- Lab tests (focal person, HOD, campus admin) can use a full NSCT Part A paper for one programme: 5 questions from each of the ten Computing Core courses and 5 from each of the three Domain Core courses of that programme, 65 questions, 120 minutes, no negative marking. A campus can be chosen so only its students are eligible. The portal refuses the paper until the programme's Section II bank is ready.
 - Part B practice (`/partb`): one scenario, 30 minutes, one prompt of 300 to 600 words, marked on five criteria out of 100. AI marking needs `ANTHROPIC_API_KEY` and can be switched off with `PARTB_AI_MARKING=off`. `PARTB_AI_DAILY` sets the marked attempts per student per day (default 3)
 - Reports: students see a skills profile by level, attribute and competency. Staff see a Graduate attributes tab in Result reports and Part B results
 
@@ -163,3 +164,5 @@ prisma/           schema and seed
 components/       UI kit, charts, question editor, navigation
 scripts/          set-role
 ```
+- Programme names: sign-up, profile and bulk upload use one list (`PROGRAMME_CHOICES` in `lib/syllabus.ts`). Bulk upload saves the standard programme name and warns about rows whose programme is missing or unknown, because the programme decides which Section II questions a student gets. The mock page shows each student their own paper (`mockPlan` in `lib/student.ts`).
+- All campuses report: universities share a `groupName` (Air University and affiliated colleges). A focal person marked `groupWide` by the super admin sees every campus in one report and Excel download (`/group-report`). Campus names are normalised through `lib/campusNames.ts`, and the super admin can merge duplicate campuses at `/admin/campus-cleanup`.

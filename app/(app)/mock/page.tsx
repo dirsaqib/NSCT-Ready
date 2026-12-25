@@ -2,11 +2,12 @@
 import Link from "next/link";
 import StartButton from "@/components/StartButton";
 import { Page, useApi, Loading, fmtDate } from "@/components/ui";
-import { BLUEPRINTS, DURATION_SEC, SUBJECTS } from "@/lib/syllabus";
+import { BLUEPRINTS, SUBJECTS } from "@/lib/syllabus";
 
 type M = { n: number; unlocked: boolean; attempts: number; best: number | null; last: { id: string; score: number; submittedAt: string } | null };
 type G = { key: string; name: string; weight: number; acc: number; gain: number; topics: string[] };
-type Data = { mocks: M[]; latest: { attemptId: string; label: string; score: number; subjects: G[]; study: G[]; skip: G[] } | null; uniQuestions: number };
+type Plan = { program: string | null; standardName: string | null; recognised: boolean; courses: { key: string; name: string; ready: boolean }[]; sectionOne: number; sectionTwo: number; sectionTwoReady: boolean; questions: number; minutes: number };
+type Data = { plan: Plan; mocks: M[]; latest: { attemptId: string; label: string; score: number; subjects: G[]; study: G[]; skip: G[] } | null; uniQuestions: number };
 
 const LEVEL = ["", "Paper 1", "Paper 2", "Paper 3"];
 const tone = (p: number) => (p >= 90 ? "var(--brand)" : p >= 70 ? "#B7791F" : "var(--bad, #C2453A)");
@@ -14,10 +15,20 @@ const tone = (p: number) => (p >= 90 ? "var(--brand)" : p >= 70 ? "#B7791F" : "v
 /** Mock 1, 2 and 3: papers on the NSCT 2027 pattern, with clear guidance on what to study after each. */
 export default function Mocks() {
   const { data, error } = useApi<Data>("/api/me/mocks");
-  const total = Object.values(BLUEPRINTS.MOCK).reduce((a, b) => a + (b ?? 0), 0);
   if (!data) return <Page title="Mock tests"><Loading error={error} /></Page>;
+  const plan = data.plan;
   return (
-    <Page title="Mock tests" sub={`Three papers on the NSCT 2027 pattern. Section I has ${total} questions from the ten Computing Core courses in ${Math.round((DURATION_SEC.MOCK ?? 5400) / 60)} minutes. Finish one to open the next. Target: 70% or more.`}>
+    <Page title="Mock tests" sub={`Three papers on the NSCT 2027 pattern. Each paper has ${plan.questions} questions in ${plan.minutes} minutes. Finish one to open the next. Target: 70% or more.`}>
+      <div className="card" style={{ marginBottom: 16, borderColor: plan.sectionTwoReady ? "var(--brand)" : "#B7791F" }}>
+        <h3 style={{ marginTop: 0 }}>Your paper{plan.standardName ? `: ${plan.standardName}` : ""}</h3>
+        <p className="small" style={{ margin: "4px 0" }}><b>Section I</b> has {plan.sectionOne} questions, five from each of the ten Computing Core courses.</p>
+        {plan.sectionTwoReady
+          ? <p className="small" style={{ margin: "4px 0" }}><b>Section II</b> has {plan.sectionTwo} questions, five from each of your three Domain Core courses: {plan.courses.map((c) => c.name).join(", ")}. This is the same shape as the real Part A on 23 and 24 January 2027: {plan.questions} questions, {plan.minutes} minutes, one correct answer each, no negative marking.</p>
+          : plan.recognised
+            ? <p className="small" style={{ margin: "4px 0" }}><b>Section II</b> for your programme is still being added ({plan.courses.filter((c) => !c.ready).map((c) => c.name).join(", ")}). Until it is ready your mock has Section I only: {plan.questions} questions in {plan.minutes} minutes. It will switch to the full {plan.sectionOne + 15} question paper by itself.</p>
+            : <p className="small" style={{ margin: "4px 0", color: "var(--bad, #C2453A)" }}>We could not tell your programme{plan.program ? ` from "${plan.program}"` : ""}, so you only get Section I. <Link href="/profile">Choose your programme in your profile</Link> to get the Section II questions of your own programme.</p>}
+        <p className="tiny muted" style={{ margin: "6px 0 0" }}>Part B of the real test is a separate 30-minute prompt-writing task. Practise it under <Link href="/partb">Part B practice</Link>.</p>
+      </div>
       <div className="big3">
         {data.mocks.map((m) => (
           <div key={m.n} className="card" style={{ opacity: m.unlocked ? 1 : 0.6 }}>
@@ -25,7 +36,7 @@ export default function Mocks() {
             {m.best == null
               ? <p className="small muted" style={{ margin: "4px 0 10px" }}>{m.unlocked ? "Not taken yet." : `Opens after you finish Mock ${m.n - 1}.`}</p>
               : <p className="small" style={{ margin: "4px 0 10px" }}>Best <b style={{ color: tone(m.best) }}>{m.best}%</b> · {m.attempts} attempt{m.attempts > 1 ? "s" : ""}{m.last ? ` · last ${fmtDate(m.last.submittedAt)}` : ""}</p>}
-            {m.unlocked && <StartButton type="MOCK" mockNo={m.n} label={m.best == null ? `Start Mock ${m.n}` : "Take it again"} className={m.best == null ? "btn" : "btn sec"} confirmText={`Mock ${m.n}: ${Math.round((DURATION_SEC.MOCK ?? 5400) / 60)} minutes, timed. Find a quiet place. Start now?`} />}
+            {m.unlocked && <StartButton type="MOCK" mockNo={m.n} label={m.best == null ? `Start Mock ${m.n}` : "Take it again"} className={m.best == null ? "btn" : "btn sec"} confirmText={`Mock ${m.n}: ${plan.questions} questions, ${plan.minutes} minutes, timed. Find a quiet place. Start now?`} />}
             {m.last && <Link className="small" style={{ marginTop: 8 }} href={`/test/${m.last.id}`}>See answers and explanations</Link>}
           </div>
         ))}

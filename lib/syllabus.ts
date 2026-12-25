@@ -106,6 +106,18 @@ export function paperFor(program: string | null | undefined): (typeof PROGRAMMES
   return PROGRAMMES.find((x) => x.code === code) ?? null;
 }
 
+/** The programme names a student or a focal person can choose. One list for sign-up, profile and bulk upload. */
+export const PROGRAMME_CHOICES: string[] = [
+  "BS Artificial Intelligence", "BS Bioinformatics", "BS Computer Science", "BS Computer Engineering", "BS Cyber Security",
+  "BS Data Science", "BS Information Systems", "BS Information Technology", "BS Multimedia and Gaming (Computer Games Development)", "BS Software Engineering",
+];
+/** The standard name for any spelling of a programme ("BSCS", "Computer Games Development"), or null when it is not recognised. */
+export function programmeName(program: string | null | undefined): string | null {
+  const paper = paperFor(program);
+  if (!paper) return null;
+  return PROGRAMME_CHOICES.find((n) => paperFor(n)?.code === paper.code) ?? null;
+}
+
 // ---------- Cognitive levels, graduate attributes and industry competencies (HEC blueprint) ----------
 export const LEVELS: { key: string; name: string; share: number }[] = [
   { key: "Understand", name: "Understand", share: 25 },

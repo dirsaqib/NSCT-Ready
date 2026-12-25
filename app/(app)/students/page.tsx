@@ -55,7 +55,7 @@ function Students() {
     <Page title="Students and verification" sub="Verify registrations, manage records and upload your batch."
       actions={<button className="btn sec" onClick={() => download("/api/reports/university?format=xlsx", "students.xlsx")}>Download Excel</button>}>
       <Card title="Bulk upload from Excel or Moodle" style={{ marginBottom: 16 }}>
-        <p className="small muted" style={{ marginTop: 0 }}>Columns: full_name, roll_number, program, semester, section, campus, department, and optionally email and phone. A Moodle user export (firstname, lastname, idnumber, email) also works. Every new student gets a login (university plus roll number) and a temporary password, which they must change at first sign-in. Download or print the list after upload.</p>
+        <p className="small muted" style={{ marginTop: 0 }}>Columns: full_name, roll_number, program (for example BS Computer Science, BS Software Engineering, BS Information Technology: it decides which Section II questions each student gets), semester, section, campus, department, and optionally email and phone. A Moodle user export (firstname, lastname, idnumber, email) also works. Every new student gets a login (university plus roll number) and a temporary password, which they must change at first sign-in. Download or print the list after upload.</p>
         <form className="row" onSubmit={async (e) => {
           e.preventDefault(); setMsg("Uploading...");
           const fd = new FormData(e.currentTarget);

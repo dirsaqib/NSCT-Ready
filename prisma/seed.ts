@@ -258,6 +258,12 @@ async function main() {
   console.log(`Seed: universities ready (${await prisma.university.count()}).`);
   }
 
+  // Air University and its affiliated colleges are separate rows but one group, so a focal person can report across all of them.
+  await prisma.university.updateMany({
+    where: { OR: [{ name: { startsWith: "Air University" } }, { name: { in: ["Bilquis College Nur Khan Base, Rawalpindi", "Fazaia College of Education for Women, Lahore", "College of Education, Peshawar", "Aero Medical Institute, PAF Base Masroor, Karachi", "College of Education for Women, Peshawar"] } }], groupName: null },
+    data: { groupName: "Air University" },
+  });
+
   // ---------- Question bank: starter questions for every subject and every question type ----------
   const qs: SeedQ[] = [
     ...JSON.parse(readFileSync(join(process.cwd(), "seed", "questions.json"), "utf8")),

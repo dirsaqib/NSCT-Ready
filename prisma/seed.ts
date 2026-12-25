@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { contentHash } from "../lib/crypto";
 import { hashPassword } from "../lib/password";
+import { seedQaAccounts } from "./qa-seed";
 
 const prisma = new PrismaClient();
 
@@ -488,6 +489,7 @@ async function main() {
     });
     console.log(`Seed: super admin ${saEmail} ready${setPw ? " (password set)" : ""}.`);
   }
+  await seedQaAccounts(prisma);
   console.log("Seed: complete.");
 }
 

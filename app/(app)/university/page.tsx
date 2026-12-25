@@ -19,7 +19,7 @@ export default function University() {
   const { data: d, error } = useApi<D>("/api/university");
   if (!d) return <Loading error={error} />;
   return (
-    <Page title="Focal person dashboard" sub={d.scope.departmentId ? "Your department's students only." : "All departments of your university."}>
+    <Page title="Dashboard" sub={d.scope.departmentId ? "Your department's students only." : "All departments of your university."}>
       <div className="big3" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))" }}>
         <Link href="/students" className="card"><div className="ico">👥</div><b>Register students</b><span className="small muted">Upload an Excel sheet. Everyone gets a login and password.</span></Link>
         <Link href="/students?status=PENDING" className="card"><div className="ico" style={{ background: d.pending ? "var(--accent-soft)" : undefined }}>✅</div><b>Verify students{d.pending ? ` (${d.pending})` : ""}</b><span className="small muted">Check the proof of students who registered themselves.</span></Link>

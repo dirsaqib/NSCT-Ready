@@ -18,7 +18,12 @@ export default function Dashboard() {
   const [mk, setMk] = useState<Mocks | null>(null);
   const [err, setErr] = useState("");
   useEffect(() => {
-    api<Dash>("/api/me/dashboard").then((x) => (x.profile ? setD(x) : r.replace("/register"))).catch((e) => setErr(e.message));
+    api<Dash>("/api/me/dashboard").then(async (x) => {
+      if (x.profile) return setD(x);
+      // Staff and the super admin have no student profile. The side menu sends them to their own home page.
+      const role = await fetch("/api/auth/session").then((s) => s.json()).then((s) => s?.user?.role as string | undefined).catch(() => undefined);
+      if (!role || role === "STUDENT") r.replace("/register");
+    }).catch((e) => setErr(e.message));
     api<Prep>("/api/me/prepare").then(setPrep).catch(() => {});
     api<Mocks>("/api/me/mocks").then(setMk).catch(() => {});
   }, [r]);

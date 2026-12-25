@@ -23,6 +23,9 @@ export default function Users() {
     reload();
   };
   const uni = structure.data?.universities.find((u) => u.id === edit?.universityId);
+  const [nu, setNew] = useState({ role: "FOCAL", uni: "", campus: "" });
+  const newUni = structure.data?.universities.find((u) => u.id === nu.uni);
+  const newCampus = newUni?.campuses.find((c) => c.id === nu.campus);
   const campus = uni?.campuses.find((c) => c.id === edit?.campusId);
   return (
     <Page title="Users and roles" sub={data ? `${data.total.toLocaleString()} users` : ""}>
@@ -31,18 +34,20 @@ export default function Users() {
         <select value={f.role} onChange={(e) => setF({ ...f, role: e.target.value, page: 0 })} style={{ width: "auto" }}><option value="">All roles</option>{ROLES.map((r) => <option key={r} value={r}>{r.toLowerCase().replace("_", " ")}</option>)}</select>
         <select value={f.status} onChange={(e) => setF({ ...f, status: e.target.value, page: 0 })} style={{ width: "auto" }}><option value="">All statuses</option>{STATUSES.map((s) => <option key={s} value={s}>{s.toLowerCase()}</option>)}</select>
       </div>
-      <Card title="Add a focal person or super admin" style={{ marginBottom: 16 }}>
+      <Card title="Add a focal person, campus admin, HOD or super admin" style={{ marginBottom: 16 }}>
         <form className="row" onSubmit={async (e) => {
           e.preventDefault(); const el = e.currentTarget; const fd = new FormData(el);
           try {
-            const r = await api<{ tempPassword: string }>("/api/admin/users", { body: { name: fd.get("name"), email: fd.get("email"), role: fd.get("role"), universityId: fd.get("universityId") || undefined } });
-            setNote(`Account created. Temporary password: ${r.tempPassword} (shown once, must be changed at sign-in)`); el.reset(); reload();
+            const r = await api<{ tempPassword: string }>("/api/admin/users", { body: { name: fd.get("name"), email: fd.get("email"), role: fd.get("role"), universityId: fd.get("universityId") || undefined, campusId: fd.get("campusId") || undefined, departmentId: fd.get("departmentId") || undefined } });
+            setNote(`Account created. Temporary password: ${r.tempPassword} (shown once, must be changed at sign-in)`); el.reset(); setNew({ role: "FOCAL", uni: "", campus: "" }); reload();
           } catch (er) { setNote((er as Error).message); }
         }}>
           <input name="name" required placeholder="Full name" style={{ width: 180 }} />
           <input name="email" type="email" required placeholder="Email" style={{ width: 220 }} />
-          <select name="role" defaultValue="FOCAL" style={{ width: "auto" }}><option value="FOCAL">Focal person</option><option value="ADMIN">Super admin</option></select>
-          <select name="universityId" defaultValue="" style={{ width: 260 }}><option value="">University (for focal person)</option>{structure.data?.universities.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
+          <select name="role" value={nu.role} onChange={(e) => setNew({ ...nu, role: e.target.value })} style={{ width: "auto" }}><option value="FOCAL">Focal person</option><option value="CAMPUS_ADMIN">Campus admin</option><option value="HOD">HOD (department)</option><option value="ADMIN">Super admin</option></select>
+          {nu.role !== "ADMIN" && <select name="universityId" value={nu.uni} onChange={(e) => setNew({ ...nu, uni: e.target.value, campus: "" })} style={{ width: 260 }}><option value="">University</option>{structure.data?.universities.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>}
+          {(nu.role === "HOD" || nu.role === "CAMPUS_ADMIN") && <select name="campusId" value={nu.campus} onChange={(e) => setNew({ ...nu, campus: e.target.value })} style={{ width: 200 }}><option value="">Campus</option>{newUni?.campuses.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>}
+          {nu.role === "HOD" && <select name="departmentId" defaultValue="" style={{ width: 220 }}><option value="">Department</option>{newCampus?.departments.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</select>}
           <button className="btn" type="submit">Create</button>
         </form>
       </Card>

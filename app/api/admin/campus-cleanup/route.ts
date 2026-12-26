@@ -49,6 +49,7 @@ const Op = z.discriminatedUnion("op", [
   z.object({ op: z.literal("relink") }),
   z.object({ op: z.literal("mergeUniversity"), fromId: z.string(), intoId: z.string(), dryRun: z.boolean().optional() }),
   z.object({ op: z.literal("fillCampus"), dryRun: z.boolean().optional() }),
+  z.object({ op: z.literal("removeDepartment"), groupName: z.string().min(2).max(80), departmentName: z.string().min(2).max(120), keepCampusContains: z.string().min(2).max(40), dryRun: z.boolean().optional() }),
   z.object({ op: z.literal("assignDepartment"), groupName: z.string().min(2).max(80), departmentName: z.string().min(2).max(120), programContains: z.array(z.string().min(2).max(40)).min(1).max(8), dryRun: z.boolean().optional() }),
 ]);
 
@@ -82,6 +83,24 @@ export const POST = handle(async (req: Request) => {
     await prisma.university.update({ where: { id: b.universityId }, data: { groupName: b.groupName?.trim() || null } });
     await audit(u.id, "campus.group", b.universityId, { groupName: b.groupName });
     return { ok: true };
+  }
+  if (b.op === "removeDepartment") {
+    // Undo a department on every campus except the one whose name contains keepCampusContains: students go back to "no department", the department row is deleted.
+    const depts = await prisma.department.findMany({
+      where: { name: { equals: b.departmentName, mode: "insensitive" }, campus: { university: { groupName: b.groupName }, NOT: { name: { contains: b.keepCampusContains, mode: "insensitive" } } } },
+      select: { id: true, campus: { select: { name: true } } },
+    });
+    const out: { campus: string; students: number }[] = [];
+    for (const d of depts) {
+      const n = await prisma.profile.count({ where: { departmentId: d.id } });
+      out.push({ campus: d.campus.name, students: n });
+      if (b.dryRun) continue;
+      await prisma.profile.updateMany({ where: { departmentId: d.id }, data: { departmentId: null } });
+      await prisma.user.updateMany({ where: { departmentId: d.id }, data: { departmentId: null } });
+      await prisma.department.delete({ where: { id: d.id } });
+    }
+    if (!b.dryRun) await audit(u.id, "campus.removeDepartment", b.departmentName, { campuses: out.length });
+    return { ok: true, dryRun: !!b.dryRun, campuses: out };
   }
   if (b.op === "assignDepartment") {
     // Put every student of a program (for example BS Cyber Security) into one department, on the campus where the student already is.

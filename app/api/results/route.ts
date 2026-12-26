@@ -6,7 +6,14 @@ import { sweepExpired } from "@/lib/tests";
 import { HttpError } from "@/lib/errors";
 import { logError } from "@/lib/http";
 import { mockList } from "@/lib/mockReport";
-import { SUBJECTS } from "@/lib/syllabus";
+import { SUBJECTS, sectionOf } from "@/lib/syllabus";
+
+/** Right/total over the courses of one section (Section I = 10 core courses, Section II = the programme's domain courses). */
+function secSum(sec: Record<string, { c: number; t: number }>, n: 1 | 2) {
+  let c = 0, t = 0;
+  for (const [k, v] of Object.entries(sec)) if (sectionOf(k) === n) { c += v.c; t += v.t; }
+  return t ? `${c}/${t}` : "";
+}
 
 /** Mock results: a student's own, or all students in a staff member's scope. Add ?format=xlsx for Excel. */
 export async function GET(req: Request) {
@@ -24,14 +31,16 @@ export async function GET(req: Request) {
     ws.columns = [
       { header: "Student", key: "name", width: 26 }, { header: "Roll number", key: "roll", width: 14 }, { header: "University", key: "uni", width: 26 }, { header: "Campus", key: "campus", width: 24 }, { header: "Department", key: "dept", width: 22 },
       { header: "Program", key: "prog", width: 10 }, { header: "Semester", key: "sem", width: 9 }, { header: "Section", key: "sec", width: 8 },
-      { header: "Test", key: "test", width: 12 }, { header: "Date", key: "date", width: 18 }, { header: "Score %", key: "score", width: 9 }, { header: "Percentile", key: "pct", width: 11 },
-      { header: "Correct", key: "c", width: 9 }, { header: "Wrong", key: "w", width: 8 }, { header: "Left blank", key: "s", width: 11 }, { header: "Total", key: "t", width: 7 },
+      { header: "Test", key: "test", width: 12 }, { header: "Date", key: "date", width: 18 }, { header: "Score % (correct / total)", key: "score", width: 14 }, { header: "Percentile", key: "pct", width: 11 },
+      { header: "Correct", key: "c", width: 9 }, { header: "Wrong", key: "w", width: 8 }, { header: "Left blank", key: "s", width: 11 }, { header: "Total questions", key: "t", width: 10 },
+      { header: "Section I total (10 core courses)", key: "s1", width: 16 }, { header: "Section II total (domain courses)", key: "s2", width: 16 },
       ...subj.map((k) => ({ header: `${SUBJECTS.find((s) => s.key === k)!.short} (right/total)`, key: k, width: 14 })),
       { header: "Auto-submitted", key: "auto", width: 14 },
     ];
     for (const r of rows) ws.addRow({
       name: r.fullName, roll: r.rollNumber, uni: r.university, campus: r.campus, dept: r.department ?? "", prog: r.program, sem: r.semester, sec: r.section ?? "", test: r.label,
       date: r.submittedAt ? new Date(r.submittedAt).toLocaleString("en-GB", { timeZone: "Asia/Karachi" }) : "", score: r.score, pct: r.percentile ?? "", c: r.correct, w: r.wrong, s: r.skipped, t: r.total,
+      s1: secSum(r.sections, 1), s2: secSum(r.sections, 2),
       ...Object.fromEntries(subj.map((k) => [k, r.sections[k] ? `${r.sections[k].c}/${r.sections[k].t}` : ""])), auto: r.autoSubmitted ? "Yes" : "",
     });
     ws.getRow(1).font = { bold: true, color: { argb: "FFFFFFFF" } };

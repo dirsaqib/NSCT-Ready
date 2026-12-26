@@ -49,6 +49,7 @@ const Op = z.discriminatedUnion("op", [
   z.object({ op: z.literal("relink") }),
   z.object({ op: z.literal("mergeUniversity"), fromId: z.string(), intoId: z.string(), dryRun: z.boolean().optional() }),
   z.object({ op: z.literal("fillCampus"), dryRun: z.boolean().optional() }),
+  z.object({ op: z.literal("moveToCampus"), fromUniversityContains: z.string().min(2).max(60), toUniversityContains: z.string().min(2).max(60), dryRun: z.boolean().optional() }),
   z.object({ op: z.literal("normalizePrograms"), dryRun: z.boolean().optional() }),
   z.object({ op: z.literal("fillDepartments"), groupName: z.string().min(2).max(80), mainCampusContains: z.string().min(2).max(40), dryRun: z.boolean().optional() }),
   z.object({ op: z.literal("removeDepartment"), groupName: z.string().min(2).max(80), departmentName: z.string().min(2).max(120), keepCampusContains: z.string().min(2).max(40), dryRun: z.boolean().optional() }),
@@ -85,6 +86,38 @@ export const POST = handle(async (req: Request) => {
     await prisma.university.update({ where: { id: b.universityId }, data: { groupName: b.groupName?.trim() || null } });
     await audit(u.id, "campus.group", b.universityId, { groupName: b.groupName });
     return { ok: true };
+  }
+  if (b.op === "moveToCampus") {
+    // Students who signed up under the wrong campus row (from) while an empty roster record with the same roll number sits on the right one (to):
+    // the active account moves to the right campus and the empty roster duplicate is deleted. Duplicates that have any attempts are never deleted.
+    const [fromU, toU] = await Promise.all([
+      prisma.university.findFirst({ where: { name: { contains: b.fromUniversityContains, mode: "insensitive" } }, select: { id: true, name: true } }),
+      prisma.university.findFirst({ where: { name: { contains: b.toUniversityContains, mode: "insensitive" } }, select: { id: true, name: true } }),
+    ]);
+    if (!fromU || !toU) throw new HttpError(404, "University not found.");
+    const [toProfiles, fromProfiles] = await Promise.all([
+      prisma.profile.findMany({ where: { universityId: toU.id }, select: { userId: true, rollNumber: true, campusId: true, departmentId: true, user: { select: { email: true } } } }),
+      prisma.profile.findMany({ where: { universityId: fromU.id }, select: { userId: true, rollNumber: true } }),
+    ]);
+    const fromByRoll = new Map(fromProfiles.map((p) => [p.rollNumber.trim().toLowerCase(), p.userId]));
+    const pairs = toProfiles.flatMap((t) => { const f = fromByRoll.get(t.rollNumber.trim().toLowerCase()); return f ? [{ t, f }] : []; });
+    const withAttempts = new Set((await prisma.attempt.groupBy({ by: ["userId"], where: { userId: { in: pairs.map((x) => x.t.userId) } } })).map((x) => x.userId));
+    const todo = pairs.filter((x) => !withAttempts.has(x.t.userId));
+    const summary = { from: fromU.name, to: toU.name, matched: pairs.length, skippedBecauseTargetHasAttempts: pairs.length - todo.length, willMove: todo.length, duplicatesWithEmail: todo.filter((x) => x.t.user.email).length };
+    if (b.dryRun) return { ok: true, dryRun: true, ...summary };
+    for (let i = 0; i < todo.length; i += 50) {
+      const chunk = todo.slice(i, i + 50);
+      await prisma.$transaction(async (tx) => {
+        await tx.user.deleteMany({ where: { id: { in: chunk.map((x) => x.t.userId) } } });
+        for (const x of chunk) {
+          const data = { universityId: toU.id, campusId: x.t.campusId, departmentId: x.t.departmentId };
+          await tx.profile.update({ where: { userId: x.f }, data });
+          await tx.user.update({ where: { id: x.f }, data });
+        }
+      }, { timeout: 60000 });
+    }
+    await audit(u.id, "campus.moveToCampus", toU.id, summary);
+    return { ok: true, dryRun: false, ...summary };
   }
   if (b.op === "normalizePrograms") {
     // Same programme written two ways (BSCYS and BS Cyber Security) becomes one value.

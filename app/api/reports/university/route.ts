@@ -40,7 +40,7 @@ export async function GET(req: Request) {
       ];
       ws.getRow(1).font = { bold: true, color: { argb: "FFFFFFFF" } };
       ws.getRow(1).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF0B6E4F" } };
-      profiles.forEach((p) => ws.addRow({ name: p.fullName, roll: p.rollNumber, campus: p.campus?.name, dept: p.department?.name, program: p.program, sem: p.semester, readiness: p.readiness, best: p.bestMock, tests: nTests.get(p.userId) ?? 0, ...Object.fromEntries(SUBJECTS.map((s) => [s.key, acc(p.userId, s.key)])) }));
+      profiles.forEach((p) => ws.addRow({ name: p.fullName, roll: p.rollNumber, campus: p.campus && p.university.groupName && /^main(\s+campus)?$/i.test(p.campus.name.trim()) ? p.university.name : p.campus?.name, dept: p.department?.name, program: p.program, sem: p.semester, readiness: p.readiness, best: p.bestMock, tests: nTests.get(p.userId) ?? 0, ...Object.fromEntries(SUBJECTS.map((s) => [s.key, acc(p.userId, s.key)])) }));
       ws.views = [{ state: "frozen", ySplit: 1 }];
       const buf = await wb.xlsx.writeBuffer();
       return new Response(buf, { headers: { "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Content-Disposition": `attachment; filename="nsct-report.xlsx"` } });

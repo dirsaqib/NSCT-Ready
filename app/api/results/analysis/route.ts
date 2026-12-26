@@ -1,3 +1,11 @@
+/**
+ * In a university group (Air University) each campus is its own university row and holds one campus called "Main campus".
+ * Showing that name for every row mixes Kamra, Multan and the rest together, so the row's own name is shown instead.
+ */
+function campusLabel(campus: string, university?: string | null, group?: string | null) {
+  return group && university && /^main(\s+campus)?$/i.test(campus.trim()) ? university : campus;
+}
+
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 import ExcelJS from "exceljs";
@@ -32,7 +40,7 @@ export async function GET(req: Request) {
     const where = { ...scope, ...(deptFilter ? { departmentId: deptFilter } : {}), ...(campusFilter ? { campusId: campusFilter } : {}), ...(uniFilter && u.role === "ADMIN" ? { universityId: uniFilter } : {}) };
 
     const [profiles, attempts] = await Promise.all([
-      prisma.profile.findMany({ where, select: { userId: true, fullName: true, rollNumber: true, program: true, semester: true, section: true, departmentId: true, department: { select: { name: true } }, campusId: true, campusName: true, campus: { select: { name: true } }, universityId: true, university: { select: { name: true } }, user: { select: { lastSeenAt: true, status: true } } } }),
+      prisma.profile.findMany({ where, select: { userId: true, fullName: true, rollNumber: true, program: true, semester: true, section: true, departmentId: true, department: { select: { name: true } }, campusId: true, campusName: true, campus: { select: { name: true } }, universityId: true, university: { select: { name: true, groupName: true } }, user: { select: { lastSeenAt: true, status: true } } } }),
       mockList(u, { take: 20000 }),
     ]);
     // National percentile: where each student's best mock stands among every student in Pakistan who took one.
@@ -68,7 +76,7 @@ export async function GET(req: Request) {
         : `Needs support. Re-study ${weak.join(" and ") || "the basics"} with Preparation levels and videos before the next mock.`;
       return {
         userId: p.userId, fullName: p.fullName, rollNumber: p.rollNumber, program: p.program, semester: p.semester, section: p.section,
-        department: p.department?.name ?? "No department yet", campus: p.campus?.name ?? p.campusName ?? "Main campus", university: p.university?.name ?? "", percentile: best == null ? null : percentileOf(best), mocksTaken: as.length, m1, m2, m3, best, latest,
+        department: p.department?.name ?? "No department yet", campus: campusLabel(p.campus?.name ?? p.campusName ?? "Main campus", p.university?.name, p.university?.groupName), university: p.university?.name ?? "", percentile: best == null ? null : percentileOf(best), mocksTaken: as.length, m1, m2, m3, best, latest,
         change: first != null && latest != null && as.length > 1 ? latest - first : null, band: b, sections: secPct, weak, advice,
         autoSubmitted: as.filter((a) => a.autoSubmitted).length,
       };
@@ -111,7 +119,7 @@ export async function GET(req: Request) {
     const universities = groupBy((x) => x.university);
     const deptGroups = groupBy((x) => x.department);
     const uniq = (xs: [string | null, string | undefined][]) => [...new Map(xs.filter((x) => x[0] && x[1]) as [string, string][]).entries()].map(([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name));
-    const filters = { departments: uniq(profiles.map((p) => [p.departmentId, p.department?.name])), campuses: uniq(profiles.map((p) => [p.campusId, p.campus?.name])), universities: u.role === "ADMIN" ? uniq(profiles.map((p) => [p.universityId, p.university?.name])) : [] };
+    const filters = { departments: uniq(profiles.map((p) => [p.departmentId, p.department?.name])), campuses: uniq(profiles.map((p) => [p.campusId, p.campus ? campusLabel(p.campus.name, p.university?.name, p.university?.groupName) : undefined])), universities: u.role === "ADMIN" ? uniq(profiles.map((p) => [p.universityId, p.university?.name])) : [] };
     students.sort((a, b) => (b.best ?? -1) - (a.best ?? -1) || a.rollNumber.localeCompare(b.rollNumber));
 
     const nationalAvg = avg(national);
@@ -130,8 +138,8 @@ export async function GET(req: Request) {
     departments.forEach((x) => d.addRow({ d: x.department, r: x.registered, t: x.tookMock, tp: x.tookPct, ab: x.avgBest ?? "", m1: x.m1 ?? "", m2: x.m2 ?? "", m3: x.m3 ?? "", re: x.bands.Ready, al: x.bands["Almost ready"], nw: x.bands["Needs work"], ns: x.bands["Not started"], w: x.weakest.join(", ") }));
     head(d);
     const s = wb.addWorksheet("Students");
-    s.columns = [{ header: "Student", key: "n", width: 26 }, { header: "Roll", key: "r", width: 13 }, { header: "Department", key: "d", width: 24 }, { header: "Program", key: "p", width: 12 }, { header: "Mocks taken", key: "mt", width: 11 }, { header: "Mock 1", key: "m1", width: 8 }, { header: "Mock 2", key: "m2", width: 8 }, { header: "Mock 3", key: "m3", width: 8 }, { header: "Best", key: "b", width: 7 }, { header: "National percentile", key: "pc", width: 11 }, { header: "Campus", key: "cp", width: 16 }, { header: "Change", key: "c", width: 8 }, { header: "Readiness", key: "band", width: 14 }, ...SUBJECTS.map((x) => ({ header: `${x.short} %`, key: x.key, width: 8 })), { header: "Advice", key: "a", width: 60 }];
-    students.forEach((x) => s.addRow({ n: x.fullName, r: x.rollNumber, d: x.department, p: `${x.program} ${x.semester}${x.section ?? ""}`, mt: x.mocksTaken, m1: x.m1 ?? "", m2: x.m2 ?? "", m3: x.m3 ?? "", b: x.best ?? "", pc: x.percentile ?? "", cp: x.campus, c: x.change ?? "", band: x.band, ...Object.fromEntries(SUBJECTS.map((k) => [k.key, x.sections[k.key] ?? ""])), a: x.advice }));
+    s.columns = [{ header: "Student", key: "n", width: 26 }, { header: "Roll", key: "r", width: 13 }, { header: "University", key: "uni", width: 30 }, { header: "Department", key: "d", width: 24 }, { header: "Program", key: "p", width: 12 }, { header: "Mocks taken", key: "mt", width: 11 }, { header: "Mock 1", key: "m1", width: 8 }, { header: "Mock 2", key: "m2", width: 8 }, { header: "Mock 3", key: "m3", width: 8 }, { header: "Best", key: "b", width: 7 }, { header: "National percentile", key: "pc", width: 11 }, { header: "Campus", key: "cp", width: 16 }, { header: "Change", key: "c", width: 8 }, { header: "Readiness", key: "band", width: 14 }, ...SUBJECTS.map((x) => ({ header: `${x.short} %`, key: x.key, width: 8 })), { header: "Advice", key: "a", width: 60 }];
+    students.forEach((x) => s.addRow({ uni: x.university, n: x.fullName, r: x.rollNumber, d: x.department, p: `${x.program} ${x.semester}${x.section ?? ""}`, mt: x.mocksTaken, m1: x.m1 ?? "", m2: x.m2 ?? "", m3: x.m3 ?? "", b: x.best ?? "", pc: x.percentile ?? "", cp: x.campus, c: x.change ?? "", band: x.band, ...Object.fromEntries(SUBJECTS.map((k) => [k.key, x.sections[k.key] ?? ""])), a: x.advice }));
     head(s);
     for (const [title, rows] of [["Programs", programs], ["Campuses", campuses], ...(universities.length > 1 ? [["Universities", universities]] : [])] as [string, typeof programs][]) {
       const g = wb.addWorksheet(title);

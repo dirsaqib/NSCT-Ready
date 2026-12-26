@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { downloadGroupChartPng } from "@/components/groupChartPng";
 import { Page, Card, Stat, useApi, Loading, Table, Tabs, download } from "@/components/ui";
 
 type Bands = { Ready: number; "Almost ready": number; "Needs work": number; "Not started": number };
@@ -67,6 +68,9 @@ export default function ResultReports() {
   const [band, setBand] = useState("");
   const qs = `department=${encodeURIComponent(f.department)}&campus=${encodeURIComponent(f.campus)}&university=${encodeURIComponent(f.university)}`;
   const { data, error } = useApi<Data>(`/api/results/analysis?${qs}`, [qs]);
+  const pick = (list: { id: string; name: string }[] | undefined, id: string) => list?.find((x) => x.id === id)?.name;
+  const filterText = [pick(data?.filters.universities, f.university), pick(data?.filters.campuses, f.campus), pick(data?.filters.departments, f.department)].filter(Boolean).join(", ");
+  const pngBtn = (rows: Group[], noun: string, title: string, file: string) => <button className="btn sm sec" onClick={() => downloadGroupChartPng(rows, noun, title, filterText, file)}>Download graph (PNG)</button>;
 
   const subjects = useMemo(() => (data?.overall.sections ?? []).filter((s) => s.pct != null).sort((a, b) => a.pct! - b.pct!), [data]);
   const tierOf = (i: number, n: number) => (i < Math.min(3, Math.floor(n / 3) || 1) ? 0 : i >= n - Math.min(3, Math.floor(n / 3) || 1) ? 2 : 1);
@@ -158,10 +162,10 @@ export default function ResultReports() {
             </Card>
           )}
 
-          {tab === "dept" && <Card title="Department-wise participation and performance" style={{ marginTop: 14 }}><GroupChart rows={data.deptGroups} noun="Department" total={o.tookMock} /><Insight rows={data.deptGroups} noun="department" /></Card>}
-          {tab === "programs" && <Card title="Program-wise participation and performance" style={{ marginTop: 14 }}><GroupChart rows={data.programs} noun="Program" total={o.tookMock} /><Insight rows={data.programs} noun="program" /></Card>}
-          {tab === "campus" && <Card title="Campus-wise participation and performance" style={{ marginTop: 14 }}><GroupChart rows={data.campuses} noun="Campus" total={o.tookMock} /><Insight rows={data.campuses} noun="campus" /></Card>}
-          {tab === "uni" && <Card title="University-wise participation and performance" style={{ marginTop: 14 }}><GroupChart rows={data.universities} noun="University" total={o.tookMock} /><Insight rows={data.universities} noun="university" /></Card>}
+          {tab === "dept" && <Card title="Department-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.deptGroups, "Department", "Department-wise participation and performance", "department-graph.png")}><GroupChart rows={data.deptGroups} noun="Department" total={o.tookMock} /><Insight rows={data.deptGroups} noun="department" /></Card>}
+          {tab === "programs" && <Card title="Program-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.programs, "Program", "Program-wise participation and performance", "program-graph.png")}><GroupChart rows={data.programs} noun="Program" total={o.tookMock} /><Insight rows={data.programs} noun="program" /></Card>}
+          {tab === "campus" && <Card title="Campus-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.campuses, "Campus", "Campus-wise participation and performance", "campus-graph.png")}><GroupChart rows={data.campuses} noun="Campus" total={o.tookMock} /><Insight rows={data.campuses} noun="campus" /></Card>}
+          {tab === "uni" && <Card title="University-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.universities, "University", "University-wise participation and performance", "university-graph.png")}><GroupChart rows={data.universities} noun="University" total={o.tookMock} /><Insight rows={data.universities} noun="university" /></Card>}
           {["dept", "programs", "campus", "uni"].includes(tab) && <p className="tiny muted" style={{ marginTop: 12 }}>Percentages in the blue bars are each group&apos;s share of all students who appeared. Groups are ordered by average national percentile.</p>}
         </>
       )}

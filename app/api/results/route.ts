@@ -24,14 +24,14 @@ export async function GET(req: Request) {
     ws.columns = [
       { header: "Student", key: "name", width: 26 }, { header: "Roll number", key: "roll", width: 14 }, { header: "University", key: "uni", width: 26 }, { header: "Campus", key: "campus", width: 24 }, { header: "Department", key: "dept", width: 22 },
       { header: "Program", key: "prog", width: 10 }, { header: "Semester", key: "sem", width: 9 }, { header: "Section", key: "sec", width: 8 },
-      { header: "Test", key: "test", width: 12 }, { header: "Date", key: "date", width: 18 }, { header: "Score %", key: "score", width: 9 },
+      { header: "Test", key: "test", width: 12 }, { header: "Date", key: "date", width: 18 }, { header: "Score %", key: "score", width: 9 }, { header: "Percentile", key: "pct", width: 11 },
       { header: "Correct", key: "c", width: 9 }, { header: "Wrong", key: "w", width: 8 }, { header: "Left blank", key: "s", width: 11 }, { header: "Total", key: "t", width: 7 },
       ...subj.map((k) => ({ header: `${SUBJECTS.find((s) => s.key === k)!.short} (right/total)`, key: k, width: 14 })),
       { header: "Auto-submitted", key: "auto", width: 14 },
     ];
     for (const r of rows) ws.addRow({
       name: r.fullName, roll: r.rollNumber, uni: r.university, campus: r.campus, dept: r.department ?? "", prog: r.program, sem: r.semester, sec: r.section ?? "", test: r.label,
-      date: r.submittedAt ? new Date(r.submittedAt).toLocaleString("en-GB", { timeZone: "Asia/Karachi" }) : "", score: r.score, c: r.correct, w: r.wrong, s: r.skipped, t: r.total,
+      date: r.submittedAt ? new Date(r.submittedAt).toLocaleString("en-GB", { timeZone: "Asia/Karachi" }) : "", score: r.score, pct: r.percentile ?? "", c: r.correct, w: r.wrong, s: r.skipped, t: r.total,
       ...Object.fromEntries(subj.map((k) => [k, r.sections[k] ? `${r.sections[k].c}/${r.sections[k].t}` : ""])), auto: r.autoSubmitted ? "Yes" : "",
     });
     ws.getRow(1).font = { bold: true, color: { argb: "FFFFFFFF" } };

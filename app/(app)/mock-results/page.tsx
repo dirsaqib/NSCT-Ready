@@ -11,7 +11,7 @@ type Detail = {
   sections: Sec[]; profile?: { parts: Grp[]; levels: Grp[]; attributes: Grp[]; competencies: Grp[] }; weakTopics: { topic: string; subject: string; wrong: number; total: number }[];
   questions: { n: number; subject: string; topic: string; status: "correct" | "wrong" | "skipped"; timeSec: number }[];
 };
-type Row = { attemptId: string; label: string; score: number; submittedAt: string; minutes: number; autoSubmitted: boolean; fullName: string; rollNumber: string; program: string; semester: string; section: string | null; department: string | null; campus?: string; university?: string; correct: number; wrong: number; skipped: number; total: number; sections: Record<string, { c: number; w: number; s: number; t: number }> };
+type Row = { attemptId: string; label: string; score: number; submittedAt: string; minutes: number; autoSubmitted: boolean; fullName: string; rollNumber: string; program: string; semester: string; section: string | null; department: string | null; campus?: string; university?: string; percentile?: number | null; correct: number; wrong: number; skipped: number; total: number; sections: Record<string, { c: number; w: number; s: number; t: number }> };
 
 const SUBJ = CORE_COLS;
 const tone = (p: number) => (p >= 70 ? "#0B7A5E" : p >= 50 ? "#8A5A0B" : "#B3372D");
@@ -37,7 +37,7 @@ export default function MockResults() {
           {data.staff && <p className="small" style={{ marginTop: 0 }}><b>{data.rows.length}</b> submitted tests from <b>{new Set(data.rows.map((r) => r.rollNumber || r.attemptId)).size}</b> students. A test appears here when the student submits it or when its time ends.</p>}
           <div className="tbl-wrap">
             <table>
-              <thead><tr>{data.staff && <th>Student</th>}<th>Test</th><th>Date</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Left blank</th>{SUBJ.map(([k, l]) => <th key={k} style={{ textAlign: "center" }} title={SUBJECT_SHORT[k]}>{l}</th>)}<th style={{ textAlign: "center" }} title="Section II: Domain Core courses of the programme">Sec II</th><th></th></tr></thead>
+              <thead><tr>{data.staff && <th>Student</th>}<th>Test</th><th>Date</th><th>Score</th><th title="Share of all students nationally, who took the same test, that scored below this result">Percentile</th><th>Correct</th><th>Wrong</th><th>Left blank</th>{SUBJ.map(([k, l]) => <th key={k} style={{ textAlign: "center" }} title={SUBJECT_SHORT[k]}>{l}</th>)}<th style={{ textAlign: "center" }} title="Section II: Domain Core courses of the programme">Sec II</th><th></th></tr></thead>
               <tbody>
                 {data.rows.slice(0, show).map((r) => (
                   <tr key={r.attemptId}>
@@ -45,6 +45,7 @@ export default function MockResults() {
                     <td><b>{r.label}</b>{r.autoSubmitted && <div className="tiny" style={{ color: "#B3372D" }}>auto-submitted</div>}</td>
                     <td className="tiny">{fmtDateTime(r.submittedAt)}</td>
                     <td><span style={{ background: bg(r.score), color: tone(r.score), padding: "3px 10px", borderRadius: 8, fontWeight: 800 }}>{r.score}%</span></td>
+                    <td className="tiny" style={{ fontWeight: 700 }}>{r.percentile != null ? r.percentile : "–"}</td>
                     <td style={{ color: "#0B7A5E", fontWeight: 700 }}>{r.correct}</td><td style={{ color: "#B3372D", fontWeight: 700 }}>{r.wrong}</td><td className="muted">{r.skipped}</td>
                     {SUBJ.map(([k]) => { const s = r.sections[k]; const p = s ? Math.round((100 * s.c) / s.t) : null; return <td key={k} style={{ textAlign: "center", padding: 4 }}>{s ? <span title={`${s.c} right, ${s.w} wrong, ${s.s} left blank`} style={{ display: "inline-block", minWidth: 40, padding: "3px 4px", borderRadius: 6, fontSize: 12, fontWeight: 700, background: bg(p!), color: tone(p!) }}>{s.c}/{s.t}</span> : "–"}</td>; })}
                     {(() => { const d = sectionTwo(r.sections); return <td style={{ textAlign: "center", padding: 4 }}>{d ? <span style={{ display: "inline-block", minWidth: 40, padding: "3px 4px", borderRadius: 6, fontSize: 12, fontWeight: 700, background: bg(d.pct), color: tone(d.pct) }}>{d.c}/{d.t}</span> : "–"}</td>; })()}

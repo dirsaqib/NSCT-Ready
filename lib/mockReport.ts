@@ -109,6 +109,20 @@ export async function mockList(u: SessionUser, opts: { label?: string; labels?: 
     select: { id: true, userId: true, type: true, label: true, score: true, startedAt: true, submittedAt: true, endsAt: true, lastSavedAt: true, flags: true,
       user: { select: { profile: { select: { fullName: true, rollNumber: true, program: true, semester: true, section: true, campusName: true, campus: { select: { name: true } }, university: { select: { name: true, groupName: true } }, department: { select: { name: true } } } } } } },
   });
+  // Percentile of each test among everyone nationally who submitted the same test (same rule as the Students page).
+  const labels = [...new Set(attempts.map((a) => a.label).filter((l): l is string => !!l))];
+  const dist = new Map<string, number[]>();
+  for (const l of labels) {
+    const all = await prisma.attempt.findMany({ where: { type: { in: [...MOCK_TYPES] }, submittedAt: { not: null }, label: l }, select: { score: true } });
+    dist.set(l, all.map((x) => x.score).sort((x, y) => x - y));
+  }
+  const pctOf = (l: string | null, v: number) => {
+    const d = l ? dist.get(l) : undefined;
+    if (!d || !d.length) return null;
+    let lo = 0, hi = d.length; while (lo < hi) { const m = (lo + hi) >> 1; if (d[m] < v) lo = m + 1; else hi = m; }
+    const below = lo; hi = d.length; let up = lo; while (up < hi) { const m = (up + hi) >> 1; if (d[m] <= v) up = m + 1; else hi = m; }
+    return Math.round((100 * (below + (up - below) / 2)) / d.length);
+  };
   const bySubject = new Map<string, Record<string, { c: number; w: number; s: number; t: number }>>();
   const ids = attempts.map((a) => a.id);
   for (let i = 0; i < ids.length; i += 2000) {
@@ -131,7 +145,7 @@ export async function mockList(u: SessionUser, opts: { label?: string; labels?: 
     const tot = Object.values(sec).reduce((x, y) => ({ c: x.c + y.c, w: x.w + y.w, s: x.s + y.s, t: x.t + y.t }), { c: 0, w: 0, s: 0, t: 0 });
     const p = a.user.profile;
     return {
-      attemptId: a.id, userId: a.userId, label: a.label ?? (a.type === "NATIONAL_MOCK" ? "National mock" : a.type === "DIAGNOSTIC" ? "Diagnostic test" : "Mock test"), type: a.type, score: Math.round(a.score), submittedAt: a.submittedAt,
+      attemptId: a.id, userId: a.userId, label: a.label ?? (a.type === "NATIONAL_MOCK" ? "National mock" : a.type === "DIAGNOSTIC" ? "Diagnostic test" : "Mock test"), type: a.type, score: Math.round(a.score), percentile: pctOf(a.label, a.score), submittedAt: a.submittedAt,
       minutes: Math.max(1, Math.round(usedSeconds(a) / 60)),
       autoSubmitted: !!a.flags?.some((f) => f.startsWith("AUTO_SUBMITTED_")),
       fullName: p?.fullName ?? "", rollNumber: p?.rollNumber ?? "", program: p?.program ?? "", semester: p?.semester ?? "", section: p?.section ?? null, department: p?.department?.name ?? null,

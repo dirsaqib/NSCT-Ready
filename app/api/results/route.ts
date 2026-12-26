@@ -6,7 +6,7 @@ import { sweepExpired } from "@/lib/tests";
 import { HttpError } from "@/lib/errors";
 import { logError } from "@/lib/http";
 import { mockList } from "@/lib/mockReport";
-import { SUBJECTS, sectionOf } from "@/lib/syllabus";
+import { SUBJECTS, ALL_SUBJECTS, sectionOf } from "@/lib/syllabus";
 
 /** Right/total over the courses of one section (Section I = 10 core courses, Section II = the programme's domain courses). */
 function secSum(sec: Record<string, { c: number; t: number }>, n: 1 | 2) {
@@ -28,6 +28,8 @@ export async function GET(req: Request) {
     const wb = new ExcelJS.Workbook();
     const ws = wb.addWorksheet("Mock results");
     const subj = SUBJECTS.map((s) => s.key);
+    // Domain (Section II) courses: one column for each course that appears in these results, so weak domains show up.
+    const dom = ALL_SUBJECTS.filter((x) => x.section === 2 && rows.some((r) => r.sections[x.key]));
     ws.columns = [
       { header: "Student", key: "name", width: 26 }, { header: "Roll number", key: "roll", width: 14 }, { header: "University", key: "uni", width: 26 }, { header: "Campus", key: "campus", width: 24 }, { header: "Department", key: "dept", width: 22 },
       { header: "Program", key: "prog", width: 10 }, { header: "Semester", key: "sem", width: 9 }, { header: "Section", key: "sec", width: 8 },
@@ -35,13 +37,14 @@ export async function GET(req: Request) {
       { header: "Correct", key: "c", width: 9 }, { header: "Wrong", key: "w", width: 8 }, { header: "Left blank", key: "s", width: 11 }, { header: "Total questions", key: "t", width: 10 },
       { header: "Section I total (10 core courses)", key: "s1", width: 16 }, { header: "Section II total (domain courses)", key: "s2", width: 16 },
       ...subj.map((k) => ({ header: `${SUBJECTS.find((s) => s.key === k)!.short} (right/total)`, key: k, width: 14 })),
+      ...dom.map((x) => ({ header: `${x.short} (domain, right/total)`, key: `d_${x.key}`, width: 16 })),
       { header: "Auto-submitted", key: "auto", width: 14 },
     ];
     for (const r of rows) ws.addRow({
       name: r.fullName, roll: r.rollNumber, uni: r.university, campus: r.campus, dept: r.department ?? "", prog: r.program, sem: r.semester, sec: r.section ?? "", test: r.label,
       date: r.submittedAt ? new Date(r.submittedAt).toLocaleString("en-GB", { timeZone: "Asia/Karachi" }) : "", score: r.score, pct: r.percentile ?? "", c: r.correct, w: r.wrong, s: r.skipped, t: r.total,
       s1: secSum(r.sections, 1), s2: secSum(r.sections, 2),
-      ...Object.fromEntries(subj.map((k) => [k, r.sections[k] ? `${r.sections[k].c}/${r.sections[k].t}` : ""])), auto: r.autoSubmitted ? "Yes" : "",
+      ...Object.fromEntries(subj.map((k) => [k, r.sections[k] ? `${r.sections[k].c}/${r.sections[k].t}` : ""])), ...Object.fromEntries(dom.map((x) => [`d_${x.key}`, r.sections[x.key] ? `${r.sections[x.key].c}/${r.sections[x.key].t}` : ""])), auto: r.autoSubmitted ? "Yes" : "",
     });
     ws.getRow(1).font = { bold: true, color: { argb: "FFFFFFFF" } };
     ws.getRow(1).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF1D55CC" } };

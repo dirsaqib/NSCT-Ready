@@ -87,13 +87,13 @@ export const POST = handle(async (req: Request) => {
   if (b.op === "removeDepartment") {
     // Undo a department on every campus except the one whose name contains keepCampusContains: students go back to "no department", the department row is deleted.
     const depts = await prisma.department.findMany({
-      where: { name: { equals: b.departmentName, mode: "insensitive" }, campus: { university: { groupName: b.groupName }, NOT: { name: { contains: b.keepCampusContains, mode: "insensitive" } } } },
-      select: { id: true, campus: { select: { name: true } } },
+      where: { name: { equals: b.departmentName, mode: "insensitive" }, campus: { university: { groupName: b.groupName }, NOT: { university: { name: { contains: b.keepCampusContains, mode: "insensitive" } } } } },
+      select: { id: true, campus: { select: { name: true, university: { select: { name: true } } } } },
     });
     const out: { campus: string; students: number }[] = [];
     for (const d of depts) {
       const n = await prisma.profile.count({ where: { departmentId: d.id } });
-      out.push({ campus: d.campus.name, students: n });
+      out.push({ campus: d.campus.university.name, students: n });
       if (b.dryRun) continue;
       await prisma.profile.updateMany({ where: { departmentId: d.id }, data: { departmentId: null } });
       await prisma.user.updateMany({ where: { departmentId: d.id }, data: { departmentId: null } });

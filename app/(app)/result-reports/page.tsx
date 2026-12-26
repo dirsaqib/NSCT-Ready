@@ -2,17 +2,18 @@
 import { useMemo, useState } from "react";
 import { downloadGroupChartPng } from "@/components/groupChartPng";
 import { Page, Card, Stat, useApi, Loading, Table, Tabs, download } from "@/components/ui";
+import { sectionOf, ALL_SUBJECTS } from "@/lib/syllabus";
 
 type Bands = { Ready: number; "Almost ready": number; "Needs work": number; "Not started": number };
 type Sec = { key: string; name: string; short: string; weight: number; pct: number | null; questions: number };
 type Group = { name: string; registered: number; appeared: number; appearedPct: number; sharePct: number; avgBest: number | null; avgPercentile: number | null; readyPct: number; bands: Bands };
-type Stu = { userId: string; fullName: string; rollNumber: string; program: string; semester: string; section: string | null; department: string; campus: string; university: string; mocksTaken: number; best: number | null; percentile: number | null; band: keyof Bands; weak: string[] };
+type Stu = { userId: string; fullName: string; rollNumber: string; program: string; semester: string; section: string | null; department: string; campus: string; university: string; mocksTaken: number; m1?: number | null; m2?: number | null; m3?: number | null; change?: number | null; sections?: Record<string, number>; best: number | null; percentile: number | null; band: keyof Bands; weak: string[] };
 type Data = {
   overall: { registered: number; tookMock: number; tookPct: number; avgBest: number | null; avgPercentile: number | null; nationalTakers: number; nationalAvg: number | null; bands: Bands; sections: Sec[]; attempts: number };
   deptGroups: Group[]; programs: Group[]; campuses: Group[]; universities: Group[]; students: Stu[];
   filters: { departments: { id: string; name: string }[]; campuses: { id: string; name: string }[]; universities: { id: string; name: string }[] }; isAdmin: boolean; scoped: boolean;
 };
-type TabKey = "subjects" | "attributes" | "students" | "dept" | "programs" | "campus" | "uni";
+type TabKey = "overview" | "subjects" | "attributes" | "students" | "dept" | "programs" | "campus" | "uni";
 
 const BLUE = "#1D55CC", GREEN = "#13A47F", RED = "#D9534F", GREY = "#9AA5B8";
 const TIER: [string, string, string][] = [["Weakest", RED, "lowest three subjects"], ["Average", BLUE, "middle subjects"], ["Strongest", GREEN, "highest three subjects"]];
@@ -57,8 +58,8 @@ function GroupChart({ rows, noun, total }: { rows: Group[]; noun: string; total:
         <span>{noun}</span><span><i style={{ display: "inline-block", width: 10, height: 10, background: BLUE, borderRadius: 2, marginRight: 6 }} />Students who appeared</span><span><i style={{ display: "inline-block", width: 10, height: 10, background: GREEN, borderRadius: 2, marginRight: 6 }} />Average national percentile</span><span>Readiness of registered students</span>
       </div>
       {rows.map((r) => (
-        <div key={r.name} style={{ display: "grid", gridTemplateColumns: cols, gap: "6px 18px", alignItems: "center", padding: "7px 0", borderTop: "1px solid var(--line)" }}>
-          <div style={{ fontWeight: 600, fontSize: 14, overflow: "hidden", textOverflow: "ellipsis" }} title={r.name}>{r.name}<div style={{ fontSize: 11, color: "var(--muted)", fontWeight: 400 }}>{r.registered} registered · avg best {r.avgBest ?? "-"}%</div></div>
+        <div key={r.name} style={{ display: "grid", gridTemplateColumns: cols, gap: "6px 18px", alignItems: "center", padding: "7px 0", borderTop: "1px solid var(--line)", opacity: r.appeared < MIN_N ? 0.55 : 1 }}>
+          <div style={{ fontWeight: 600, fontSize: 14, overflow: "hidden", textOverflow: "ellipsis" }} title={r.name}>{r.name}<div style={{ fontSize: 11, color: "var(--muted)", fontWeight: 400 }}>{r.registered} registered · avg best {r.avgBest ?? "-"}%{r.appeared < MIN_N ? " · small group" : ""}</div></div>
           <Bar v={r.appeared} max={maxN} color={BLUE} label={`${r.appeared} (${total ? Math.round((100 * r.appeared) / total) : 0}%)`} title={`${r.name}: ${r.appeared} of ${r.registered} registered students appeared (${r.appearedPct}%). Share of all who appeared: ${r.sharePct}%.`} />
           {r.avgPercentile == null ? <span style={{ color: "var(--muted)", fontSize: 13 }}>No mock yet</span> : <Bar v={r.avgPercentile} max={100} color={GREEN} label={`${r.avgPercentile}`} title={`${r.name}: average national percentile ${r.avgPercentile}, average best score ${r.avgBest ?? "-"}%.`} />}
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}><div style={{ flex: 1 }}><Mix b={r.bands} name={r.name} /></div><b style={{ fontSize: 13, minWidth: 64 }}>{r.readyPct}% ready</b></div>
@@ -92,20 +93,153 @@ function ScoreSpread({ students }: { students: Stu[] }) {
   );
 }
 
+
+const MIN_N = 20;
+const REAL = { mean: 46.28, pass: 38.6 }; // NSCT 2026 national result published by HEC (different test and population, for orientation only)
+const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+const r1 = (v: number | null) => (v == null ? "-" : String(Math.round(v * 10) / 10));
+
+function Note({ children }: { children: React.ReactNode }) { return <p className="tiny muted" style={{ margin: "10px 0 0" }}>{children}</p>; }
+
+/** Do the parts add up to the total? Shown under group charts so a wrong report is caught, not published. */
+function SumCheck({ rows, total }: { rows: Group[]; total: number }) {
+  const sum = rows.reduce((a, r) => a + r.registered, 0);
+  return sum === total
+    ? <p className="tiny" style={{ color: "#0B7A5E", margin: "6px 0 0" }}>Check passed: the {rows.length} groups add up to all {total.toLocaleString()} registered students.</p>
+    : <p className="tiny" style={{ color: "#B3372D", margin: "6px 0 0" }}>Check failed: the groups add up to {sum.toLocaleString()} but {total.toLocaleString()} students are registered. Tell the admin.</p>;
+}
+
+function Overview({ o, students }: { o: Data["overall"] & { funnel?: { step: string; n: number }[]; mockAvg?: { n: number; avg: number | null; attempts: number }[] }; students: Stu[] }) {
+  const took = students.filter((x) => x.best != null);
+  const scores = took.map((x) => x.best!);
+  const sorted = [...scores].sort((a, b) => a - b);
+  const med = sorted.length ? (sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2) : null;
+  const mu = mean(scores);
+  const sd = mu == null || scores.length < 2 ? null : Math.sqrt(scores.reduce((a, v) => a + (v - mu) ** 2, 0) / (scores.length - 1));
+  const passPct = scores.length ? (100 * scores.filter((v) => v >= 50).length) / scores.length : null;
+  const readyPct = scores.length ? (100 * scores.filter((v) => v >= 70).length) / scores.length : null;
+  const bins = Array.from({ length: 10 }, (_, i) => scores.filter((v) => Math.min(9, Math.floor(v / 10)) === i).length);
+  const mx = Math.max(1, ...bins);
+
+  const funnel = o.funnel ?? [];
+  const f0 = funnel[0]?.n || 1;
+
+  // Section I (ten core courses, 75% of Part A) and Section II (domain courses, 25% of Part A), from each student's own course results.
+  const coreKeys = new Set(ALL_SUBJECTS.filter((x) => x.section === 1).map((x) => x.key as string));
+  const perStudent = took.map((x) => {
+    const sec = x.sections ?? {};
+    const c = Object.entries(sec).filter(([k]) => coreKeys.has(k)).map(([, v]) => v);
+    const d = Object.entries(sec).filter(([k]) => sectionOf(k) === 2).map(([, v]) => v);
+    return { s1: mean(c), s2: mean(d) };
+  });
+  const s1 = mean(perStudent.map((x) => x.s1).filter((v): v is number => v != null));
+  const s2list = perStudent.map((x) => x.s2).filter((v): v is number => v != null);
+  const s2 = mean(s2list);
+  const partA = s1 != null && s2 != null ? 0.75 * s1 + 0.25 * s2 : null;
+  const domainRows = ALL_SUBJECTS.filter((x) => x.section === 2).map((x) => {
+    const v = took.map((t) => t.sections?.[x.key]).filter((q): q is number => q != null);
+    return { key: x.key, name: x.name, n: v.length, avg: mean(v) };
+  }).filter((x) => x.n > 0).sort((a, b) => (a.avg ?? 0) - (b.avg ?? 0));
+
+  const both = students.filter((x) => x.change != null);
+  const improved = both.filter((x) => x.change! > 0).length;
+  const delta = mean(both.map((x) => x.change!));
+  const mocks = (o.mockAvg ?? []);
+
+  if (!took.length) return <Card title="Overview" style={{ marginTop: 14 }}><div className="empty">No mock results yet.</div></Card>;
+  return (
+    <>
+      <div className="grid g2" style={{ marginTop: 14, alignItems: "start" }}>
+        <Card title="From registration to readiness">
+          {funnel.map((f, i) => (
+            <div key={f.step} style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: 12, alignItems: "center", margin: "8px 0" }}>
+              <div style={{ fontSize: 13, textAlign: "right" }}>{f.step}</div>
+              <Bar v={f.n} max={f0} color={BLUE} label={`${f.n} (${Math.round((100 * f.n) / f0)}%)`} title={`${f.step}: ${f.n} students, ${Math.round((100 * f.n) / f0)}% of registered${i ? `. ${funnel[i - 1].n ? Math.round((100 * (funnel[i - 1].n - f.n)) / funnel[i - 1].n) : 0}% fewer than the step before.` : "."}`} />
+            </div>
+          ))}
+          <div style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: 12, alignItems: "center", margin: "8px 0" }}>
+            <div style={{ fontSize: 13, textAlign: "right" }}>Ready (70%+)</div>
+            <Bar v={o.bands.Ready} max={f0} color={GREEN} label={`${o.bands.Ready} (${Math.round((100 * o.bands.Ready) / f0)}%)`} title="Students whose best mock score is 70% or more." />
+          </div>
+          <Note>Each bar is a share of all {o.registered.toLocaleString()} registered students. A student counts at a step only after submitting that mock.</Note>
+        </Card>
+        <Card title="Mock by mock progress">
+          {mocks.map((m) => (
+            <div key={m.n} style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: 12, alignItems: "center", margin: "8px 0" }}>
+              <div style={{ fontSize: 13, textAlign: "right" }}>Mock {m.n}<div className="tiny muted">{m.attempts} tests</div></div>
+              {m.avg == null ? <span className="muted small">No tests yet</span> : <Bar v={m.avg} max={100} color={m.attempts < MIN_N ? GREY : BLUE} label={`${Math.round(m.avg)}%`} title={`Average score of ${m.attempts} Mock ${m.n} tests.`} />}
+            </div>
+          ))}
+          <div style={{ borderTop: "1px solid var(--line)", marginTop: 12, paddingTop: 10, fontSize: 13 }}>
+            {both.length < MIN_N ? <span className="muted">Only {both.length} students took more than one mock, too few to say if scores improve.</span>
+              : <>Among <b>{both.length}</b> students who took more than one mock, <b>{Math.round((100 * improved) / both.length)}%</b> improved. Average change from first to latest mock: <b>{(delta ?? 0) >= 0 ? "+" : ""}{r1(delta)} points</b>.</>}
+          </div>
+          <Note>Averages compare different groups of students, so a lower Mock 3 can simply mean different students. Grey bars have fewer than {MIN_N} tests.</Note>
+        </Card>
+      </div>
+
+      <Card title="Where best mock scores fall" style={{ marginTop: 14 }} right={<span className="tiny muted">{took.length} students who appeared</span>}>
+        <div style={{ position: "relative", height: 170, display: "grid", gridTemplateColumns: "repeat(10, 1fr)", alignItems: "end" }}>
+          {bins.map((n, i) => (
+            <div key={i} title={`${i * 10} to ${i === 9 ? 100 : i * 10 + 9}%: ${n} students (${Math.round((100 * n) / took.length)}%)`} style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: "center", padding: "0 4px" }}>
+              <b style={{ fontSize: 12 }}>{n}</b>
+              <div style={{ width: "100%", height: `${(100 * n) / mx}%`, minHeight: n ? 3 : 0, background: i >= 7 ? GREEN : i >= 5 ? "#F2B84B" : RED, borderRadius: "4px 4px 0 0" }} />
+            </div>
+          ))}
+          {[[5, "Pass line 50"], [7, "Ready line 70"]].map(([i, t]) => (
+            <div key={String(i)} style={{ position: "absolute", left: `${(i as number) * 10}%`, top: 0, bottom: 0, borderLeft: "2px dashed #14213D" }}><span style={{ position: "absolute", top: -2, left: 6, fontSize: 11, fontWeight: 700, whiteSpace: "nowrap" }}>{t}</span></div>
+          ))}
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(10, 1fr)", fontSize: 11, color: "var(--muted)", textAlign: "center", marginTop: 4 }}>{bins.map((_, i) => <span key={i}>{i * 10}{i === 9 ? "-100" : `-${i * 10 + 9}`}</span>)}</div>
+        <div className="grid g4" style={{ marginTop: 14 }}>
+          <Stat k="Average" v={`${r1(mu)}%`} d={`Median ${r1(med)}%`} />
+          <Stat k="Spread" v={sd == null ? "-" : `${r1(sd)}`} d="Standard deviation, in points" />
+          <Stat k="Score 50 or more" v={`${r1(passPct)}%`} d="Share of students who appeared" />
+          <Stat k="Score 70 or more" v={`${r1(readyPct)}%`} d="Counted as ready" />
+        </div>
+        <div style={{ border: "1px solid var(--line)", background: "#F7F9FC", borderRadius: 10, padding: "10px 14px", marginTop: 12, fontSize: 13 }}>
+          <b>For orientation: the real NSCT 2026</b> had a national average of <b>{REAL.mean}</b> and <b>{REAL.pass}%</b> of candidates scored 50 or more (HEC report). {passPct != null && mu != null && <>These students average <b>{r1(mu)}</b> with <b>{r1(passPct)}%</b> at 50 or more. </>}<span className="muted">This is a different test and a different group of students, so treat it as a reference point, not a ranking.</span>
+        </div>
+      </Card>
+
+      <Card title="NSCT 2027 paper: Section I, Section II and Part B" style={{ marginTop: 14 }}>
+        <div className="grid g4">
+          <Stat k="Section I average" v={s1 == null ? "-" : `${Math.round(s1)}%`} d="Ten Computing Core courses. 75% of Part A" />
+          <Stat k="Section II average" v={s2 == null ? "-" : `${Math.round(s2)}%`} d={`Domain courses of each programme. 25% of Part A. ${s2list.length} students`} />
+          <Stat k="Part A estimate" v={partA == null ? "-" : `${Math.round(partA)}%`} d="75% Section I plus 25% Section II" />
+          <Stat k="Part B" v="Own report" d="Prompt writing is marked separately. See Part B results" />
+        </div>
+        {domainRows.length > 0 && (
+          <div style={{ marginTop: 14 }}>
+            <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 6 }}>Section II: average by domain course</div>
+            {domainRows.map((d) => (
+              <div key={d.key} style={{ display: "grid", gridTemplateColumns: "minmax(160px,280px) 1fr", gap: 12, alignItems: "center", margin: "6px 0", opacity: d.n < MIN_N ? 0.6 : 1 }}>
+                <div style={{ fontSize: 13, textAlign: "right" }}>{d.name}<div className="tiny muted">{d.n} students{d.n < MIN_N ? ", small group" : ""}</div></div>
+                <Bar v={d.avg!} max={100} color={d.n < MIN_N ? GREY : d.avg! < 40 ? RED : d.avg! < 60 ? "#F2B84B" : GREEN} label={`${Math.round(d.avg!)}%`} title={`${d.name}: average ${Math.round(d.avg!)}% across ${d.n} students.`} />
+              </div>
+            ))}
+            <Note>Each programme has its own three domain courses, so compare a domain course only with other domain courses, not with Section I. Courses from older 2026 papers are not counted here.</Note>
+          </div>
+        )}
+      </Card>
+    </>
+  );
+}
+
 function Insight({ rows, noun }: { rows: Group[]; noun: string }) {
-  const done = rows.filter((r) => r.avgPercentile != null && r.appeared > 0);
-  if (done.length < 2) return null;
+  const done = rows.filter((r) => r.avgPercentile != null && r.appeared >= MIN_N);
+  if (done.length < 2) return <p className="small" style={{ marginTop: 14, marginBottom: 0, color: "var(--muted)" }}>Groups with fewer than {MIN_N} students who appeared are shown in grey and left out of the comparison, because one or two students can swing their average.</p>;
   const most = [...rows].sort((a, b) => b.appeared - a.appeared)[0], best = done[0], low = done[done.length - 1];
   return (
     <p className="small" style={{ marginTop: 14, marginBottom: 0, color: "var(--muted)" }}>
-      <b style={{ color: "var(--ink)" }}>{most.name}</b> has the largest participation ({most.appeared} students). <b style={{ color: "var(--ink)" }}>{best.name}</b> shows the strongest average percentile ({best.avgPercentile}), while <b style={{ color: "var(--ink)" }}>{low.name}</b> ({low.avgPercentile}) needs focused support. Hover any bar for detail.
+      <b style={{ color: "var(--ink)" }}>{most.name}</b> has the largest participation ({most.appeared} students). <b style={{ color: "var(--ink)" }}>{best.name}</b> shows the strongest average percentile ({best.avgPercentile}), while <b style={{ color: "var(--ink)" }}>{low.name}</b> ({low.avgPercentile}) needs focused support. Groups with fewer than {MIN_N} students who appeared are shown in grey and left out of this comparison. Hover any bar for detail.
     </p>
   );
 }
 
 /** Result reports: subject-wise, student-wise, department, program, campus and university views of mock results. */
 export default function ResultReports() {
-  const [tab, setTab] = useState<TabKey>("subjects");
+  const [tab, setTab] = useState<TabKey>("overview");
   const [f, setF] = useState({ department: "", campus: "", university: "" });
   const [q, setQ] = useState("");
   const [band, setBand] = useState("");
@@ -128,7 +262,7 @@ export default function ResultReports() {
 
   const o = data?.overall;
   const showUni = !!data && (data.isAdmin || data.universities.length > 1);
-  const tabs: [TabKey, string][] = [["subjects", "Course-wise"], ["attributes", "Graduate attributes"], ["students", "Student-wise"], ["dept", "Department-wise"], ["programs", "Program-wise"], ["campus", "Campus-wise"], ...(showUni ? [["uni", "University-wise"] as [TabKey, string]] : [])];
+  const tabs: [TabKey, string][] = [["overview", "Overview"], ["subjects", "Course-wise"], ["attributes", "Graduate attributes"], ["students", "Student-wise"], ["dept", "Department-wise"], ["programs", "Program-wise"], ["campus", "Campus-wise"], ...(showUni ? [["uni", "University-wise"] as [TabKey, string]] : [])];
 
   return (
     <Page title="Result reports" sub="Mock test results by subject, student, department, program, campus and university. Percentile compares each student with every student in Pakistan who took a TayariHub mock."
@@ -147,6 +281,8 @@ export default function ResultReports() {
             <Stat k="Ready for NSCT" v={o.bands.Ready} d="Best mock score 70% or more" />
           </div>
           <Tabs tabs={tabs} value={tab} onChange={setTab} />
+
+          {tab === "overview" && <Overview o={o as never} students={data.students} />}
 
           {tab === "subjects" && (
             <Card title="Subject-wise proficiency breakdown" style={{ marginTop: 14 }}>
@@ -206,13 +342,13 @@ export default function ResultReports() {
           )}
 
           {tab === "dept" && <ScoreSpread students={data.students} />}
-          {tab === "dept" && <Card title="Department-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.deptGroups, "Department", "Department-wise participation and performance", "department-graph.png")}><GroupChart rows={data.deptGroups} noun="Department" total={o.tookMock} /><Insight rows={data.deptGroups} noun="department" /></Card>}
+          {tab === "dept" && <Card title="Department-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.deptGroups, "Department", "Department-wise participation and performance", "department-graph.png")}><GroupChart rows={data.deptGroups} noun="Department" total={o.tookMock} /><SumCheck rows={data.deptGroups} total={o.registered} /><Insight rows={data.deptGroups} noun="department" /></Card>}
           {tab === "programs" && <ScoreSpread students={data.students} />}
-          {tab === "programs" && <Card title="Program-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.programs, "Program", "Program-wise participation and performance", "program-graph.png")}><GroupChart rows={data.programs} noun="Program" total={o.tookMock} /><Insight rows={data.programs} noun="program" /></Card>}
+          {tab === "programs" && <Card title="Program-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.programs, "Program", "Program-wise participation and performance", "program-graph.png")}><GroupChart rows={data.programs} noun="Program" total={o.tookMock} /><SumCheck rows={data.programs} total={o.registered} /><Insight rows={data.programs} noun="program" /></Card>}
           {tab === "campus" && <ScoreSpread students={data.students} />}
-          {tab === "campus" && <Card title="Campus-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.campuses, "Campus", "Campus-wise participation and performance", "campus-graph.png")}><GroupChart rows={data.campuses} noun="Campus" total={o.tookMock} /><Insight rows={data.campuses} noun="campus" /></Card>}
+          {tab === "campus" && <Card title="Campus-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.campuses, "Campus", "Campus-wise participation and performance", "campus-graph.png")}><GroupChart rows={data.campuses} noun="Campus" total={o.tookMock} /><SumCheck rows={data.campuses} total={o.registered} /><Insight rows={data.campuses} noun="campus" /></Card>}
           {tab === "uni" && <ScoreSpread students={data.students} />}
-          {tab === "uni" && <Card title="University-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.universities, "University", "University-wise participation and performance", "university-graph.png")}><GroupChart rows={data.universities} noun="University" total={o.tookMock} /><Insight rows={data.universities} noun="university" /></Card>}
+          {tab === "uni" && <Card title="University-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.universities, "University", "University-wise participation and performance", "university-graph.png")}><GroupChart rows={data.universities} noun="University" total={o.tookMock} /><SumCheck rows={data.universities} total={o.registered} /><Insight rows={data.universities} noun="university" /></Card>}
           {["dept", "programs", "campus", "uni"].includes(tab) && <p className="tiny muted" style={{ marginTop: 12 }}>Percentages in the blue bars are each group&apos;s share of all students who appeared. Groups are ordered by average national percentile.</p>}
         </>
       )}

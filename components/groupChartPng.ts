@@ -25,8 +25,10 @@ export function downloadGroupChartPng(rows: PngGroup[], noun: string, title: str
   rows.forEach((r, i) => {
     const y = top + i * rowH;
     g.strokeStyle = LINE; g.beginPath(); g.moveTo(pad, y); g.lineTo(W - pad, y); g.stroke();
+    const small = r.appeared < 20;
+    g.globalAlpha = small ? 0.55 : 1;
     g.fillStyle = INK; g.font = "600 14px Arial"; g.fillText(fit(r.name, left - pad - 16), pad, y + 20);
-    g.fillStyle = MUTED; g.font = "11px Arial"; g.fillText(`${r.registered} registered, avg best ${r.avgBest ?? "-"}%`, pad, y + 37);
+    g.fillStyle = MUTED; g.font = "11px Arial"; g.fillText(`${r.registered} registered, avg best ${r.avgBest ?? "-"}%${small ? ", small group (under 20)" : ""}`, pad, y + 37);
     const bar = (x: number, v: number, max: number, col: string, label: string) => {
       const w = Math.max(2, (colW - 60) * (v / max));
       g.fillStyle = col; g.fillRect(x, y + 11, w, 22);
@@ -39,6 +41,7 @@ export function downloadGroupChartPng(rows: PngGroup[], noun: string, title: str
     const bw = colW - 80; let x = x3;
     for (const [k, col] of BANDS) { const w = (bw * r.bands[k]) / tot; if (w > 0) { g.fillStyle = col; g.fillRect(x, y + 11, Math.max(1, w - 2), 22); x += w; } }
     g.fillStyle = INK; g.font = "700 13px Arial"; g.fillText(`${r.readyPct}% ready`, x3 + bw + 8, y + 27);
+    g.globalAlpha = 1;
   });
   const ly = top + rows.length * rowH + 30;
   let lx = pad; g.font = "12px Arial";

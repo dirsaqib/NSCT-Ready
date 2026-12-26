@@ -236,7 +236,8 @@ function CourseMatrix({ students, keyOf, noun }: { students: Stu[]; keyOf: (s: S
   const rows = names.map((name) => {
     const g = took.filter((x) => keyOf(x) === name);
     const av = (k: string) => { const v = g.map((x) => x.sections![k]).filter((q): q is number => q != null); return v.length ? { v: Math.round(v.reduce((a, b) => a + b, 0) / v.length), n: v.length } : null; };
-    return { name, n: g.length, core: SUBJECTS.map((c) => av(c.key)), dom: domain.map((c) => ({ c, a: av(c.key) })).filter((d) => d.a) };
+    const all = [...SUBJECTS, ...domain].map((c) => ({ c, a: av(c.key) })).filter((d) => d.a && d.a.n >= Math.min(5, g.length)).sort((a, b) => a.a!.v - b.a!.v);
+    return { name, n: g.length, weak: all.slice(0, 3), core: SUBJECTS.map((c) => av(c.key)), dom: domain.map((c) => ({ c, a: av(c.key) })).filter((d) => d.a) };
   }).sort((a, b) => b.n - a.n);
   if (!rows.length) return null;
   return (
@@ -246,6 +247,7 @@ function CourseMatrix({ students, keyOf, noun }: { students: Stu[]; keyOf: (s: S
           <thead><tr>
             <th style={{ textAlign: "left", padding: "6px 8px", minWidth: 150 }}>{noun}</th>
             <th style={{ padding: "6px 6px" }}>Appeared</th>
+            <th style={{ textAlign: "left", padding: "6px 8px", minWidth: 190 }}>Weakest 3 courses</th>
             {SUBJECTS.map((c) => <th key={c.key} title={c.name} style={{ padding: "6px 6px", cursor: "help" }}>{c.key}</th>)}
             <th style={{ textAlign: "left", padding: "6px 8px", minWidth: 220 }}>Domain courses (Section II)</th>
           </tr></thead>
@@ -254,6 +256,7 @@ function CourseMatrix({ students, keyOf, noun }: { students: Stu[]; keyOf: (s: S
               <tr key={r.name} style={{ borderTop: "1px solid var(--line)", opacity: r.n < MIN_N ? 0.6 : 1 }}>
                 <td style={{ padding: "6px 8px", fontWeight: 600 }}>{r.name}{r.n < MIN_N && <span className="tiny muted" style={{ fontWeight: 400 }}> small group</span>}</td>
                 <td style={{ textAlign: "center" }}>{r.n}</td>
+                <td style={{ padding: "6px 8px" }}>{r.weak.map((d) => <span key={d.c.key} title={`${d.c.name}: ${d.a!.v}%`} style={{ display: "inline-block", margin: "2px 4px 2px 0", padding: "2px 7px", borderRadius: 999, background: "#F8CFC9", fontWeight: 700 }}>{d.c.key} {d.a!.v}%</span>)}</td>
                 {r.core.map((a, i) => <td key={i} title={a ? `${SUBJECTS[i].name}: ${a.v}% (${a.n} students)` : "No data"} style={{ textAlign: "center", padding: "6px 4px", background: a && r.n >= MIN_N ? tone(a.v) : a ? "#EEF1F5" : "transparent", fontWeight: 600 }}>{a ? a.v : "-"}</td>)}
                 <td style={{ padding: "6px 8px" }}>{r.dom.length ? r.dom.map((d) => <span key={d.c.key} title={`${d.c.name}: ${d.a!.n} students`} style={{ display: "inline-block", margin: "2px 4px 2px 0", padding: "2px 7px", borderRadius: 999, background: r.n >= MIN_N ? tone(d.a!.v) : "#EEF1F5", fontWeight: 600 }}>{d.c.key} {d.a!.v}%</span>) : <span className="muted">-</span>}</td>
               </tr>

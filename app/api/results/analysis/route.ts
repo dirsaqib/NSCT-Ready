@@ -36,8 +36,9 @@ export async function GET(req: Request) {
     if ((scope as { universityId?: string }).universityId) await linkUnassigned((scope as { universityId: string }).universityId).catch(() => 0);
     // Close tests whose time ended without a submit, so every student who sat a mock is included.
     await sweepExpired(u.role === "ADMIN" && !sp.get("universityId") ? {} : { user: { profile: { is: scope } } }, 25, 6000).catch(() => null);
-    const deptFilter = sp.get("department") || "", campusFilter = sp.get("campus") || "", uniFilter = sp.get("university") || "";
-    const where = { ...scope, ...(deptFilter ? { departmentId: deptFilter } : {}), ...(campusFilter ? { campusId: campusFilter } : {}), ...(uniFilter && u.role === "ADMIN" ? { universityId: uniFilter } : {}) };
+    const deptFilter = sp.get("department") || "", campusFilter = sp.get("campus") || "", uniFilter = sp.get("university") || "", progFilter = (sp.get("program") || "").trim();
+    const baseWhere = { ...scope, ...(deptFilter ? { departmentId: deptFilter } : {}), ...(campusFilter ? { campusId: campusFilter } : {}), ...(uniFilter && u.role === "ADMIN" ? { universityId: uniFilter } : {}) };
+    const where = { ...baseWhere, ...(progFilter ? { program: { equals: progFilter, mode: "insensitive" as const } } : {}) };
 
     const [profiles, attempts] = await Promise.all([
       prisma.profile.findMany({ where, select: { userId: true, fullName: true, rollNumber: true, program: true, semester: true, section: true, departmentId: true, department: { select: { name: true } }, campusId: true, campusName: true, campus: { select: { name: true } }, universityId: true, university: { select: { name: true, groupName: true } }, user: { select: { lastSeenAt: true, status: true } } } }),
@@ -119,7 +120,22 @@ export async function GET(req: Request) {
     const universities = groupBy((x) => x.university);
     const deptGroups = groupBy((x) => x.department);
     const uniq = (xs: [string | null, string | undefined][]) => [...new Map(xs.filter((x) => x[0] && x[1]) as [string, string][]).entries()].map(([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name));
-    const filters = { departments: uniq(profiles.map((p) => [p.departmentId, p.department?.name])), campuses: uniq(profiles.map((p) => [p.campusId, p.campus ? campusLabel(p.campus.name, p.university?.name, p.university?.groupName) : undefined])), universities: u.role === "ADMIN" ? uniq(profiles.map((p) => [p.universityId, p.university?.name])) : [] };
+    // Each dropdown lists what exists under the choices above it (university, then campus, then department, then program), so a choice never hides the other options.
+    const optSel = { universityId: true, campusId: true, departmentId: true, program: true, campus: { select: { name: true } }, department: { select: { name: true } }, university: { select: { name: true, groupName: true } } } as const;
+    const optRows = await prisma.profile.findMany({ where: scope, select: optSel });
+    const L = (rows: typeof optRows) => rows;
+    const stepUni = L(optRows);
+    const stepCampus = stepUni.filter((r) => !uniFilter || r.universityId === uniFilter || u.role !== "ADMIN");
+    const stepDept = stepCampus.filter((r) => !campusFilter || r.campusId === campusFilter);
+    const stepProg = stepDept.filter((r) => !deptFilter || r.departmentId === deptFilter);
+    const progSet = new Set<string>();
+    for (const r of stepProg) { const k = (r.program || "").trim().toUpperCase(); if (k) progSet.add(k); }
+    const filters = {
+      programs: [...progSet].sort().map((k) => ({ id: k, name: k })),
+      departments: uniq(stepDept.map((p) => [p.departmentId, p.department?.name])),
+      campuses: uniq(stepCampus.map((p) => [p.campusId, p.campus ? campusLabel(p.campus.name, p.university?.name, p.university?.groupName) : undefined])),
+      universities: u.role === "ADMIN" ? uniq(stepUni.map((p) => [p.universityId, p.university?.name])) : [],
+    };
     students.sort((a, b) => (b.best ?? -1) - (a.best ?? -1) || a.rollNumber.localeCompare(b.rollNumber));
 
     const nationalAvg = avg(national);

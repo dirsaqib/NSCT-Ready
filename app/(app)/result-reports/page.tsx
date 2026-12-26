@@ -11,7 +11,7 @@ type Stu = { userId: string; fullName: string; rollNumber: string; program: stri
 type Data = {
   overall: { registered: number; tookMock: number; tookPct: number; avgBest: number | null; avgPercentile: number | null; nationalTakers: number; nationalAvg: number | null; bands: Bands; sections: Sec[]; attempts: number };
   deptGroups: Group[]; programs: Group[]; campuses: Group[]; universities: Group[]; students: Stu[];
-  filters: { departments: { id: string; name: string }[]; campuses: { id: string; name: string }[]; universities: { id: string; name: string }[] }; isAdmin: boolean; scoped: boolean;
+  filters: { programs?: { id: string; name: string }[]; departments: { id: string; name: string }[]; campuses: { id: string; name: string }[]; universities: { id: string; name: string }[] }; isAdmin: boolean; scoped: boolean;
 };
 type TabKey = "overview" | "subjects" | "attributes" | "students" | "dept" | "programs" | "campus" | "uni";
 
@@ -240,13 +240,13 @@ function Insight({ rows, noun }: { rows: Group[]; noun: string }) {
 /** Result reports: subject-wise, student-wise, department, program, campus and university views of mock results. */
 export default function ResultReports() {
   const [tab, setTab] = useState<TabKey>("overview");
-  const [f, setF] = useState({ department: "", campus: "", university: "" });
+  const [f, setF] = useState({ university: "", campus: "", department: "", program: "" });
   const [q, setQ] = useState("");
   const [band, setBand] = useState("");
-  const qs = `department=${encodeURIComponent(f.department)}&campus=${encodeURIComponent(f.campus)}&university=${encodeURIComponent(f.university)}`;
+  const qs = `department=${encodeURIComponent(f.department)}&campus=${encodeURIComponent(f.campus)}&university=${encodeURIComponent(f.university)}&program=${encodeURIComponent(f.program)}`;
   const { data, error } = useApi<Data>(`/api/results/analysis?${qs}`, [qs]);
   const pick = (list: { id: string; name: string }[] | undefined, id: string) => list?.find((x) => x.id === id)?.name;
-  const filterText = [pick(data?.filters.universities, f.university), pick(data?.filters.campuses, f.campus), pick(data?.filters.departments, f.department)].filter(Boolean).join(", ");
+  const filterText = [pick(data?.filters.universities, f.university), pick(data?.filters.campuses, f.campus), pick(data?.filters.departments, f.department), f.program].filter(Boolean).join(", ");
   const pngBtn = (rows: Group[], noun: string, title: string, file: string) => <button className="btn sm sec" onClick={() => downloadGroupChartPng(rows, noun, title, filterText, file)}>Download graph (PNG)</button>;
 
   const subjects = useMemo(() => (data?.overall.sections ?? []).filter((s) => s.pct != null).sort((a, b) => a.pct! - b.pct!), [data]);
@@ -255,7 +255,7 @@ export default function ResultReports() {
     .sort((a, b) => (b.percentile ?? -1) - (a.percentile ?? -1) || a.rollNumber.localeCompare(b.rollNumber)), [data, q, band]);
 
   const sel = (key: keyof typeof f, opts: { id: string; name: string }[], all: string) => opts.length > 1 && (
-    <select className="input" style={{ width: "auto" }} value={f[key]} onChange={(e) => setF({ ...f, [key]: e.target.value })}>
+    <select className="input" style={{ width: "auto" }} value={f[key]} onChange={(e) => { const order = ["university", "campus", "department", "program"]; const nf = { ...f, [key]: e.target.value } as typeof f; order.slice(order.indexOf(key) + 1).forEach((k) => { (nf as Record<string, string>)[k] = ""; }); setF(nf); }}>
       <option value="">{all}</option>{opts.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
     </select>
   );
@@ -270,6 +270,7 @@ export default function ResultReports() {
         {data && sel("university", data.filters.universities, "All universities")}
         {data && sel("campus", data.filters.campuses, "All campuses")}
         {data && !data.scoped && sel("department", data.filters.departments, "All departments")}
+        {data && sel("program", data.filters.programs ?? [], "All programs")}
         <button className="btn sec" onClick={() => download(`/api/results/analysis?format=xlsx&${qs}`, "result-reports.xlsx")}>Download (Excel)</button>
       </div>}>
       {!data || !o ? <Loading error={error} /> : (

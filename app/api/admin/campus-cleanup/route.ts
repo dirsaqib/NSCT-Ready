@@ -49,6 +49,7 @@ const Op = z.discriminatedUnion("op", [
   z.object({ op: z.literal("relink") }),
   z.object({ op: z.literal("mergeUniversity"), fromId: z.string(), intoId: z.string(), dryRun: z.boolean().optional() }),
   z.object({ op: z.literal("fillCampus"), dryRun: z.boolean().optional() }),
+  z.object({ op: z.literal("normalizePrograms"), dryRun: z.boolean().optional() }),
   z.object({ op: z.literal("fillDepartments"), groupName: z.string().min(2).max(80), mainCampusContains: z.string().min(2).max(40), dryRun: z.boolean().optional() }),
   z.object({ op: z.literal("removeDepartment"), groupName: z.string().min(2).max(80), departmentName: z.string().min(2).max(120), keepCampusContains: z.string().min(2).max(40), dryRun: z.boolean().optional() }),
   z.object({ op: z.literal("assignDepartment"), groupName: z.string().min(2).max(80), departmentName: z.string().min(2).max(120), programContains: z.array(z.string().min(2).max(40)).min(1).max(8), dryRun: z.boolean().optional() }),
@@ -84,6 +85,20 @@ export const POST = handle(async (req: Request) => {
     await prisma.university.update({ where: { id: b.universityId }, data: { groupName: b.groupName?.trim() || null } });
     await audit(u.id, "campus.group", b.universityId, { groupName: b.groupName });
     return { ok: true };
+  }
+  if (b.op === "normalizePrograms") {
+    // Same programme written two ways (BSCYS and BS Cyber Security) becomes one value.
+    const map: Record<string, string> = { bscys: "BS Cyber Security", bscs: "BS Computer Science", bsit: "BS Information Technology", bsse: "BS Software Engineering", bsai: "BS Artificial Intelligence", bsds: "BS Data Science" };
+    const out: Record<string, number> = {};
+    for (const [from, to] of Object.entries(map)) {
+      const where = { program: { equals: from, mode: "insensitive" as const } };
+      const n = await prisma.profile.count({ where });
+      if (!n) continue;
+      out[`${from} -> ${to}`] = n;
+      if (!b.dryRun) await prisma.profile.updateMany({ where, data: { program: to } });
+    }
+    if (!b.dryRun) await audit(u.id, "campus.normalizePrograms", "profiles", out);
+    return { ok: true, dryRun: !!b.dryRun, changed: out };
   }
   if (b.op === "fillDepartments") {
     // Students with no department: on the main campus the program decides the department, on every other campus they go to Computer Science.

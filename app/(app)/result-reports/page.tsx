@@ -30,22 +30,65 @@ function Bar({ v, max, color, label, title }: { v: number; max: number; color: s
 }
 
 /** Participation and performance for any grouping, as two aligned bars on one row (two scales, never one dual axis). */
+const BAND_COLORS: Record<keyof Bands, string> = { Ready: GREEN, "Almost ready": "#F2B84B", "Needs work": RED, "Not started": "#C9D1DE" };
+
+/** Stacked bar of how all registered students split across the four readiness bands. */
+function Mix({ b, name }: { b: Bands; name: string }) {
+  const keys = Object.keys(BAND_COLORS) as (keyof Bands)[];
+  const tot = keys.reduce((a, k) => a + b[k], 0) || 1;
+  return (
+    <div title={`${name}: ${keys.map((k) => `${k} ${b[k]}`).join(", ")}`} style={{ display: "flex", height: 18, borderRadius: 4, overflow: "hidden", background: "#EEF1F6" }}>
+      {keys.map((k) => b[k] > 0 && <div key={k} style={{ width: `${(100 * b[k]) / tot}%`, background: BAND_COLORS[k], borderRight: "2px solid #fff" }} />)}
+    </div>
+  );
+}
+
+function BandLegend() {
+  return <span style={{ display: "inline-flex", gap: 12, flexWrap: "wrap" }}>{(Object.keys(BAND_COLORS) as (keyof Bands)[]).map((k) => <span key={k}><i style={{ display: "inline-block", width: 10, height: 10, background: BAND_COLORS[k], borderRadius: 2, marginRight: 5 }} />{k}</span>)}</span>;
+}
+
 function GroupChart({ rows, noun, total }: { rows: Group[]; noun: string; total: number }) {
   const maxN = Math.max(1, ...rows.map((r) => r.appeared));
   if (!rows.length) return <div className="empty">No data yet.</div>;
+  const cols = "minmax(110px,190px) 1fr 1fr 1.3fr";
   return (
     <div>
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(110px,190px) 1fr 1fr", gap: "6px 18px", alignItems: "center", fontSize: 12, color: "var(--muted)", fontWeight: 600, marginBottom: 6 }}>
-        <span>{noun}</span><span><i style={{ display: "inline-block", width: 10, height: 10, background: BLUE, borderRadius: 2, marginRight: 6 }} />Students who appeared</span><span><i style={{ display: "inline-block", width: 10, height: 10, background: GREEN, borderRadius: 2, marginRight: 6 }} />Average national percentile</span>
+      <div style={{ display: "grid", gridTemplateColumns: cols, gap: "6px 18px", alignItems: "center", fontSize: 12, color: "var(--muted)", fontWeight: 600, marginBottom: 6 }}>
+        <span>{noun}</span><span><i style={{ display: "inline-block", width: 10, height: 10, background: BLUE, borderRadius: 2, marginRight: 6 }} />Students who appeared</span><span><i style={{ display: "inline-block", width: 10, height: 10, background: GREEN, borderRadius: 2, marginRight: 6 }} />Average national percentile</span><span>Readiness of registered students</span>
       </div>
       {rows.map((r) => (
-        <div key={r.name} style={{ display: "grid", gridTemplateColumns: "minmax(110px,190px) 1fr 1fr", gap: "6px 18px", alignItems: "center", padding: "7px 0", borderTop: "1px solid var(--line)" }}>
-          <div style={{ fontWeight: 600, fontSize: 14, overflow: "hidden", textOverflow: "ellipsis" }} title={r.name}>{r.name}<div style={{ fontSize: 11, color: "var(--muted)", fontWeight: 400 }}>{r.registered} registered · {r.readyPct}% ready</div></div>
+        <div key={r.name} style={{ display: "grid", gridTemplateColumns: cols, gap: "6px 18px", alignItems: "center", padding: "7px 0", borderTop: "1px solid var(--line)" }}>
+          <div style={{ fontWeight: 600, fontSize: 14, overflow: "hidden", textOverflow: "ellipsis" }} title={r.name}>{r.name}<div style={{ fontSize: 11, color: "var(--muted)", fontWeight: 400 }}>{r.registered} registered · avg best {r.avgBest ?? "-"}%</div></div>
           <Bar v={r.appeared} max={maxN} color={BLUE} label={`${r.appeared} (${total ? Math.round((100 * r.appeared) / total) : 0}%)`} title={`${r.name}: ${r.appeared} of ${r.registered} registered students appeared (${r.appearedPct}%). Share of all who appeared: ${r.sharePct}%.`} />
           {r.avgPercentile == null ? <span style={{ color: "var(--muted)", fontSize: 13 }}>No mock yet</span> : <Bar v={r.avgPercentile} max={100} color={GREEN} label={`${r.avgPercentile}`} title={`${r.name}: average national percentile ${r.avgPercentile}, average best score ${r.avgBest ?? "-"}%.`} />}
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}><div style={{ flex: 1 }}><Mix b={r.bands} name={r.name} /></div><b style={{ fontSize: 13, minWidth: 64 }}>{r.readyPct}% ready</b></div>
         </div>
       ))}
+      <div className="tiny" style={{ marginTop: 10, color: "var(--muted)" }}><BandLegend /> <span style={{ marginLeft: 10 }}>Ready means best mock score of 70% or more.</span></div>
     </div>
+  );
+}
+
+/** Histogram of each student's best mock score, in ten-point bands. */
+function ScoreSpread({ students }: { students: Stu[] }) {
+  const done = students.filter((x) => x.best != null);
+  if (!done.length) return null;
+  const bins = Array.from({ length: 10 }, (_, i) => done.filter((x) => Math.min(9, Math.floor(x.best! / 10)) === i).length);
+  const mx = Math.max(1, ...bins);
+  const color = (i: number) => (i >= 7 ? GREEN : i >= 5 ? "#F2B84B" : i >= 3 ? "#E98B3C" : RED);
+  return (
+    <Card title="How the best mock scores are spread" style={{ marginTop: 14 }} right={<span className="tiny muted">{done.length} students who appeared</span>}>
+      <div style={{ display: "flex", alignItems: "flex-end", gap: 8, height: 150, padding: "0 4px" }}>
+        {bins.map((n, i) => (
+          <div key={i} title={`${i * 10}% to ${i === 9 ? 100 : i * 10 + 9}%: ${n} students (${Math.round((100 * n) / done.length)}%)`} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", height: "100%" }}>
+            <b style={{ fontSize: 12 }}>{n}</b>
+            <div style={{ width: "100%", height: `${(100 * n) / mx}%`, minHeight: n ? 3 : 0, background: color(i), borderRadius: "4px 4px 0 0" }} />
+          </div>
+        ))}
+      </div>
+      <div style={{ display: "flex", gap: 8, padding: "4px 4px 0", fontSize: 11, color: "var(--muted)" }}>{bins.map((_, i) => <span key={i} style={{ flex: 1, textAlign: "center" }}>{i * 10}{i === 9 ? "-100" : `-${i * 10 + 9}`}</span>)}</div>
+      <p className="tiny muted" style={{ marginBottom: 0 }}>Best mock score in percent. Students at 70 and above are counted ready for NSCT.</p>
+    </Card>
   );
 }
 
@@ -162,9 +205,13 @@ export default function ResultReports() {
             </Card>
           )}
 
+          {tab === "dept" && <ScoreSpread students={data.students} />}
           {tab === "dept" && <Card title="Department-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.deptGroups, "Department", "Department-wise participation and performance", "department-graph.png")}><GroupChart rows={data.deptGroups} noun="Department" total={o.tookMock} /><Insight rows={data.deptGroups} noun="department" /></Card>}
+          {tab === "programs" && <ScoreSpread students={data.students} />}
           {tab === "programs" && <Card title="Program-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.programs, "Program", "Program-wise participation and performance", "program-graph.png")}><GroupChart rows={data.programs} noun="Program" total={o.tookMock} /><Insight rows={data.programs} noun="program" /></Card>}
+          {tab === "campus" && <ScoreSpread students={data.students} />}
           {tab === "campus" && <Card title="Campus-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.campuses, "Campus", "Campus-wise participation and performance", "campus-graph.png")}><GroupChart rows={data.campuses} noun="Campus" total={o.tookMock} /><Insight rows={data.campuses} noun="campus" /></Card>}
+          {tab === "uni" && <ScoreSpread students={data.students} />}
           {tab === "uni" && <Card title="University-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.universities, "University", "University-wise participation and performance", "university-graph.png")}><GroupChart rows={data.universities} noun="University" total={o.tookMock} /><Insight rows={data.universities} noun="university" /></Card>}
           {["dept", "programs", "campus", "uni"].includes(tab) && <p className="tiny muted" style={{ marginTop: 12 }}>Percentages in the blue bars are each group&apos;s share of all students who appeared. Groups are ordered by average national percentile.</p>}
         </>

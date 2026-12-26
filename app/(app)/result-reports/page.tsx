@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { downloadGroupChartPng } from "@/components/groupChartPng";
 import { Page, Card, Stat, useApi, Loading, Table, Tabs, download } from "@/components/ui";
-import { sectionOf, ALL_SUBJECTS } from "@/lib/syllabus";
+import { sectionOf, ALL_SUBJECTS, SUBJECTS } from "@/lib/syllabus";
 
 type Bands = { Ready: number; "Almost ready": number; "Needs work": number; "Not started": number };
 type Sec = { key: string; name: string; short: string; weight: number; pct: number | null; questions: number };
@@ -226,6 +226,46 @@ function Overview({ o, students }: { o: Data["overall"] & { funnel?: { step: str
   );
 }
 
+
+/** Course by group table: average score in each of the 10 core courses, plus the domain courses, for every program, department, campus or university. */
+function CourseMatrix({ students, keyOf, noun }: { students: Stu[]; keyOf: (s: Stu) => string; noun: string }) {
+  const took = students.filter((x) => x.best != null && x.sections);
+  const names = [...new Set(took.map(keyOf))].sort();
+  const domain = ALL_SUBJECTS.filter((x) => x.section === 2);
+  const tone = (v: number) => (v >= 70 ? "#BFE8DA" : v >= 50 ? "#FBE7B5" : v >= 35 ? "#F8CFC9" : "#F1A9A1");
+  const rows = names.map((name) => {
+    const g = took.filter((x) => keyOf(x) === name);
+    const av = (k: string) => { const v = g.map((x) => x.sections![k]).filter((q): q is number => q != null); return v.length ? { v: Math.round(v.reduce((a, b) => a + b, 0) / v.length), n: v.length } : null; };
+    return { name, n: g.length, core: SUBJECTS.map((c) => av(c.key)), dom: domain.map((c) => ({ c, a: av(c.key) })).filter((d) => d.a) };
+  }).sort((a, b) => b.n - a.n);
+  if (!rows.length) return null;
+  return (
+    <Card title={`Course-wise result of each ${noun.toLowerCase()}`} style={{ marginTop: 14 }}>
+      <div style={{ overflowX: "auto" }}>
+        <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 12.5 }}>
+          <thead><tr>
+            <th style={{ textAlign: "left", padding: "6px 8px", minWidth: 150 }}>{noun}</th>
+            <th style={{ padding: "6px 6px" }}>Appeared</th>
+            {SUBJECTS.map((c) => <th key={c.key} title={c.name} style={{ padding: "6px 6px", cursor: "help" }}>{c.key}</th>)}
+            <th style={{ textAlign: "left", padding: "6px 8px", minWidth: 220 }}>Domain courses (Section II)</th>
+          </tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.name} style={{ borderTop: "1px solid var(--line)", opacity: r.n < MIN_N ? 0.6 : 1 }}>
+                <td style={{ padding: "6px 8px", fontWeight: 600 }}>{r.name}{r.n < MIN_N && <span className="tiny muted" style={{ fontWeight: 400 }}> small group</span>}</td>
+                <td style={{ textAlign: "center" }}>{r.n}</td>
+                {r.core.map((a, i) => <td key={i} title={a ? `${SUBJECTS[i].name}: ${a.v}% (${a.n} students)` : "No data"} style={{ textAlign: "center", padding: "6px 4px", background: a && r.n >= MIN_N ? tone(a.v) : a ? "#EEF1F5" : "transparent", fontWeight: 600 }}>{a ? a.v : "-"}</td>)}
+                <td style={{ padding: "6px 8px" }}>{r.dom.length ? r.dom.map((d) => <span key={d.c.key} title={`${d.c.name}: ${d.a!.n} students`} style={{ display: "inline-block", margin: "2px 4px 2px 0", padding: "2px 7px", borderRadius: 999, background: r.n >= MIN_N ? tone(d.a!.v) : "#EEF1F5", fontWeight: 600 }}>{d.c.key} {d.a!.v}%</span>) : <span className="muted">-</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="tiny muted" style={{ margin: "10px 0 0" }}>Average score (%) in each course among students who appeared. Green is 70 or more, yellow 50 to 69, orange 35 to 49, red below 35. Hover a heading for the full course name. Groups under {MIN_N} students are grey. Domain courses belong to each programme, so compare them only within the same programme.</p>
+    </Card>
+  );
+}
+
 function Insight({ rows, noun }: { rows: Group[]; noun: string }) {
   const done = rows.filter((r) => r.avgPercentile != null && r.appeared >= MIN_N);
   if (done.length < 2) return <p className="small" style={{ marginTop: 14, marginBottom: 0, color: "var(--muted)" }}>Groups with fewer than {MIN_N} students who appeared are shown in grey and left out of the comparison, because one or two students can swing their average.</p>;
@@ -344,12 +384,16 @@ export default function ResultReports() {
 
           {tab === "dept" && <ScoreSpread students={data.students} />}
           {tab === "dept" && <Card title="Department-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.deptGroups, "Department", "Department-wise participation and performance", "department-graph.png")}><GroupChart rows={data.deptGroups} noun="Department" total={o.tookMock} /><SumCheck rows={data.deptGroups} total={o.registered} /><Insight rows={data.deptGroups} noun="department" /></Card>}
+          {tab === "dept" && <CourseMatrix students={data.students} keyOf={(x) => x.department || "Not given"} noun="Department" />}
           {tab === "programs" && <ScoreSpread students={data.students} />}
           {tab === "programs" && <Card title="Program-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.programs, "Program", "Program-wise participation and performance", "program-graph.png")}><GroupChart rows={data.programs} noun="Program" total={o.tookMock} /><SumCheck rows={data.programs} total={o.registered} /><Insight rows={data.programs} noun="program" /></Card>}
+          {tab === "programs" && <CourseMatrix students={data.students} keyOf={(x) => (x.program || "Not given").toUpperCase()} noun="Program" />}
           {tab === "campus" && <ScoreSpread students={data.students} />}
           {tab === "campus" && <Card title="Campus-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.campuses, "Campus", "Campus-wise participation and performance", "campus-graph.png")}><GroupChart rows={data.campuses} noun="Campus" total={o.tookMock} /><SumCheck rows={data.campuses} total={o.registered} /><Insight rows={data.campuses} noun="campus" /></Card>}
+          {tab === "campus" && <CourseMatrix students={data.students} keyOf={(x) => x.campus || "Not given"} noun="Campus" />}
           {tab === "uni" && <ScoreSpread students={data.students} />}
           {tab === "uni" && <Card title="University-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.universities, "University", "University-wise participation and performance", "university-graph.png")}><GroupChart rows={data.universities} noun="University" total={o.tookMock} /><SumCheck rows={data.universities} total={o.registered} /><Insight rows={data.universities} noun="university" /></Card>}
+          {tab === "uni" && <CourseMatrix students={data.students} keyOf={(x) => x.university || "Not given"} noun="University" />}
           {["dept", "programs", "campus", "uni"].includes(tab) && <p className="tiny muted" style={{ marginTop: 12 }}>Percentages in the blue bars are each group&apos;s share of all students who appeared. Groups are ordered by average national percentile.</p>}
         </>
       )}

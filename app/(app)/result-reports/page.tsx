@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { downloadGroupChartPng } from "@/components/groupChartPng";
 import { Page, Card, Stat, useApi, Loading, Table, Tabs, download } from "@/components/ui";
+import { useEffect } from "react";
 import { sectionOf, ALL_SUBJECTS, SUBJECTS } from "@/lib/syllabus";
 
 type Bands = { Ready: number; "Almost ready": number; "Needs work": number; "Not started": number };
@@ -13,7 +14,7 @@ type Data = {
   deptGroups: Group[]; programs: Group[]; campuses: Group[]; universities: Group[]; students: Stu[];
   filters: { programs?: { id: string; name: string }[]; departments: { id: string; name: string }[]; campuses: { id: string; name: string }[]; universities: { id: string; name: string }[] }; isAdmin: boolean; scoped: boolean;
 };
-type TabKey = "overview" | "subjects" | "attributes" | "students" | "dept" | "programs" | "campus" | "uni";
+type TabKey = "class" | "overview" | "subjects" | "attributes" | "students" | "dept" | "programs" | "campus" | "uni";
 
 const BLUE = "#1D55CC", GREEN = "#13A47F", RED = "#D9534F", GREY = "#9AA5B8";
 const TIER: [string, string, string][] = [["Weakest", RED, "lowest three subjects"], ["Average", BLUE, "middle subjects"], ["Strongest", GREEN, "highest three subjects"]];
@@ -227,8 +228,72 @@ function Overview({ o, students }: { o: Data["overall"] & { funnel?: { step: str
 }
 
 
+type WeakData = { subjects: { key: string; name: string; section: number; questions: number; pct: number; topics: { topic: string; n: number; pct: number }[] }[]; students: number; attempts: { label: string | null; date: string | null; score: number; correct: number; total: number }[]; student: { fullName: string; rollNumber: string; program: string; semester: string; section: string | null; campus: string | null; university: string | null } | null; error?: string };
+const toneOf = (v: number) => (v >= 70 ? GREEN : v >= 50 ? "#F2B84B" : v >= 35 ? "#E8893C" : RED);
+
+/** Pop-up with the full picture of one student or one group: every course, and inside a course every topic, weakest first. */
+function DrillPanel({ title, sub, ids, onClose }: { title: string; sub?: string; ids: string[]; onClose: () => void }) {
+  const [d, setD] = useState<WeakData | null>(null);
+  const [open, setOpen] = useState<string>("");
+  useEffect(() => {
+    let live = true;
+    setD(null);
+    fetch("/api/results/weak", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userIds: ids }) }).then((r) => r.json()).then((j) => { if (live) { setD(j); setOpen(j.subjects?.[0]?.key ?? ""); } }).catch(() => live && setD({ subjects: [], students: 0, attempts: [], student: null, error: "Could not load." }));
+    return () => { live = false; };
+  }, [ids]);
+  const one = ids.length === 1;
+  return (
+    <div onClick={onClose} style={{ position: "fixed", inset: 0, background: "rgba(10,20,40,.5)", zIndex: 60, display: "flex", justifyContent: "center", alignItems: "flex-start", overflowY: "auto", padding: "30px 14px" }}>
+      <div onClick={(e) => e.stopPropagation()} style={{ background: "#fff", borderRadius: 14, width: "min(980px, 100%)", padding: 22, boxShadow: "0 20px 60px rgba(0,0,0,.3)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
+          <div><h2 style={{ margin: 0, fontSize: 20 }}>{title}</h2>{sub && <div className="muted small" style={{ marginTop: 2 }}>{sub}</div>}</div>
+          <button className="btn sm sec" onClick={onClose}>Close</button>
+        </div>
+        {!d ? <p className="muted">Loading...</p> : d.error ? <p style={{ color: "#B3372D" }}>{d.error}</p> : !d.subjects.length ? <p className="muted" style={{ marginTop: 14 }}>No mock answers yet, so there is nothing to analyse.</p> : (
+          <>
+            {one && d.attempts.length > 0 && (
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap", margin: "14px 0 4px" }}>
+                {d.attempts.map((a, i) => (
+                  <div key={i} style={{ border: "1px solid var(--line)", borderRadius: 10, padding: "8px 14px", minWidth: 120 }}>
+                    <div className="tiny muted">{a.label ?? "Mock"} · {a.date}</div>
+                    <div style={{ fontSize: 22, fontWeight: 800, color: toneOf(a.score) }}>{a.score}%</div>
+                    <div className="tiny muted">{a.correct} of {a.total} correct</div>
+                  </div>
+                ))}
+              </div>
+            )}
+            <p className="small muted" style={{ margin: "12px 0 8px" }}>{one ? "Every answer from this student's mocks." : `Every answer from the mocks of ${d.students} students.`} Courses are ordered weakest first. <b>Click a course</b> to see which topics inside it are weak.</p>
+            {d.subjects.map((s) => (
+              <div key={s.key} style={{ borderTop: "1px solid var(--line)" }}>
+                <div onClick={() => setOpen(open === s.key ? "" : s.key)} style={{ display: "grid", gridTemplateColumns: "minmax(170px,300px) 1fr 90px", gap: 12, alignItems: "center", padding: "9px 4px", cursor: "pointer" }}>
+                  <div style={{ fontSize: 13.5, fontWeight: 600 }}>{open === s.key ? "▾" : "▸"} {s.name}<div className="tiny muted" style={{ fontWeight: 400 }}>{s.section === 2 ? "Section II (domain)" : "Section I (core)"} · {s.questions} questions</div></div>
+                  <Bar v={s.pct} max={100} color={toneOf(s.pct)} label={`${s.pct}%`} title={`${s.name}: ${s.pct}% correct`} />
+                  <div className="tiny" style={{ textAlign: "right", color: toneOf(s.pct), fontWeight: 700 }}>{s.pct < 35 ? "Very weak" : s.pct < 50 ? "Weak" : s.pct < 70 ? "Average" : "Strong"}</div>
+                </div>
+                {open === s.key && (
+                  <div style={{ background: "#F7F9FC", borderRadius: 10, padding: "8px 14px 10px", margin: "0 0 10px" }}>
+                    <div className="tiny muted" style={{ marginBottom: 4 }}>Topics in {s.name}, weakest first</div>
+                    {s.topics.map((t) => (
+                      <div key={t.topic} style={{ display: "grid", gridTemplateColumns: "minmax(170px,300px) 1fr 70px", gap: 12, alignItems: "center", padding: "4px 0", opacity: t.n < 3 ? 0.6 : 1 }}>
+                        <div style={{ fontSize: 13 }}>{t.topic}</div>
+                        <Bar v={t.pct} max={100} color={toneOf(t.pct)} label={`${t.pct}%`} title={`${t.topic}: ${t.pct}% over ${t.n} questions`} />
+                        <div className="tiny muted" style={{ textAlign: "right" }}>{t.n} q{t.n < 3 ? ", few" : ""}</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+
 /** Course by group table: average score in each of the 10 core courses, plus the domain courses, for every program, department, campus or university. */
-function CourseMatrix({ students, keyOf, noun }: { students: Stu[]; keyOf: (s: Stu) => string; noun: string }) {
+function CourseMatrix({ students, keyOf, noun, onOpen }: { students: Stu[]; keyOf: (s: Stu) => string; noun: string; onOpen?: (name: string, ids: string[]) => void }) {
   const took = students.filter((x) => x.best != null && x.sections);
   const names = [...new Set(took.map(keyOf))].sort();
   const domain = ALL_SUBJECTS.filter((x) => x.section === 2);
@@ -254,7 +319,7 @@ function CourseMatrix({ students, keyOf, noun }: { students: Stu[]; keyOf: (s: S
           <tbody>
             {rows.map((r) => (
               <tr key={r.name} style={{ borderTop: "1px solid var(--line)", opacity: r.n < MIN_N ? 0.6 : 1 }}>
-                <td style={{ padding: "6px 8px", fontWeight: 600 }}>{r.name}{r.n < MIN_N && <span className="tiny muted" style={{ fontWeight: 400 }}> small group</span>}</td>
+                <td onClick={() => onOpen?.(r.name, took.filter((x) => keyOf(x) === r.name).map((x) => x.userId))} title="Click to see the weak topics" style={{ padding: "6px 8px", fontWeight: 600, cursor: onOpen ? "pointer" : undefined, color: onOpen ? BLUE : undefined, textDecoration: onOpen ? "underline" : undefined }}>{r.name}{r.n < MIN_N && <span className="tiny muted" style={{ fontWeight: 400 }}> small group</span>}</td>
                 <td style={{ textAlign: "center" }}>{r.n}</td>
                 <td style={{ padding: "6px 8px" }}>{r.weak.map((d) => <span key={d.c.key} title={`${d.c.name}: ${d.a!.v}%`} style={{ display: "inline-block", margin: "2px 4px 2px 0", padding: "2px 7px", borderRadius: 999, background: "#F8CFC9", fontWeight: 700 }}>{d.c.key} {d.a!.v}%</span>)}</td>
                 {r.core.map((a, i) => <td key={i} title={a ? `${SUBJECTS[i].name}: ${a.v}% (${a.n} students)` : "No data"} style={{ textAlign: "center", padding: "6px 4px", background: a && r.n >= MIN_N ? tone(a.v) : a ? "#EEF1F5" : "transparent", fontWeight: 600 }}>{a ? a.v : "-"}</td>)}
@@ -264,7 +329,7 @@ function CourseMatrix({ students, keyOf, noun }: { students: Stu[]; keyOf: (s: S
           </tbody>
         </table>
       </div>
-      <p className="tiny muted" style={{ margin: "10px 0 0" }}>Average score (%) in each course among students who appeared. Green is 70 or more, yellow 50 to 69, orange 35 to 49, red below 35. Hover a heading for the full course name. Groups under {MIN_N} students are grey. Domain courses belong to each programme, so compare them only within the same programme.</p>
+      <p className="tiny muted" style={{ margin: "10px 0 0" }}>Average score (%) in each course among students who appeared. Green is 70 or more, yellow 50 to 69, orange 35 to 49, red below 35. Hover a heading for the full course name. Click a name to open its weak topics. Groups under {MIN_N} students are grey. Domain courses belong to each programme, so compare them only within the same programme.</p>
     </Card>
   );
 }
@@ -285,6 +350,7 @@ export default function ResultReports() {
   const [tab, setTab] = useState<TabKey>("overview");
   const [f, setF] = useState({ university: "", campus: "", department: "", program: "" });
   const [q, setQ] = useState("");
+  const [drill, setDrill] = useState<{ title: string; sub?: string; ids: string[] } | null>(null);
   const [band, setBand] = useState("");
   const qs = `department=${encodeURIComponent(f.department)}&campus=${encodeURIComponent(f.campus)}&university=${encodeURIComponent(f.university)}&program=${encodeURIComponent(f.program)}`;
   const { data, error } = useApi<Data>(`/api/results/analysis?${qs}`, [qs]);
@@ -305,7 +371,7 @@ export default function ResultReports() {
 
   const o = data?.overall;
   const showUni = !!data && (data.isAdmin || data.universities.length > 1);
-  const tabs: [TabKey, string][] = [["overview", "Overview"], ["subjects", "Course-wise"], ["attributes", "Graduate attributes"], ["students", "Student-wise"], ["dept", "Department-wise"], ["programs", "Program-wise"], ["campus", "Campus-wise"], ...(showUni ? [["uni", "University-wise"] as [TabKey, string]] : [])];
+  const tabs: [TabKey, string][] = [["overview", "Overview"], ["subjects", "Course-wise"], ["attributes", "Graduate attributes"], ["students", "Student-wise"], ["class", "Class-wise"], ["dept", "Department-wise"], ["programs", "Program-wise"], ["campus", "Campus-wise"], ...(showUni ? [["uni", "University-wise"] as [TabKey, string]] : [])];
 
   return (
     <Page title="Result reports" sub="Mock test results by subject, student, department, program, campus and university. Percentile compares each student with every student in Pakistan who took a TayariHub mock."
@@ -360,7 +426,7 @@ export default function ResultReports() {
 
           {tab === "attributes" && <Attributes qs={qs} />}
           {tab === "students" && (
-            <Card title={`Student-wise results (${students.length})`} style={{ marginTop: 14 }} right={
+            <Card title={`Student-wise results (${students.length}). Click a student for the full detail`} style={{ marginTop: 14 }} right={
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 <input className="input" placeholder="Search name or roll number" value={q} onChange={(e) => setQ(e.target.value)} style={{ width: 210 }} />
                 <select className="input" style={{ width: "auto" }} value={band} onChange={(e) => setBand(e.target.value)}>
@@ -368,7 +434,7 @@ export default function ResultReports() {
                 </select>
               </div>}>
               <div style={{ overflowX: "auto" }}>
-                <Table rows={students} empty="No students match." cols={[
+                <Table rows={students} empty="No students match." onRow={(s) => setDrill({ title: s.fullName, sub: `${s.rollNumber} · ${s.program} ${s.semester}${s.section ?? ""} · ${s.campus}`, ids: [s.userId] })} cols={[
                   ["Rank", (s) => (s.percentile == null ? "-" : students.filter((x) => x.percentile != null).indexOf(s) + 1)],
                   ["Student", (s) => <div><b>{s.fullName}</b><div style={{ fontSize: 12, color: "var(--muted)" }}>{s.rollNumber}</div></div>],
                   ["Program", (s) => `${s.program} ${s.semester}${s.section ?? ""}`],
@@ -385,21 +451,23 @@ export default function ResultReports() {
             </Card>
           )}
 
+          {tab === "class" && <CourseMatrix onOpen={(name, ids) => setDrill({ title: name, sub: `${ids.length} students who appeared`, ids })} students={data.students} keyOf={(x) => `${(x.program || "Not given").toUpperCase()} · Semester ${x.semester || "?"}${x.section ? " · Section " + x.section : ""}`} noun="Class" />}
           {tab === "dept" && <ScoreSpread students={data.students} />}
           {tab === "dept" && <Card title="Department-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.deptGroups, "Department", "Department-wise participation and performance", "department-graph.png")}><GroupChart rows={data.deptGroups} noun="Department" total={o.tookMock} /><SumCheck rows={data.deptGroups} total={o.registered} /><Insight rows={data.deptGroups} noun="department" /></Card>}
-          {tab === "dept" && <CourseMatrix students={data.students} keyOf={(x) => x.department || "Not given"} noun="Department" />}
+          {tab === "dept" && <CourseMatrix onOpen={(name, ids) => setDrill({ title: name, sub: `${ids.length} students who appeared`, ids })} students={data.students} keyOf={(x) => x.department || "Not given"} noun="Department" />}
           {tab === "programs" && <ScoreSpread students={data.students} />}
           {tab === "programs" && <Card title="Program-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.programs, "Program", "Program-wise participation and performance", "program-graph.png")}><GroupChart rows={data.programs} noun="Program" total={o.tookMock} /><SumCheck rows={data.programs} total={o.registered} /><Insight rows={data.programs} noun="program" /></Card>}
-          {tab === "programs" && <CourseMatrix students={data.students} keyOf={(x) => (x.program || "Not given").toUpperCase()} noun="Program" />}
+          {tab === "programs" && <CourseMatrix onOpen={(name, ids) => setDrill({ title: name, sub: `${ids.length} students who appeared`, ids })} students={data.students} keyOf={(x) => (x.program || "Not given").toUpperCase()} noun="Program" />}
           {tab === "campus" && <ScoreSpread students={data.students} />}
           {tab === "campus" && <Card title="Campus-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.campuses, "Campus", "Campus-wise participation and performance", "campus-graph.png")}><GroupChart rows={data.campuses} noun="Campus" total={o.tookMock} /><SumCheck rows={data.campuses} total={o.registered} /><Insight rows={data.campuses} noun="campus" /></Card>}
-          {tab === "campus" && <CourseMatrix students={data.students} keyOf={(x) => x.campus || "Not given"} noun="Campus" />}
+          {tab === "campus" && <CourseMatrix onOpen={(name, ids) => setDrill({ title: name, sub: `${ids.length} students who appeared`, ids })} students={data.students} keyOf={(x) => x.campus || "Not given"} noun="Campus" />}
           {tab === "uni" && <ScoreSpread students={data.students} />}
           {tab === "uni" && <Card title="University-wise participation and performance" style={{ marginTop: 14 }} right={pngBtn(data.universities, "University", "University-wise participation and performance", "university-graph.png")}><GroupChart rows={data.universities} noun="University" total={o.tookMock} /><SumCheck rows={data.universities} total={o.registered} /><Insight rows={data.universities} noun="university" /></Card>}
-          {tab === "uni" && <CourseMatrix students={data.students} keyOf={(x) => x.university || "Not given"} noun="University" />}
+          {tab === "uni" && <CourseMatrix onOpen={(name, ids) => setDrill({ title: name, sub: `${ids.length} students who appeared`, ids })} students={data.students} keyOf={(x) => x.university || "Not given"} noun="University" />}
           {["dept", "programs", "campus", "uni"].includes(tab) && <p className="tiny muted" style={{ marginTop: 12 }}>Percentages in the blue bars are each group&apos;s share of all students who appeared. Groups are ordered by average national percentile.</p>}
         </>
       )}
+      {drill && <DrillPanel title={drill.title} sub={drill.sub} ids={drill.ids} onClose={() => setDrill(null)} />}
     </Page>
   );
 }

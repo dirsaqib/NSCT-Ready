@@ -11,7 +11,7 @@ type Detail = {
   sections: Sec[]; profile?: { parts: Grp[]; levels: Grp[]; attributes: Grp[]; competencies: Grp[] }; weakTopics: { topic: string; subject: string; wrong: number; total: number }[];
   questions: { n: number; subject: string; topic: string; status: "correct" | "wrong" | "skipped"; timeSec: number }[];
 };
-type Row = { attemptId: string; label: string; score: number; submittedAt: string; minutes: number; autoSubmitted: boolean; fullName: string; rollNumber: string; program: string; semester: string; section: string | null; department: string | null; correct: number; wrong: number; skipped: number; total: number; sections: Record<string, { c: number; w: number; s: number; t: number }> };
+type Row = { attemptId: string; label: string; score: number; submittedAt: string; minutes: number; autoSubmitted: boolean; fullName: string; rollNumber: string; program: string; semester: string; section: string | null; department: string | null; campus?: string; university?: string; correct: number; wrong: number; skipped: number; total: number; sections: Record<string, { c: number; w: number; s: number; t: number }> };
 
 const SUBJ = CORE_COLS;
 const tone = (p: number) => (p >= 70 ? "#0B7A5E" : p >= 50 ? "#8A5A0B" : "#B3372D");
@@ -41,7 +41,7 @@ export default function MockResults() {
               <tbody>
                 {data.rows.slice(0, show).map((r) => (
                   <tr key={r.attemptId}>
-                    {data.staff && <td><b>{r.fullName}</b><div className="tiny muted">{r.rollNumber} · {r.program} {r.semester}{r.section ?? ""}{r.department ? ` · ${r.department}` : ""}</div></td>}
+                    {data.staff && <td><b>{r.fullName}</b><div className="tiny muted">{r.rollNumber} · {r.program} {r.semester}{r.section ?? ""}{r.campus ? ` · ${r.campus}` : ""}{r.department ? ` · ${r.department}` : ""}</div></td>}
                     <td><b>{r.label}</b>{r.autoSubmitted && <div className="tiny" style={{ color: "#B3372D" }}>auto-submitted</div>}</td>
                     <td className="tiny">{fmtDateTime(r.submittedAt)}</td>
                     <td><span style={{ background: bg(r.score), color: tone(r.score), padding: "3px 10px", borderRadius: 8, fontWeight: 800 }}>{r.score}%</span></td>

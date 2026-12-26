@@ -90,6 +90,11 @@ export async function mockDetail(u: SessionUser, attemptId: string): Promise<Moc
  * Mock results list: the student's own, or every student in the staff member's scope.
  * Section totals are counted in the database (one row per test and subject), so thousands of tests load quickly and none are left out.
  */
+/** Air University campuses are separate university rows that each have one "Main campus"; show the row's own name so Kamra, Multan etc. are told apart. */
+function mockCampus(campus: string, university?: string | null, group?: string | null) {
+  return group && university && /^main(\s+campus)?$/i.test(campus.trim()) ? university : campus;
+}
+
 export async function mockList(u: SessionUser, opts: { label?: string; labels?: string[]; q?: string; take?: number }) {
   const scopeIds = u.role === "STUDENT" ? [u.id] : null;
   const profileWhere = u.role === "STUDENT" ? { userId: u.id } : u.role === "ADMIN" ? {} : profileScope(u);
@@ -102,7 +107,7 @@ export async function mockList(u: SessionUser, opts: { label?: string; labels?: 
     },
     orderBy: { submittedAt: "desc" }, take: Math.min(opts.take ?? 5000, 20000),
     select: { id: true, userId: true, type: true, label: true, score: true, startedAt: true, submittedAt: true, endsAt: true, lastSavedAt: true, flags: true,
-      user: { select: { profile: { select: { fullName: true, rollNumber: true, program: true, semester: true, section: true, department: { select: { name: true } } } } } } },
+      user: { select: { profile: { select: { fullName: true, rollNumber: true, program: true, semester: true, section: true, campusName: true, campus: { select: { name: true } }, university: { select: { name: true, groupName: true } }, department: { select: { name: true } } } } } } },
   });
   const bySubject = new Map<string, Record<string, { c: number; w: number; s: number; t: number }>>();
   const ids = attempts.map((a) => a.id);
@@ -130,6 +135,7 @@ export async function mockList(u: SessionUser, opts: { label?: string; labels?: 
       minutes: Math.max(1, Math.round(usedSeconds(a) / 60)),
       autoSubmitted: !!a.flags?.some((f) => f.startsWith("AUTO_SUBMITTED_")),
       fullName: p?.fullName ?? "", rollNumber: p?.rollNumber ?? "", program: p?.program ?? "", semester: p?.semester ?? "", section: p?.section ?? null, department: p?.department?.name ?? null,
+      university: p?.university?.name ?? "", campus: mockCampus(p?.campus?.name ?? p?.campusName ?? "Main campus", p?.university?.name, p?.university?.groupName),
       correct: tot.c, wrong: tot.w, skipped: tot.s, total: tot.t, sections: sec,
     };
   });

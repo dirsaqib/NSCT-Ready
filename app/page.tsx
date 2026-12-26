@@ -22,6 +22,11 @@ export default async function Landing() {
   const n = (c > 0 ? Math.floor(c / 10) * 10 : 1000).toLocaleString("en-US");
   return (
 <div className="lp">
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify([
+{"@context":"https://schema.org","@type":"WebSite",name:"TayariHub",url:"https://tayarihub.sim-fusion.com",description:"Free NSCT 2027 preparation for Pakistan: mock tests, practice and personal reports.",inLanguage:"en-PK"},
+{"@context":"https://schema.org","@type":"EducationalOrganization",name:"TayariHub",url:"https://tayarihub.sim-fusion.com",logo:"https://tayarihub.sim-fusion.com/tayari-logo.png",areaServed:"PK",description:"An independent, free practice platform for the National Skills Competency Test (NSCT) in Pakistan.",parentOrganization:{"@type":"Organization",name:"SimFusion (Private) Limited",url:"https://sim-fusion.com"}},
+{"@context":"https://schema.org","@type":"Course",name:"NSCT 2027 free preparation course",description:"Mock tests, practice for the Computing Core and Domain courses, and Part B prompt writing for NSCT 2027.",provider:{"@type":"Organization",name:"TayariHub",url:"https://tayarihub.sim-fusion.com"},isAccessibleForFree:true,offers:{"@type":"Offer",price:"0",priceCurrency:"PKR",category:"Free"}}
+])}} />
 <div className="lp-announce"><span className="lp-ann-tag">NEW</span> NSCT 2027 is on 23 and 24 January 2027. Free full-length mock tests are open now. <Link href="/signup">Start preparing →</Link></div>
 <header className="lp-top"><div className="lp-wrap lp-nav">
 <Link href="/" className="lp-brand" aria-label="TayariHub home"><img src="/tayari-icon.png" alt="" width="40" height="40" /><span className="lp-word"><b>Tayari<em>Hub</em></b><small>TEST PREP &amp; ASSESSMENT PLATFORM</small></span></Link>
@@ -107,7 +112,7 @@ export default async function Landing() {
 </main>
 <footer id="about" className="lp-foot"><div className="lp-wrap lp-foot-in lp-foot-grid" data-reveal="">
 <div><span className="lp-brand light"><img src="/tayari-icon.png" alt="" width="34" height="34" /><span className="lp-word"><b>Tayari<em>Hub</em></b><small>TEST PREP &amp; ASSESSMENT PLATFORM</small></span></span><p>TayariHub is a free preparation platform built by SimFusion (Private) Limited for every student in Pakistan. It is independent and not affiliated with any testing body or government organisation.</p></div>
-<div className="lp-fcol"><b>Explore</b><a href="#exams">Exams</a><a href="#features">Mock Tests</a><a href="#features">Study Materials</a></div>
+<div className="lp-fcol"><b>Explore</b><Link href="/nsct">NSCT 2027 Guide</Link><Link href="/nsct-mock-test">NSCT Mock Test</Link><Link href="/nsct-syllabus">NSCT Syllabus</Link><a href="#exams">Exams</a><a href="#features">Mock Tests</a><a href="#features">Study Materials</a></div>
 <div className="lp-fcol"><b>For You</b><Link href="/signup">Students</Link><Link href="/signup/focal">Focal Persons</Link><Link href="/signin">Sign in</Link><Link href="/signup">Register</Link></div>
 <div className="lp-fcol"><b>Help &amp; Policies</b><Link href="/help">Help centre</Link><Link href="/privacy">Privacy policy</Link><Link href="/terms">Terms of use</Link></div>
 </div><div className="lp-copy">© 2026 SimFusion (Private) Limited. Free for every student in Pakistan.</div></footer>

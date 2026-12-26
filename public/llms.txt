@@ -1,0 +1,19 @@
+# TayariHub
+
+> TayariHub (https://tayarihub.sim-fusion.com) is a free, independent practice platform for the National Skills Competency Test (NSCT) in Pakistan. It is not run by HEC. The official NSCT portal is https://nsct.hec.gov.pk.
+
+NSCT 2027 is planned for 23 and 24 January 2027. Check the official portal for the latest notices.
+
+## What it offers (all free)
+- Full length mock tests (Mock 1, 2 and 3) in the NSCT 2027 pattern.
+- Practice for the 10 Computing Core courses and the 3 Domain Core courses of each programme.
+- Part B prompt writing practice with scoring.
+- A personal result report showing weak courses and topics, and a study plan.
+- A free 10 minute trial with no login: https://tayarihub.sim-fusion.com/try
+- Free practice tools (SQL, subnetting, Big-O): https://tayarihub.sim-fusion.com/tools
+- For universities: focal person and HOD dashboards, course wise results and a leadership report.
+
+## Pages
+- NSCT 2027 guide: https://tayarihub.sim-fusion.com/nsct
+- Free NSCT mock test: https://tayarihub.sim-fusion.com/nsct-mock-test
+- NSCT syllabus and courses: https://tayarihub.sim-fusion.com/nsct-syllabus

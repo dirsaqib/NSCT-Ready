@@ -3,7 +3,7 @@ import { useState } from "react";
 import { api } from "@/components/api";
 import { Page, Card, useApi, Loading, Table, Pill, fmtDate } from "@/components/ui";
 
-const ROLES = ["STUDENT", "FOCAL", "ADMIN"]; // other roles are hidden for now
+const ROLES = ["STUDENT", "FOCAL", "HOD", "DEAN", "VC", "DIRECTOR", "CAMPUS_ADMIN", "ADMIN"];
 const STATUSES = ["PENDING", "VERIFIED", "ACTIVE", "BLOCKED"];
 type U = { id: string; email: string | null; phone: string | null; role: string; status: string; totpEnabled: boolean; lastSeenAt: string | null; createdAt: string; proUntil: string | null; universityId: string | null; campusId: string | null; departmentId: string | null; employerId: string | null; sponsorId: string | null; university: { name: string } | null; profile: { fullName: string; rollNumber: string } | null };
 type Uni = { id: string; name: string; campuses: { id: string; name: string; departments: { id: string; name: string }[] }[] };
@@ -44,8 +44,8 @@ export default function Users() {
         }}>
           <input name="name" required placeholder="Full name" style={{ width: 180 }} />
           <input name="email" type="email" required placeholder="Email" style={{ width: 220 }} />
-          <select name="role" value={nu.role} onChange={(e) => setNew({ ...nu, role: e.target.value })} style={{ width: "auto" }}><option value="FOCAL">Focal person</option><option value="CAMPUS_ADMIN">Campus admin</option><option value="CHAIR">Dean, VC or Director QEC</option><option value="HOD">HOD (department)</option><option value="ADMIN">Super admin</option></select>
-          {nu.role === "CHAIR" && <select name="designation" defaultValue="" style={{ width: 200 }}><option value="">Post</option><option>Dean</option><option>Vice Chancellor</option><option>Director QEC</option><option>Pro Vice Chancellor</option><option>Registrar</option></select>}
+          <select name="role" value={nu.role} onChange={(e) => setNew({ ...nu, role: e.target.value })} style={{ width: "auto" }}><option value="FOCAL">Focal person</option><option value="CAMPUS_ADMIN">Campus admin</option><option value="DEAN">Dean</option><option value="VC">Vice Chancellor</option><option value="DIRECTOR">Director (QEC, Academics, Pro VC, Registrar)</option><option value="HOD">HOD (department)</option><option value="ADMIN">Super admin</option></select>
+          {nu.role === "DIRECTOR" && <select name="designation" defaultValue="" style={{ width: 200 }}><option value="">Post</option><option>Director QEC</option><option>Director Academics</option><option>Pro Vice Chancellor</option><option>Registrar</option></select>}
           {nu.role !== "ADMIN" && <select name="universityId" value={nu.uni} onChange={(e) => setNew({ ...nu, uni: e.target.value, campus: "" })} style={{ width: 260 }}><option value="">University</option>{structure.data?.universities.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>}
           {(nu.role === "HOD" || nu.role === "CAMPUS_ADMIN") && <select name="campusId" value={nu.campus} onChange={(e) => setNew({ ...nu, campus: e.target.value })} style={{ width: 200 }}><option value="">Campus</option>{newUni?.campuses.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>}
           {nu.role === "HOD" && <select name="departmentId" defaultValue="" style={{ width: 220 }}><option value="">Department</option>{newCampus?.departments.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</select>}

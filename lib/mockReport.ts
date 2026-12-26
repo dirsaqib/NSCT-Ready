@@ -26,7 +26,7 @@ async function assertCanSee(u: SessionUser, userId: string) {
   if (u.id === userId) return;
   if (u.role === "STUDENT") throw new HttpError(403, "You can only see your own results.");
   if (u.role === "ADMIN") return;
-  const ok = await prisma.profile.findFirst({ where: { userId, ...profileScope(u) }, select: { userId: true } });
+  const ok = await prisma.profile.findFirst({ where: { userId, ...profileScope(u, null, true) }, select: { userId: true } });
   if (!ok) throw new HttpError(403, "This student is not in your university or department.");
 }
 
@@ -97,7 +97,8 @@ function mockCampus(campus: string, university?: string | null, group?: string |
 
 export async function mockList(u: SessionUser, opts: { label?: string; labels?: string[]; q?: string; take?: number }) {
   const scopeIds = u.role === "STUDENT" ? [u.id] : null;
-  const profileWhere = u.role === "STUDENT" ? { userId: u.id } : u.role === "ADMIN" ? {} : profileScope(u);
+  if (u.role === "VC" || u.role === "DIRECTOR") throw new HttpError(403, "Your account is for viewing graphs, not individual results.");
+  const profileWhere = u.role === "STUDENT" ? { userId: u.id } : u.role === "ADMIN" ? {} : profileScope(u, null, true);
   const q = (opts.q ?? "").trim();
   const attempts = await prisma.attempt.findMany({
     where: {

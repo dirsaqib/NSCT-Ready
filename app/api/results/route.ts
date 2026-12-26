@@ -21,7 +21,7 @@ export async function GET(req: Request) {
     const u = await requireUser();
     const sp = new URL(req.url).searchParams;
     // Tests whose time ended without a submit are closed first, so their results appear here.
-    await sweepExpired(u.role === "STUDENT" ? { userId: u.id } : u.role === "ADMIN" ? {} : { user: { profile: { is: profileScope(u) } } }, u.role === "STUDENT" ? 5 : 25, 6000).catch(() => null);
+    await sweepExpired(u.role === "STUDENT" ? { userId: u.id } : u.role === "ADMIN" ? {} : { user: { profile: { is: profileScope(u, null, true) } } }, u.role === "STUDENT" ? 5 : 25, 6000).catch(() => null);
     const rows = await mockList(u, { label: sp.get("label") || undefined, q: sp.get("q") || undefined, take: sp.get("format") === "xlsx" ? 20000 : 5000 });
     if (sp.get("format") !== "xlsx") return Response.json({ rows, staff: u.role !== "STUDENT" });
 

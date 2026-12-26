@@ -7,12 +7,12 @@ import { handle } from "@/lib/http";
 import { audit } from "@/lib/audit";
 import { hashPassword, tempPassword } from "@/lib/password";
 
-const STAFF_ROLES: Role[] = ["FACULTY", "HOD", "CAMPUS_ADMIN", "FOCAL", "CHAIR", "ADMIN"];
+const STAFF_ROLES: Role[] = ["FACULTY", "HOD", "CAMPUS_ADMIN", "FOCAL", "CHAIR", "DEAN", "VC", "DIRECTOR", "ADMIN"];
 
 const Q = z.object({
   q: z.string().optional(),
   universityId: z.string().optional(),
-  role: z.enum(["STUDENT", "FACULTY", "HOD", "CAMPUS_ADMIN", "FOCAL", "CHAIR", "GOV", "EMPLOYER", "SPONSOR", "ADMIN"]).optional(),
+  role: z.enum(["STUDENT", "FACULTY", "HOD", "CAMPUS_ADMIN", "FOCAL", "CHAIR", "DEAN", "VC", "DIRECTOR", "GOV", "EMPLOYER", "SPONSOR", "ADMIN"]).optional(),
   status: z.enum(["PENDING", "VERIFIED", "ACTIVE", "BLOCKED"]).optional(),
   staff: z.string().optional(),
   page: z.coerce.number().int().min(0).default(0),
@@ -49,8 +49,8 @@ export const GET = handle(async (req: Request) => {
 const NewUser = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.string().email().max(120),
-  role: z.enum(["FOCAL", "HOD", "CAMPUS_ADMIN", "CHAIR", "ADMIN"]),
-  designation: z.enum(["Dean", "Vice Chancellor", "Director QEC", "Pro Vice Chancellor", "Registrar"]).optional(),
+  role: z.enum(["FOCAL", "HOD", "CAMPUS_ADMIN", "DEAN", "VC", "DIRECTOR", "ADMIN"]),
+  designation: z.enum(["Director QEC", "Director Academics", "Pro Vice Chancellor", "Registrar"]).optional(),
   universityId: z.string().optional(),
   campusId: z.string().optional(),
   departmentId: z.string().optional(),
@@ -61,7 +61,7 @@ export const POST = handle(async (req: Request) => {
   const u = await requireRole("ADMIN");
   const b = NewUser.parse(await req.json());
   if (b.role !== "ADMIN" && !b.universityId) throw new HttpError(400, "Choose the university.");
-  if (b.role === "CHAIR" && !b.designation) throw new HttpError(400, "Choose the post: Dean, Vice Chancellor or Director QEC.");
+  if (b.role === "DIRECTOR" && !b.designation) throw new HttpError(400, "Choose the post of the director.");
   if (b.role === "CAMPUS_ADMIN" && !b.campusId) throw new HttpError(400, "Choose the campus.");
   if (b.role === "HOD" && (!b.campusId || !b.departmentId)) throw new HttpError(400, "Choose the campus and the department.");
   if (b.role === "HOD" || b.role === "CAMPUS_ADMIN") {
@@ -72,7 +72,7 @@ export const POST = handle(async (req: Request) => {
   const email = b.email.toLowerCase();
   if (await prisma.user.findUnique({ where: { email } })) throw new HttpError(409, "This email already has an account. Edit it instead.");
   const temp = tempPassword();
-  const created = await prisma.user.create({ data: { name: b.name, email, role: b.role, designation: b.role === "CHAIR" ? b.designation : b.role === "HOD" ? "Head of Department" : undefined, status: "ACTIVE", universityId: b.role === "ADMIN" ? null : b.universityId, campusId: b.role === "HOD" || b.role === "CAMPUS_ADMIN" ? b.campusId : null, departmentId: b.role === "HOD" ? b.departmentId : null, passwordHash: hashPassword(temp, true), mustChangePassword: true } });
+  const created = await prisma.user.create({ data: { name: b.name, email, role: b.role, designation: b.role === "DIRECTOR" ? b.designation : b.role === "DEAN" ? "Dean" : b.role === "VC" ? "Vice Chancellor" : b.role === "HOD" ? "Head of Department" : undefined, status: "ACTIVE", universityId: b.role === "ADMIN" ? null : b.universityId, campusId: b.role === "HOD" || b.role === "CAMPUS_ADMIN" ? b.campusId : null, departmentId: b.role === "HOD" ? b.departmentId : null, passwordHash: hashPassword(temp, true), mustChangePassword: true } });
   await audit(u.id, "user.create", created.id, { role: b.role });
   return { ok: true, tempPassword: temp };
 });

@@ -10,6 +10,7 @@ import SimFusionMark from "./SimFusionMark";
 type Item = [string, string]; // href, label or i18n key
 // Kept short on purpose: each role sees only what it needs. Other pages stay reachable from inside these.
 const STUDENT: Item[] = [["/dashboard", "Home"], ["/prepare", "Preparation"], ["/mock", "Mock tests"], ["/partb", "Part B practice"], ["/learn", "Study materials"], ["/mock-results", "Mock results"], ["/report", "My result report"], ["/results", "My progress"], ["/profile", "nav.profile"]];
+const GRAPHS: Item[] = [["/university", "Dashboard"], ["/result-reports", "Result reports"], ["/group-report", "All campuses report"], ["/insights", "Readiness insights"], ["/mock-analysis", "Mock analysis"], ["/partb-report", "Part B results"], ["/brief", "Leadership brief"]];
 const UNI: Item[] = [["/university", "Dashboard"], ["/insights", "Readiness insights"], ["/campus-results", "Campus results"], ["/group-report", "All campuses report"], ["/mock-results", "Mock results"], ["/brief", "Leadership brief"], ["/result-reports", "Result reports"], ["/mock-analysis", "Mock analysis"], ["/partb-report", "Part B results"], ["/students", "Students"], ["/contribute", "Question bank"], ["/departments", "Departments"]];
 // Pages that are not in the menu but are opened from buttons inside it.
 const HIDDEN: Record<string, string[]> = {
@@ -24,6 +25,9 @@ const PANELS: Record<string, { label: string; items: Item[] }[]> = {
   CAMPUS_ADMIN: [{ label: "Campus admin", items: UNI }],
   FOCAL: [{ label: "Focal person", items: [...UNI, ["/university/team", "Team access"]] }],
   CHAIR: [{ label: "Chair panel", items: UNI }],
+  DEAN: [{ label: "Dean", items: UNI.filter((i) => i[0] !== "/contribute" && i[0] !== "/departments") }],
+  VC: [{ label: "Vice Chancellor", items: GRAPHS }],
+  DIRECTOR: [{ label: "Director", items: GRAPHS }],
   GOV: [{ label: "Government panel", items: [["/gov", "National dashboard"], ["/gov/archive", "Report archive"]] }],
   EMPLOYER: [{ label: "Employer portal", items: [["/employer", "Find talent"]] }],
   SPONSOR: [{ label: "Sponsor portal", items: [["/sponsor", "Impact dashboard"]] }],
@@ -33,7 +37,7 @@ const PANELS: Record<string, { label: string; items: Item[] }[]> = {
   ],
 };
 const COMMON: Item[] = [["/notifications", "Notifications"], ["/support", "nav.support"], ["/help", "nav.help"], ["/security", "nav.security"]];
-export const HOME: Record<string, string> = { STUDENT: "/dashboard", FACULTY: "/contribute", HOD: "/university", CAMPUS_ADMIN: "/university", FOCAL: "/university", CHAIR: "/university", GOV: "/gov", EMPLOYER: "/employer", SPONSOR: "/sponsor", ADMIN: "/admin/analytics" };
+export const HOME: Record<string, string> = { STUDENT: "/dashboard", FACULTY: "/contribute", HOD: "/university", CAMPUS_ADMIN: "/university", FOCAL: "/university", CHAIR: "/university", DEAN: "/university", VC: "/university", DIRECTOR: "/university", GOV: "/gov", EMPLOYER: "/employer", SPONSOR: "/sponsor", ADMIN: "/admin/analytics" };
 
 export default function Nav({ role }: { role: string }) {
   const p = usePathname();
@@ -41,7 +45,7 @@ export default function Nav({ role }: { role: string }) {
   const { t } = useT();
   const [unread, setUnread] = useState(0);
   const panels = PANELS[role] ?? PANELS.STUDENT;
-  const allowed = [...panels.flatMap((x) => x.items.map((i) => i[0])), ...COMMON.map((c) => c[0]), ...(HIDDEN[role] ?? (["HOD", "CAMPUS_ADMIN", "CHAIR"].includes(role) ? HIDDEN.FOCAL : []))];
+  const allowed = [...panels.flatMap((x) => x.items.map((i) => i[0])), ...COMMON.map((c) => c[0]), ...(HIDDEN[role] ?? (["HOD", "CAMPUS_ADMIN", "CHAIR", "DEAN"].includes(role) ? HIDDEN.FOCAL : []))];
   useEffect(() => {
     if (!allowed.some((a) => p === a || p.startsWith(a + "/"))) r.replace(HOME[role] ?? "/dashboard");
   }, [p, role]); // eslint-disable-line react-hooks/exhaustive-deps

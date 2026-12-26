@@ -49,6 +49,7 @@ const Op = z.discriminatedUnion("op", [
   z.object({ op: z.literal("relink") }),
   z.object({ op: z.literal("mergeUniversity"), fromId: z.string(), intoId: z.string(), dryRun: z.boolean().optional() }),
   z.object({ op: z.literal("fillCampus"), dryRun: z.boolean().optional() }),
+  z.object({ op: z.literal("assignDepartment"), groupName: z.string().min(2).max(80), departmentName: z.string().min(2).max(120), programContains: z.array(z.string().min(2).max(40)).min(1).max(8), dryRun: z.boolean().optional() }),
 ]);
 
 type Tx = Parameters<Parameters<typeof prisma.$transaction>[0]>[0];
@@ -81,6 +82,31 @@ export const POST = handle(async (req: Request) => {
     await prisma.university.update({ where: { id: b.universityId }, data: { groupName: b.groupName?.trim() || null } });
     await audit(u.id, "campus.group", b.universityId, { groupName: b.groupName });
     return { ok: true };
+  }
+  if (b.op === "assignDepartment") {
+    // Put every student of a program (for example BS Cyber Security) into one department, on the campus where the student already is.
+    const profiles = await prisma.profile.findMany({
+      where: { university: { groupName: b.groupName }, campusId: { not: null }, OR: b.programContains.map((x) => ({ program: { contains: x, mode: "insensitive" as const } })) },
+      select: { userId: true, campusId: true, departmentId: true, campus: { select: { name: true } } },
+    });
+    const byCampus = new Map<string, { name: string; ids: string[]; already: number }>();
+    for (const p of profiles) {
+      const c = byCampus.get(p.campusId!) ?? { name: p.campus?.name ?? "", ids: [], already: 0 };
+      c.ids.push(p.userId); byCampus.set(p.campusId!, c);
+    }
+    const out: { campus: string; students: number; departmentCreated: boolean }[] = [];
+    for (const [campusId, c] of byCampus) {
+      let dept = await prisma.department.findFirst({ where: { campusId, name: { equals: b.departmentName, mode: "insensitive" } }, select: { id: true } });
+      const created = !dept;
+      if (!b.dryRun) {
+        if (!dept) dept = await prisma.department.create({ data: { campusId, name: b.departmentName, programs: ["BS Cyber Security"] }, select: { id: true } });
+        await prisma.profile.updateMany({ where: { userId: { in: c.ids } }, data: { departmentId: dept.id } });
+        await prisma.user.updateMany({ where: { id: { in: c.ids } }, data: { departmentId: dept.id } });
+      }
+      out.push({ campus: c.name, students: c.ids.length, departmentCreated: created });
+    }
+    if (!b.dryRun) await audit(u.id, "campus.assignDepartment", b.departmentName, { students: profiles.length, campuses: out.length });
+    return { ok: true, dryRun: !!b.dryRun, students: profiles.length, campuses: out };
   }
   if (b.op === "groupWide") {
     await prisma.user.update({ where: { id: b.userId }, data: { groupWide: b.value } });

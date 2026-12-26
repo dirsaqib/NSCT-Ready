@@ -32,7 +32,7 @@ export const GET = handle(async (_req: Request, ctx: { params: { id: string } })
 });
 
 const Patch = z.object({
-  role: z.enum(["STUDENT", "FACULTY", "HOD", "CAMPUS_ADMIN", "FOCAL", "CHAIR", "GOV", "EMPLOYER", "SPONSOR", "ADMIN"]).optional(),
+  role: z.enum(["STUDENT", "FACULTY", "HOD", "CAMPUS_ADMIN", "FOCAL", "CHAIR", "DEAN", "VC", "DIRECTOR", "GOV", "EMPLOYER", "SPONSOR", "ADMIN"]).optional(),
   status: z.enum(["PENDING", "VERIFIED", "ACTIVE", "BLOCKED"]).optional(),
   universityId: z.string().nullable().optional(),
   campusId: z.string().nullable().optional(),
@@ -50,7 +50,7 @@ export const PATCH = handle(async (req: Request, ctx: { params: { id: string } }
   const u = await requireRole("ADMIN");
   const b = Patch.parse(await req.json());
   const role = b.role;
-  if ((role === "FOCAL" || role === "CHAIR") && !b.universityId) throw new HttpError(400, "Choose the university for this role.");
+  if ((role === "FOCAL" || role === "CHAIR" || role === "DEAN" || role === "VC" || role === "DIRECTOR") && !b.universityId) throw new HttpError(400, "Choose the university for this role.");
   if (role === "CAMPUS_ADMIN" && !b.campusId) throw new HttpError(400, "Choose the campus.");
   if (role === "HOD" && !b.departmentId) throw new HttpError(400, "Choose the department.");
   if (role === "EMPLOYER" && !b.employerId) throw new HttpError(400, "Choose the employer.");

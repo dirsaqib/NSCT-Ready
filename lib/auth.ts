@@ -14,7 +14,7 @@ import { audit } from "./audit";
 export { HttpError };
 
 /** Roles that must use two-factor authentication. The super admin (ADMIN) is not forced and can turn it on from the Security page. */
-export const TWO_FACTOR_ROLES: Role[] = ["HOD", "CAMPUS_ADMIN", "FOCAL", "CHAIR", "GOV"];
+export const TWO_FACTOR_ROLES: Role[] = ["HOD", "CAMPUS_ADMIN", "FOCAL", "CHAIR", "DEAN", "VC", "DIRECTOR", "GOV"];
 
 /** Staging only: QA test accounts (@tayarihub.test) skip 2FA when QA_SKIP_2FA=1 on a Vercel Preview deployment. Never active on the live site. */
 export function needsTwoFactor(u: { role: Role; email?: string | null }): boolean {
@@ -94,9 +94,9 @@ export const authOptions: NextAuthOptions = {
       }
       const db = await prisma.user.findUnique({
         where: { id: token.uid as string },
-        select: { role: true, status: true, universityId: true, campusId: true, departmentId: true, employerId: true, sponsorId: true, totpEnabled: true, locale: true, mustChangePassword: true },
+        select: { role: true, status: true, universityId: true, campusId: true, departmentId: true, employerId: true, sponsorId: true, totpEnabled: true, locale: true, mustChangePassword: true, university: { select: { groupName: true } } },
       });
-      if (db) Object.assign(token, db);
+      if (db) { const { university, ...rest } = db; Object.assign(token, rest, { groupName: university?.groupName ?? null }); }
       return token;
     },
     async session({ session, token }) {
@@ -104,7 +104,7 @@ export const authOptions: NextAuthOptions = {
         ...session,
         user: {
           ...session.user, id: token.uid, role: token.role, status: token.status, universityId: token.universityId, campusId: token.campusId,
-          departmentId: token.departmentId, employerId: token.employerId, sponsorId: token.sponsorId, totpEnabled: token.totpEnabled, tfa: !!token.tfa, locale: token.locale, mustChangePassword: !!token.mustChangePassword,
+          departmentId: token.departmentId, employerId: token.employerId, sponsorId: token.sponsorId, totpEnabled: token.totpEnabled, tfa: !!token.tfa, locale: token.locale, mustChangePassword: !!token.mustChangePassword, groupName: (token.groupName as string | null) ?? null,
         },
       };
     },
@@ -114,7 +114,7 @@ export const authOptions: NextAuthOptions = {
 export type SessionUser = {
   id: string; role: Role; status: string; email?: string | null;
   universityId: string | null; campusId: string | null; departmentId: string | null;
-  employerId: string | null; sponsorId: string | null; totpEnabled: boolean; tfa: boolean; locale: string; mustChangePassword?: boolean;
+  employerId: string | null; sponsorId: string | null; totpEnabled: boolean; tfa: boolean; locale: string; mustChangePassword?: boolean; groupName?: string | null;
 };
 
 export async function currentUser(): Promise<SessionUser | null> {
@@ -137,7 +137,8 @@ export async function requireUser(opts: { allowWithout2fa?: boolean; allowPasswo
 }
 
 // University ladder. GOV, EMPLOYER and SPONSOR sit outside it and never see student records.
-const RANK: Record<Role, number> = { STUDENT: 0, GOV: -1, EMPLOYER: -1, SPONSOR: -1, FACULTY: 1, HOD: 2, CAMPUS_ADMIN: 3, FOCAL: 4, CHAIR: 4, ADMIN: 9 };
+const RANK: Record<Role, number> = { STUDENT: 0, GOV: -1, EMPLOYER: -1, SPONSOR: -1, FACULTY: 1, HOD: 2, DEAN: 2, VC: 2, DIRECTOR: 2, CAMPUS_ADMIN: 3, FOCAL: 4, CHAIR: 4, ADMIN: 9 };
+export const GROUP_ROLES: Role[] = ["DEAN", "VC", "DIRECTOR"];
 
 export async function requireRole(min: Role): Promise<SessionUser> {
   const u = await requireUser();
@@ -152,8 +153,10 @@ export async function requireAnyRole(roles: Role[]): Promise<SessionUser> {
 }
 
 /** Staff can only see their own part of the hierarchy. Returns a Prisma filter for Profile. */
-export function profileScope(u: SessionUser, requestedUniversityId?: string | null): { universityId?: string; campusId?: string; departmentId?: string } {
+export function profileScope(u: SessionUser, requestedUniversityId?: string | null, wide = false): { universityId?: string; campusId?: string; departmentId?: string; university?: { groupName: string } } {
   if (u.role === "ADMIN") return requestedUniversityId ? { universityId: requestedUniversityId } : {};
+  // Dean, VC and directors see every campus and affiliated college of their university group, in the report pages that ask for it.
+  if (wide && GROUP_ROLES.includes(u.role) && u.groupName) return { university: { groupName: u.groupName } };
   if (!u.universityId) throw new HttpError(403, "Your account is not linked to a university.");
   if (u.role === "HOD") {
     if (!u.departmentId) throw new HttpError(403, "Your account is not linked to a department.");
@@ -176,6 +179,6 @@ export function universityScope(u: SessionUser, requested?: string | null): stri
 }
 
 export const HOME: Record<Role, string> = {
-  STUDENT: "/dashboard", FACULTY: "/contribute", HOD: "/university", CAMPUS_ADMIN: "/university", FOCAL: "/university", CHAIR: "/university",
+  STUDENT: "/dashboard", FACULTY: "/contribute", HOD: "/university", CAMPUS_ADMIN: "/university", FOCAL: "/university", CHAIR: "/university", DEAN: "/university", VC: "/university", DIRECTOR: "/university",
   GOV: "/gov", EMPLOYER: "/employer", SPONSOR: "/sponsor", ADMIN: "/admin/analytics",
 };

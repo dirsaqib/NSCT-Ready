@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
-import { profileScope, requireRole } from "@/lib/auth";
+import { profileScope, requireRole, GROUP_ROLES } from "@/lib/auth";
 import { handle } from "@/lib/http";
 import { prisma } from "@/lib/db";
 import { COMPETENCIES, GRADUATE_ATTRIBUTES, LEVELS } from "@/lib/syllabus";
@@ -17,9 +17,9 @@ const pct = (x?: Sum) => (x && x.t ? Math.round((100 * x.c) / x.t) : null);
 export const GET = handle(async (req: Request) => {
   const u = await requireRole("HOD");
   const sp = new URL(req.url).searchParams;
-  const scope = u.role === "ADMIN" && !sp.get("universityId") ? {} : profileScope(u, sp.get("universityId"));
+  const scope = u.role === "ADMIN" && !sp.get("universityId") ? {} : profileScope(u, sp.get("universityId"), true);
   const dept = sp.get("department") || "", campus = sp.get("campus") || "", uni = sp.get("university") || "";
-  const where = { ...scope, ...(dept ? { departmentId: dept } : {}), ...(campus ? { campusId: campus } : {}), ...(uni && u.role === "ADMIN" ? { universityId: uni } : {}) };
+  const where = { ...scope, ...(dept ? { departmentId: dept } : {}), ...(campus ? { campusId: campus } : {}), ...(uni && (u.role === "ADMIN" || GROUP_ROLES.includes(u.role)) ? { universityId: uni } : {}) };
 
   const attempts = await prisma.attempt.findMany({
     where: { type: { in: ["MOCK", "NATIONAL_MOCK"] }, submittedAt: { not: null }, user: { profile: { is: where } } },

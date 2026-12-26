@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 import ExcelJS from "exceljs";
 import { prisma } from "@/lib/db";
-import { requireRole, profileScope } from "@/lib/auth";
+import { requireRole, profileScope, GROUP_ROLES } from "@/lib/auth";
 import { HttpError } from "@/lib/errors";
 import { logError } from "@/lib/http";
 import { linkUnassigned } from "@/lib/register";
@@ -32,12 +32,14 @@ export async function GET(req: Request) {
   try {
     const u = await requireRole("HOD");
     const sp = new URL(req.url).searchParams;
-    const scope = u.role === "ADMIN" && !sp.get("universityId") ? {} : profileScope(u, sp.get("universityId"));
+    const scope = u.role === "ADMIN" && !sp.get("universityId") ? {} : profileScope(u, sp.get("universityId"), true);
+    const groupUser = GROUP_ROLES.includes(u.role) && !!u.groupName;
+    const viewerOnly = u.role === "VC" || u.role === "DIRECTOR";
     if ((scope as { universityId?: string }).universityId) await linkUnassigned((scope as { universityId: string }).universityId).catch(() => 0);
     // Close tests whose time ended without a submit, so every student who sat a mock is included.
     await sweepExpired(u.role === "ADMIN" && !sp.get("universityId") ? {} : { user: { profile: { is: scope } } }, 25, 6000).catch(() => null);
     const deptFilter = sp.get("department") || "", campusFilter = sp.get("campus") || "", uniFilter = sp.get("university") || "", progFilter = (sp.get("program") || "").trim();
-    const baseWhere = { ...scope, ...(deptFilter ? { departmentId: deptFilter } : {}), ...(campusFilter ? { campusId: campusFilter } : {}), ...(uniFilter && u.role === "ADMIN" ? { universityId: uniFilter } : {}) };
+    const baseWhere = { ...scope, ...(deptFilter ? { departmentId: deptFilter } : {}), ...(campusFilter ? { campusId: campusFilter } : {}), ...(uniFilter && (u.role === "ADMIN" || groupUser) ? { universityId: uniFilter } : {}) };
     const where = { ...baseWhere, ...(progFilter ? { program: { equals: progFilter, mode: "insensitive" as const } } : {}) };
 
     const [profiles, attempts] = await Promise.all([
@@ -125,7 +127,7 @@ export async function GET(req: Request) {
     const optRows = await prisma.profile.findMany({ where: scope, select: optSel });
     const L = (rows: typeof optRows) => rows;
     const stepUni = L(optRows);
-    const stepCampus = stepUni.filter((r) => !uniFilter || r.universityId === uniFilter || u.role !== "ADMIN");
+    const stepCampus = stepUni.filter((r) => !uniFilter || r.universityId === uniFilter || !(u.role === "ADMIN" || groupUser));
     const stepDept = stepCampus.filter((r) => !campusFilter || r.campusId === campusFilter);
     const stepProg = stepDept.filter((r) => !deptFilter || r.departmentId === deptFilter);
     const progSet = new Set<string>();
@@ -134,12 +136,13 @@ export async function GET(req: Request) {
       programs: [...progSet].sort().map((k) => ({ id: k, name: k })),
       departments: uniq(stepDept.map((p) => [p.departmentId, p.department?.name])),
       campuses: uniq(stepCampus.map((p) => [p.campusId, p.campus ? campusLabel(p.campus.name, p.university?.name, p.university?.groupName) : undefined])),
-      universities: u.role === "ADMIN" ? uniq(stepUni.map((p) => [p.universityId, p.university?.name])) : [],
+      universities: u.role === "ADMIN" || groupUser ? uniq(stepUni.map((p) => [p.universityId, p.university?.name])) : [],
     };
     students.sort((a, b) => (b.best ?? -1) - (a.best ?? -1) || a.rollNumber.localeCompare(b.rollNumber));
 
     const nationalAvg = avg(national);
-    if (sp.get("format") !== "xlsx") return Response.json({ overall: { ...overall, avgPercentile: avg(took.filter((x) => x.percentile != null).map((x) => x.percentile!)), nationalTakers: national.length, nationalAvg }, departments, deptGroups, programs, campuses, universities, students, filters, isAdmin: u.role === "ADMIN", scoped: !!(scope as { departmentId?: string }).departmentId });
+    if (viewerOnly && sp.get("format") === "xlsx") throw new HttpError(403, "Your account is for viewing graphs. Student lists cannot be downloaded.");
+    if (sp.get("format") !== "xlsx") return Response.json({ viewerOnly, overall: { ...overall, avgPercentile: avg(took.filter((x) => x.percentile != null).map((x) => x.percentile!)), nationalTakers: national.length, nationalAvg }, departments, deptGroups, programs, campuses, universities, students: viewerOnly ? students.map((x) => ({ ...x, fullName: "Student", rollNumber: "" })) : students, filters, isAdmin: u.role === "ADMIN", scoped: !!(scope as { departmentId?: string }).departmentId });
 
     const wb = new ExcelJS.Workbook();
     const head = (ws: ExcelJS.Worksheet) => { ws.getRow(1).font = { bold: true, color: { argb: "FFFFFFFF" } }; ws.getRow(1).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF1D55CC" } }; ws.views = [{ state: "frozen", ySplit: 1 }]; };

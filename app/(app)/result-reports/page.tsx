@@ -10,6 +10,7 @@ type Sec = { key: string; name: string; short: string; weight: number; pct: numb
 type Group = { name: string; registered: number; appeared: number; appearedPct: number; sharePct: number; avgBest: number | null; avgPercentile: number | null; readyPct: number; bands: Bands };
 type Stu = { userId: string; fullName: string; rollNumber: string; program: string; semester: string; section: string | null; department: string; campus: string; university: string; mocksTaken: number; m1?: number | null; m2?: number | null; m3?: number | null; change?: number | null; sections?: Record<string, number>; best: number | null; percentile: number | null; band: keyof Bands; weak: string[] };
 type Data = {
+  viewerOnly?: boolean;
   overall: { registered: number; tookMock: number; tookPct: number; avgBest: number | null; avgPercentile: number | null; nationalTakers: number; nationalAvg: number | null; bands: Bands; sections: Sec[]; attempts: number };
   deptGroups: Group[]; programs: Group[]; campuses: Group[]; universities: Group[]; students: Stu[];
   filters: { programs?: { id: string; name: string }[]; departments: { id: string; name: string }[]; campuses: { id: string; name: string }[]; universities: { id: string; name: string }[] }; isAdmin: boolean; scoped: boolean;
@@ -371,7 +372,7 @@ export default function ResultReports() {
 
   const o = data?.overall;
   const showUni = !!data && (data.isAdmin || data.universities.length > 1);
-  const tabs: [TabKey, string][] = [["overview", "Overview"], ["subjects", "Course-wise"], ["attributes", "Graduate attributes"], ["students", "Student-wise"], ["class", "Class-wise"], ["dept", "Department-wise"], ["programs", "Program-wise"], ["campus", "Campus-wise"], ...(showUni ? [["uni", "University-wise"] as [TabKey, string]] : [])];
+  const tabs: [TabKey, string][] = [["overview", "Overview"], ["subjects", "Course-wise"], ["attributes", "Graduate attributes"], ...(data?.viewerOnly ? [] : [["students", "Student-wise"] as [TabKey, string]]), ["class", "Class-wise"], ["dept", "Department-wise"], ["programs", "Program-wise"], ["campus", "Campus-wise"], ...(showUni ? [["uni", "University-wise"] as [TabKey, string]] : [])];
 
   return (
     <Page title="Result reports" sub="Mock test results by subject, student, department, program, campus and university. Percentile compares each student with every student in Pakistan who took a TayariHub mock."

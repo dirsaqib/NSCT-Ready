@@ -25,7 +25,7 @@ async function ctx() {
 
 export const GET = handle(async () => {
   const u = await ctx();
-  const where = u.departmentId ? { universityId: u.universityId!, role: "HOD" as const, departmentId: u.departmentId } : { universityId: u.universityId!, OR: [{ role: "HOD" as const }, { role: "CHAIR" as const, designation: DEAN }] };
+  const where = u.departmentId ? { universityId: u.universityId!, role: "HOD" as const, departmentId: u.departmentId } : { universityId: u.universityId!, OR: [{ role: "HOD" as const }, { role: "DEAN" as const }] };
   const [team, campuses] = await Promise.all([
     prisma.user.findMany({ where, orderBy: { createdAt: "desc" }, take: 300, select: { id: true, name: true, email: true, role: true, designation: true, status: true, lastSeenAt: true, totpEnabled: true, mustChangePassword: true, createdAt: true, campus: { select: { name: true } }, department: { select: { name: true } } } }),
     prisma.campus.findMany({ where: { universityId: u.universityId! }, orderBy: { name: "asc" }, select: { id: true, name: true, departments: { orderBy: { name: "asc" }, select: { id: true, name: true } } } }),
@@ -58,7 +58,7 @@ export const POST = handle(async (req: Request) => {
   }
   const temp = tempPassword();
   const created = await prisma.user.create({
-    data: { name: b.name, email, role: b.kind === "HOD" ? "HOD" : "CHAIR", designation: b.kind === "HOD" ? HOD_TITLE : DEAN, status: "ACTIVE", universityId: u.universityId!, campusId, departmentId, passwordHash: hashPassword(temp, true), mustChangePassword: true },
+    data: { name: b.name, email, role: b.kind === "HOD" ? "HOD" : "DEAN", designation: b.kind === "HOD" ? HOD_TITLE : DEAN, status: "ACTIVE", universityId: u.universityId!, campusId, departmentId, passwordHash: hashPassword(temp, true), mustChangePassword: true },
   });
   await audit(u.id, `team.create.${b.kind.toLowerCase()}`, created.id);
   return { ok: true, tempPassword: temp };
@@ -69,7 +69,7 @@ const Patch = z.object({ id: z.string(), action: z.enum(["resetPassword", "block
 export const PATCH = handle(async (req: Request) => {
   const u = await ctx();
   const b = Patch.parse(await req.json());
-  const t = await prisma.user.findFirst({ where: { id: b.id, universityId: u.universityId!, OR: [{ role: "HOD" }, { role: "CHAIR", designation: DEAN }] }, select: { id: true, role: true, departmentId: true } });
+  const t = await prisma.user.findFirst({ where: { id: b.id, universityId: u.universityId!, OR: [{ role: "HOD" }, { role: "DEAN" }] }, select: { id: true, role: true, departmentId: true } });
   if (!t) throw new HttpError(404, "Account not found.");
   if (u.departmentId && (t.role !== "HOD" || t.departmentId !== u.departmentId)) throw new HttpError(403, "You can only manage the HOD of your own department.");
   let tempPw: string | undefined;

@@ -17,7 +17,8 @@ export async function POST(req: Request) {
     const body = (await req.json().catch(() => ({}))) as { userIds?: string[] };
     const ids = [...new Set((body.userIds ?? []).filter((x) => typeof x === "string"))].slice(0, 3000);
     if (!ids.length) return Response.json({ subjects: [], students: 0, attempts: [] });
-    const scope = u.role === "ADMIN" ? {} : profileScope(u, null);
+    const scope = u.role === "ADMIN" ? {} : profileScope(u, null, true);
+    const viewerOnly = u.role === "VC" || u.role === "DIRECTOR";
     const ok = await prisma.profile.findMany({ where: { ...scope, userId: { in: ids } }, select: { userId: true, fullName: true, rollNumber: true, program: true, semester: true, section: true, campusName: true, university: { select: { name: true } } } });
     const allowed = ok.map((p) => p.userId);
     if (!allowed.length) return Response.json({ subjects: [], students: 0, attempts: [] });
@@ -43,7 +44,7 @@ export async function POST(req: Request) {
 
     let attempts: { label: string | null; date: string | null; score: number; correct: number; total: number }[] = [];
     let student: (typeof ok)[number] | null = null;
-    if (allowed.length === 1) {
+    if (allowed.length === 1 && !viewerOnly) {
       student = ok[0];
       const at = await prisma.attempt.findMany({ where: { userId: allowed[0], type: { in: ["MOCK", "NATIONAL_MOCK"] }, submittedAt: { not: null } }, orderBy: { submittedAt: "asc" }, select: { label: true, submittedAt: true, score: true, correct: true, total: true } });
       attempts = at.map((a) => ({ label: a.label, date: a.submittedAt ? a.submittedAt.toISOString().slice(0, 10) : null, score: a.score, correct: Math.round(a.correct), total: a.total }));

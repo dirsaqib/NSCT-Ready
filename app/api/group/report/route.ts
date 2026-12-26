@@ -15,7 +15,7 @@ import { audit } from "@/lib/audit";
  * ?format=xlsx downloads it. A student with no campus record is listed as "Campus not set", never dropped.
  */
 export const GET = handle(async (req: Request) => {
-  const u = await requireRole("FOCAL");
+  const u = await requireRole("HOD");
   const sp = new URL(req.url).searchParams;
   const g = await groupScope(u, sp.get("group"));
   const only = sp.get("universityId");

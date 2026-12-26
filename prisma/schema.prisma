@@ -19,6 +19,9 @@ enum Role {
   CAMPUS_ADMIN  // own campus only
   FOCAL         // university NSCT focal person: own university
   CHAIR         // chair or dean: own university
+  DEAN          // dean: every department of the whole university group, reports only
+  VC            // vice chancellor: whole university group and affiliates, graphs only
+  DIRECTOR      // director QEC, academics, pro vice chancellor, registrar: graphs only
   GOV           // HEC and government: anonymised reports only
   EMPLOYER      // employer portal
   SPONSOR       // sponsor portal

@@ -49,6 +49,7 @@ const Op = z.discriminatedUnion("op", [
   z.object({ op: z.literal("relink") }),
   z.object({ op: z.literal("mergeUniversity"), fromId: z.string(), intoId: z.string(), dryRun: z.boolean().optional() }),
   z.object({ op: z.literal("fillCampus"), dryRun: z.boolean().optional() }),
+  z.object({ op: z.literal("fillDepartments"), groupName: z.string().min(2).max(80), mainCampusContains: z.string().min(2).max(40), dryRun: z.boolean().optional() }),
   z.object({ op: z.literal("removeDepartment"), groupName: z.string().min(2).max(80), departmentName: z.string().min(2).max(120), keepCampusContains: z.string().min(2).max(40), dryRun: z.boolean().optional() }),
   z.object({ op: z.literal("assignDepartment"), groupName: z.string().min(2).max(80), departmentName: z.string().min(2).max(120), programContains: z.array(z.string().min(2).max(40)).min(1).max(8), dryRun: z.boolean().optional() }),
 ]);
@@ -83,6 +84,45 @@ export const POST = handle(async (req: Request) => {
     await prisma.university.update({ where: { id: b.universityId }, data: { groupName: b.groupName?.trim() || null } });
     await audit(u.id, "campus.group", b.universityId, { groupName: b.groupName });
     return { ok: true };
+  }
+  if (b.op === "fillDepartments") {
+    // Students with no department: on the main campus the program decides the department, on every other campus they go to Computer Science.
+    const profiles = await prisma.profile.findMany({
+      where: { departmentId: null, campusId: { not: null }, university: { groupName: b.groupName } },
+      select: { userId: true, program: true, campusId: true, campus: { select: { name: true, university: { select: { name: true } } } } },
+    });
+    const main = (n: string) => n.toLowerCase().includes(b.mainCampusContains.toLowerCase());
+    const pick = (prog: string) => {
+      const x = (prog || "").toLowerCase();
+      if (/cyber/.test(x) || x.includes("bscys")) return "National Cyber Security Academy (NCSA)";
+      if (/artificial|\bai\b|software|\bse\b|bsse|data science|\bds\b/.test(x)) return "Creative Technology";
+      if (/multimedia|gaming|game/.test(x)) return "Computer Games Development";
+      if (/computer|information|bioinformatic|\bit\b|bsit|\bcs\b/.test(x)) return "Computer Science";
+      return null;
+    };
+    const plan = new Map<string, { campusId: string; campus: string; dept: string; ids: string[] }>();
+    let skipped = 0;
+    for (const p of profiles) {
+      const uni = p.campus?.university.name ?? "";
+      const dept = main(uni) ? pick(p.program) : "Computer Science";
+      if (!dept) { skipped++; continue; }
+      const k = p.campusId + "|" + dept;
+      const e = plan.get(k) ?? { campusId: p.campusId!, campus: uni, dept, ids: [] };
+      e.ids.push(p.userId); plan.set(k, e);
+    }
+    const out: { campus: string; department: string; students: number; created: boolean }[] = [];
+    for (const e of plan.values()) {
+      let dept = await prisma.department.findFirst({ where: { campusId: e.campusId, name: { equals: e.dept, mode: "insensitive" } }, select: { id: true } });
+      const created = !dept;
+      if (!b.dryRun) {
+        if (!dept) dept = await prisma.department.create({ data: { campusId: e.campusId, name: e.dept, programs: [] }, select: { id: true } });
+        await prisma.profile.updateMany({ where: { userId: { in: e.ids } }, data: { departmentId: dept.id } });
+        await prisma.user.updateMany({ where: { id: { in: e.ids } }, data: { departmentId: dept.id } });
+      }
+      out.push({ campus: e.campus, department: e.dept, students: e.ids.length, created });
+    }
+    if (!b.dryRun) await audit(u.id, "campus.fillDepartments", b.groupName, { students: profiles.length - skipped });
+    return { ok: true, dryRun: !!b.dryRun, skipped, rows: out };
   }
   if (b.op === "removeDepartment") {
     // Undo a department on every campus except the one whose name contains keepCampusContains: students go back to "no department", the department row is deleted.

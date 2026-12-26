@@ -22,7 +22,7 @@ const PANELS: Record<string, { label: string; items: Item[] }[]> = {
   FACULTY: [{ label: "Faculty", items: [["/contribute", "Question bank"], ["/discuss", "Answer student doubts"]] }],
   HOD: [{ label: "Head of department", items: UNI }],
   CAMPUS_ADMIN: [{ label: "Campus admin", items: UNI }],
-  FOCAL: [{ label: "Focal person", items: UNI }],
+  FOCAL: [{ label: "Focal person", items: [...UNI, ["/university/team", "Team access"]] }],
   CHAIR: [{ label: "Chair panel", items: UNI }],
   GOV: [{ label: "Government panel", items: [["/gov", "National dashboard"], ["/gov/archive", "Report archive"]] }],
   EMPLOYER: [{ label: "Employer portal", items: [["/employer", "Find talent"]] }],

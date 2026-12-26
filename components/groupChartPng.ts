@@ -3,14 +3,14 @@ export type PngGroup = { name: string; registered: number; appeared: number; avg
 
 export function downloadGroupChartPng(rows: PngGroup[], noun: string, title: string, filter: string, file: string) {
   const BLUE = "#1D55CC", GREEN = "#13A47F", INK = "#14213D", MUTED = "#5B6678", LINE = "#E3E8F0";
-  const S = 2, W = 1100, left = 330, rowH = 44, top = 118, pad = 28;
+  const S = 2, W = 1180, left = 400, rowH = 44, top = 118, pad = 28;
   const H = top + rows.length * rowH + 56;
   const c = document.createElement("canvas");
   c.width = W * S; c.height = H * S;
   const g = c.getContext("2d")!;
   g.scale(S, S);
   g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
-  const fit = (t: string, w: number) => { while (t.length > 3 && g.measureText(t).width > w) t = t.slice(0, -2); return t; };
+  const fit = (t: string, w: number) => { if (g.measureText(t).width <= w) return t; while (t.length > 3 && g.measureText(t + "...").width > w) t = t.slice(0, -1); return t.trim() + "..."; };
   g.fillStyle = INK; g.font = "700 22px Arial"; g.fillText(title, pad, 40);
   g.fillStyle = MUTED; g.font = "13px Arial";
   g.fillText(`TayariHub, NSCT 2027 mock tests${filter ? `. ${filter}` : ""}. ${new Date().toLocaleDateString("en-GB")}`, pad, 62);

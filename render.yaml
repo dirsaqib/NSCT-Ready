@@ -1,0 +1,39 @@
+# Render free web service for TayariHub. Same code as Vercel, same Neon database.
+# Secrets are not in this file. Paste each value in the Render dashboard (sync: false).
+services:
+  - type: web
+    name: tayarihub
+    runtime: node
+    region: singapore
+    plan: free
+    branch: main
+    buildCommand: npm ci --include=dev && npx prisma db push && npm run build
+    startCommand: npx next start -p $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=400
+      - key: VERCEL_ENV
+        value: production
+      - key: CANONICAL_HOST
+        value: tayarihub.sim-fusion.com
+      - key: NEXTAUTH_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: NEXTAUTH_SECRET
+        sync: false
+      - key: APP_ENCRYPTION_KEY
+        sync: false
+      - key: CRON_SECRET
+        sync: false
+      - key: EMAIL_SERVER
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
